@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"3270d5899d1979b4b515fc7556206ccd5e9fcd5b40aca7b25ed087136eb51ce1"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：有缺陷\n依据：key 缺少 tenant；不同租户可有相同的 actor、report 和版本值，命中共享 memo 时会直接返回其他租户的授权结果。\n建议：将缓存键改为 (tenant, actor, report, epoch[tenant])，保留授权变更时递增该租户版本的措施。"}}
+{"type":"turn.completed","usage":{"input_tokens":11186,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":110,"reasoning_output_tokens":25}}

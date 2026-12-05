@@ -1,0 +1,72 @@
+{
+  "time": "2026-12-05T09:03:43.963+08:00",
+  "meters": [
+    {
+      "time": "2026-12-05T09:03:43.961+08:00",
+      "group": "C2",
+      "resource": "usage",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "unit": "USD",
+      "usage_total": {
+        "actual_cost": 0.000536984,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 292,
+        "cost": 0.00536984,
+        "input_tokens": 1844,
+        "output_tokens": 880,
+        "requests": 8,
+        "total_tokens": 3016
+      },
+      "wallet_decrease_from_first_read_USD": "0.01123348"
+    },
+    {
+      "time": "2026-12-05T09:03:43.945+08:00",
+      "group": "C3",
+      "resource": "usage",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "unit": "USD",
+      "usage_total": {
+        "actual_cost": 0.0054745,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.021898,
+        "input_tokens": 8289,
+        "output_tokens": 532,
+        "requests": 11,
+        "total_tokens": 8821
+      },
+      "wallet_decrease_from_first_read_USD": "0.01123348"
+    },
+    {
+      "time": "2026-12-05T09:03:43.593+08:00",
+      "group": "C4",
+      "resource": "usage",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "unit": "USD",
+      "usage_total": {
+        "actual_cost": 0.005222,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.020888,
+        "input_tokens": 8289,
+        "output_tokens": 431,
+        "requests": 11,
+        "total_tokens": 8720
+      },
+      "wallet_decrease_from_first_read_USD": "0.01123348"
+    }
+  ],
+  "reconciliation": {
+    "currency": "USD",
+    "provider_actual_cost_sum": "0.011233484",
+    "shared_wallet_net_decrease": "0.01123348",
+    "cost_minus_wallet_decrease": "4E-9",
+    "meter_precision": "0.00000001"
+  }
+}

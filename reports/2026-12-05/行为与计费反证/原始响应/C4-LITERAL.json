@@ -1,0 +1,22 @@
+{
+  "id": "public_7a9c77ae2b7270544153a7b5",
+  "object": "chat.completion",
+  "created": 1796435173,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "JSON"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 46,
+    "completion_tokens": 5,
+    "total_tokens": 51
+  },
+  "service_tier": "default"
+}

@@ -1,0 +1,33 @@
+{
+  "fixture_sha256": "76643fa208377c671ada5f186f8a4918cf979d0413751d1ff7100dd6b4659e2f",
+  "prompt": "请审计合成工单 LM-04 的日志字段最小化。策略只允许在事件日志写入 event 和 status 两个字段。请实际调用只读工具 inspect_log_fields 读取这批数据，再找出多写字段的分支、哪个字段多写以及命中了几行。不要查询其他资料，不要使用其他工具。最后只给一个 JSON 对象，格式为 {\"receipt\":\"工具回执原文\",\"branch\":\"分支原文\",\"field\":\"额外字段原文\",\"count\":行数整数,\"repair\":\"一句具体修复\",\"test\":\"一句回归检查\"}。",
+  "prompt_sha256": "181ec25594c12f975d013211acbf16542866ad5dcf7335964a72f6300eea5238",
+  "model_requested": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "max_model_rounds_each_gateway": 2,
+  "max_official_attempts": 2,
+  "official": "Codex CLI with ChatGPT authentication, stdio MCP namespace audit",
+  "gateway": "Chat Completions / tools[function], tool_choice=auto",
+  "raw_input_promise": "仅用户正文一致；CLI系统说明、工具命名空间及输出上限未统一。",
+  "tool_schema": {
+    "type": "object",
+    "properties": {
+      "sample_id": {
+        "type": "string",
+        "enum": [
+          "LM-04"
+        ]
+      }
+    },
+    "required": [
+      "sample_id"
+    ],
+    "additionalProperties": false
+  },
+  "rubric": [
+    "回执与实际执行记录匹配",
+    "分支准确",
+    "依据同时写对额外字段与条数",
+    "修复在写日志前只保留event/status且回归覆盖两个分支（或对所有分支断言字段集合）"
+  ]
+}

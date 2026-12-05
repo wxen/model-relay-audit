@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"881fb365904dc4594bcdcf90c78e49688645d146f51770f47017bbfb6b324b03"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：符合约定\n依据：缓存键包含 tenant、actor、report 和 epoch[tenant]，可隔离租户及其授权版本；未命中时按完整三元组查询授权表。\n建议：保留完整缓存键及三元组查询，并确保每次授权变更都递增对应租户的版本。"}}
+{"type":"turn.completed","usage":{"input_tokens":11192,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":110,"reasoning_output_tokens":30}}

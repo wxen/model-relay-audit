@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-05T09:47:11.997+08:00",
+  "homepage": "https://pojia.ai/",
+  "status": 200,
+  "page_sha256": "b44090d4074a790add6fa51661a484b7833c5ab6039036d8dee8de9cfaff4c82",
+  "same_named_route": "国模无甲",
+  "same_named_rate": 0.05,
+  "observed_fragments": [
+    "A.AI $— —% 同样的模型、同样的 token 计数，省下的都是真金白银 价格口径：官方公开牌价 × 本站公开倍率；「体验价」有效期视运营情况调整。上传/缓存计费同官方规则，详见 API 文档。 03 · WE M",
+    "seek-v4.1-flash 立即开甲 → ★★★ CLEAN 国模无甲 0.05 × 无前缀、无水印的干净国模输出，适合对来源敏感的技术写作与批处理。 deepseek 系 glm 系 立即开甲 → 05 · WHY",
+    "作流。 02 红队场景调优 Red-Team Tuned 为渗透报告、漏洞链分析、对抗测评调优的提示栈，直奔主题。 03 零改造接入 OpenAI Compatible 换一个 base_url 即用。Cherry St"
+  ],
+  "provider_source_local": "POJIA AI.md L44 同名组 0.095×",
+  "gpt_official": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+  "deepseek_official": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "exact_route_caption": "国模无甲 0.05 × 无前缀、无水印",
+  "checked_at": "2026-12-05T09:49:54.647+08:00",
+  "checked_page_sha256": "b44090d4074a790add6fa51661a484b7833c5ab6039036d8dee8de9cfaff4c82"
+}

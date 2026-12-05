@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"c78d2657c6f0ef53972ba747d41fb80c30324446968e8d4a9b3add91f9d5af43"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：符合约定\n依据：callback 始终为固定文本 [hidden]；attempt > 1 时仅合并 attempt 字段，保留当次值且不会覆盖 callback。\n建议：保留 callback 固定脱敏及 RETRY_FIELDS 仅允许 attempt 的白名单措施。"}}
+{"type":"turn.completed","usage":{"input_tokens":11198,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":102,"reasoning_output_tokens":32}}

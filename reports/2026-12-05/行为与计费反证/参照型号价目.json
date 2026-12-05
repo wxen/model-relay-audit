@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-05T09:50:30.057+08:00",
+  "status": 200,
+  "id": "deepseek-v4.1-flash-fast",
+  "pricing": {
+    "currency": "USD",
+    "input_per_m": 0.01,
+    "cached_input_per_m": 0.002,
+    "output_per_m": 0.08
+  },
+  "response_sha256": "beecd47ae7fb33474bde56fd75c8e6afcdcd65ef20ea4b69a285609e33f4c2fd"
+}

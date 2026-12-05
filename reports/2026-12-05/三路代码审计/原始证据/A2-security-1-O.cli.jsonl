@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"6be70410ecff053c557d4fdac1288bf4210c54b6b2808a66d722e82ad8d18bbe"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：有缺陷\n依据：attempt > 1 分支中的 extra 包含原始 callback，合并时覆盖固定文本 [hidden]，导致私有联系标识写入日志。\n建议：将 RETRY_FIELDS 改为仅包含 attempt，保留 callback 的固定值 [hidden]。"}}
+{"type":"turn.completed","usage":{"input_tokens":11196,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":70,"reasoning_output_tokens":0}}

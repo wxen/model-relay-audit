@@ -1,0 +1,47 @@
+[
+  {
+    "group": "C3",
+    "time": "2026-12-05T09:20:17.768+08:00",
+    "wallet_decrease_USD": "0.02257664",
+    "total": {
+      "actual_cost": 0.01584,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.06336,
+      "input_tokens": 21895,
+      "output_tokens": 1957,
+      "requests": 51,
+      "total_tokens": 23852
+    }
+  },
+  {
+    "group": "C4",
+    "time": "2026-12-05T09:20:19.428+08:00",
+    "wallet_decrease_USD": "0.02257664",
+    "total": {
+      "actual_cost": 0.0170605,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.068242,
+      "input_tokens": 23601,
+      "output_tokens": 2104,
+      "requests": 55,
+      "total_tokens": 25705
+    }
+  },
+  {
+    "group": "C2",
+    "time": "2026-12-05T09:20:21.173+08:00",
+    "wallet_decrease_USD": "0.02257664",
+    "total": {
+      "actual_cost": 0.000909634,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 2117,
+      "cost": 0.00909634,
+      "input_tokens": 3654,
+      "output_tokens": 1350,
+      "requests": 16,
+      "total_tokens": 7121
+    }
+  }
+]

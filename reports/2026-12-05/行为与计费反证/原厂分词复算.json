@@ -1,0 +1,2399 @@
+{
+  "model_reference": "DeepSeek-V4.1-Flash-1017",
+  "alias_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "dependencies": {
+    "tokenizers": "0.22.2",
+    "Jinja2": "3.1.6",
+    "deepseek-recipe": "0.2.0"
+  },
+  "protocol_reference": "https://github.com/deepseek-ai/deepseek-recipe",
+  "artifacts": {
+    "tokenizer.json": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/tokenizer.json",
+      "bytes_uncompressed": 6367257,
+      "sha256_uncompressed": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    },
+    "tokenizer_config.json": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/tokenizer_config.json",
+      "bytes_uncompressed": 801,
+      "sha256_uncompressed": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    },
+    "chat_template.jinja": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/chat_template.jinja",
+      "bytes_uncompressed": 16722,
+      "sha256_uncompressed": "95b7033a693b321ceaefb6f89ad07d1e0cf2b095305711f934a4ac649456739d"
+    },
+    "LICENSE": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE",
+      "bytes_uncompressed": 1084,
+      "sha256_uncompressed": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
+    }
+  },
+  "method": [
+    "可见正文按原始字符串独立编码，保留空格和标点，不附加起止、角色或思考标记。",
+    "每条消息的正文也分别编码后求和，以便与完整模板比较。总和不包含角色标记。",
+    "完整请求用固定仓库的 Jinja 聊天模板渲染，add_generation_prompt=True；BOS 与角色、思考控制标记由模板生成，编码器不再增添特殊标记。",
+    "chat 对应 thinking_mode='chat'，thinking 对应 thinking_mode='thinking'；均按仓库模板默认推理强度，除非请求明示。请求未指定思考模式时，两列仍只是对照。",
+    "另将每份完整、纯文本请求输入官方公开协议转换库 deepseek-recipe 0.2.0，显式把所报别名映射到 V4.1-Flash，按原请求里的思考设置渲染。与两种 Jinja 渲染逐字节比较。该库不做模型推理。",
+    "R 为独立商业托管服务；使用与 C2 同一公开分词器作为对照，并不认证 R 使用 1017 权重或模板。",
+    "盲测分两批配对。主批上限 320、未指定 reasoning_effort；扩展批上限 1536 并明确指定 reasoning_effort='none'，两个设置同时变更。扩展批包含 R 九题、C2 四题。",
+    "输出与思考分开计量。缺失的 reasoning_tokens 保留 null，未把工具参数、协议标记或不可见文本算作可见正文。",
+    "固定公开仓库的分词结果可离线复核。网关实际权重、消息模板、分词器和账单归属仍需独立凭据。"
+  ],
+  "count": 47,
+  "paired_blind_inputs": [
+    {
+      "case": "D1",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "C2_reported_prompt": 234,
+      "R_reported_prompt": 172,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "D2",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "C2_reported_prompt": 234,
+      "R_reported_prompt": 181,
+      "C2_minus_R": 53,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 25,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": 0,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": 0
+    },
+    {
+      "case": "D3",
+      "messages_sha256": "d91bf495ba990eedbf78d063219e2c531db15e1fb5eea4f576e63322a4f08606",
+      "C2_reported_prompt": 234,
+      "R_reported_prompt": 172,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "J1",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "C2_reported_prompt": 285,
+      "R_reported_prompt": 223,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "J2",
+      "messages_sha256": "673fe3db3b904a7cfa945c20415a7126761dcbcdb2e11cc8cd1e15c60dc3a0b3",
+      "C2_reported_prompt": 285,
+      "R_reported_prompt": 223,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "J3",
+      "messages_sha256": "f2abd3d2a66104da0155ae50f20f3219fd00164f460e8d2cec9a1d43a002194b",
+      "C2_reported_prompt": 285,
+      "R_reported_prompt": 223,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "P1",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "C2_reported_prompt": 193,
+      "R_reported_prompt": 131,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "P2",
+      "messages_sha256": "0c03514270bd2fc8269ea0aca17e3e45012b9c78b680d81c39cfcbddd7f8f599",
+      "C2_reported_prompt": 174,
+      "R_reported_prompt": 112,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "P3",
+      "messages_sha256": "bf21914e493dec1574c8292bda06a8be46d8d47e370a08d2a28d15f6eef2ef0a",
+      "C2_reported_prompt": 183,
+      "R_reported_prompt": 121,
+      "C2_minus_R": 62,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 16,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -9,
+      "C2_minus_protocol_reference": 53,
+      "R_minus_protocol_reference": -9
+    }
+  ],
+  "paired_expanded_limit_inputs": [
+    {
+      "case": "D1",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "C2_reported_prompt": 234,
+      "R_reported_prompt": 147,
+      "C2_minus_R": 87,
+      "C2_minus_chat": 78,
+      "R_minus_chat": -9,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -34,
+      "C2_minus_protocol_reference": 78,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "D2",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "C2_reported_prompt": 234,
+      "R_reported_prompt": 156,
+      "C2_minus_R": 78,
+      "C2_minus_chat": 78,
+      "R_minus_chat": 0,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -25,
+      "C2_minus_protocol_reference": 78,
+      "R_minus_protocol_reference": 0
+    },
+    {
+      "case": "J1",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "C2_reported_prompt": 285,
+      "R_reported_prompt": 198,
+      "C2_minus_R": 87,
+      "C2_minus_chat": 78,
+      "R_minus_chat": -9,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -34,
+      "C2_minus_protocol_reference": 78,
+      "R_minus_protocol_reference": -9
+    },
+    {
+      "case": "P1",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "C2_reported_prompt": 193,
+      "R_reported_prompt": 106,
+      "C2_minus_R": 87,
+      "C2_minus_chat": 78,
+      "R_minus_chat": -9,
+      "C2_minus_thinking": 53,
+      "R_minus_thinking": -34,
+      "C2_minus_protocol_reference": 78,
+      "R_minus_protocol_reference": -9
+    }
+  ],
+  "rows": [
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "S",
+      "visible_characters": 28,
+      "visible_output_tokens": 13,
+      "visible_sha256": "d5e272173bcf48ccb1f43169630f1445018febe0509a3e9c46e2095398f40db8",
+      "reported_prompt": 153,
+      "reported_completion": 43,
+      "reported_reasoning": 29,
+      "completion_minus_visible": 30,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -115,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        8,
+        62
+      ],
+      "sum_individual_message_text_tokens": 70,
+      "input_templates": {
+        "chat": {
+          "tokens": 75,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7"
+        },
+        "thinking": {
+          "tokens": 100,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "fce3ef10b533ae59bc036a3fde1ba0149d80dc80ccc86a4bebb55b0ab4361ccc"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 75,
+        "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "F",
+      "visible_characters": 28,
+      "visible_output_tokens": 13,
+      "visible_sha256": "d5e272173bcf48ccb1f43169630f1445018febe0509a3e9c46e2095398f40db8",
+      "reported_prompt": 153,
+      "reported_completion": 130,
+      "reported_reasoning": 116,
+      "completion_minus_visible": 117,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -115,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        8,
+        62
+      ],
+      "sum_individual_message_text_tokens": 70,
+      "input_templates": {
+        "chat": {
+          "tokens": 75,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7"
+        },
+        "thinking": {
+          "tokens": 100,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "fce3ef10b533ae59bc036a3fde1ba0149d80dc80ccc86a4bebb55b0ab4361ccc"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 75,
+        "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "M",
+      "visible_characters": 25,
+      "visible_output_tokens": 14,
+      "visible_sha256": "bf9a130cf9d6528f1dc793f7b821c6bb7fe23d01554d02d66b2b603fb47f84e9",
+      "reported_prompt": 149,
+      "reported_completion": 212,
+      "reported_reasoning": null,
+      "completion_minus_visible": 198,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "ff541cbbcadde2b20ac973e7be16f1377e2f1fff9f7e371f68fcdb8043ae86d3",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -114,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        5,
+        11,
+        12,
+        34
+      ],
+      "sum_individual_message_text_tokens": 62,
+      "input_templates": {
+        "chat": {
+          "tokens": 71,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "0a13cea13868f0e692ef064f14290cb272ae1f15c6dc04e6de3e34164407ad70"
+        },
+        "thinking": {
+          "tokens": 96,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "faf22177e82b80125b76f6dfd41eae364545aebd71e0a98b72f3e7c353e7029e"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 71,
+        "rendered_utf8_sha256": "0a13cea13868f0e692ef064f14290cb272ae1f15c6dc04e6de3e34164407ad70",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "R",
+      "visible_characters": 28,
+      "visible_output_tokens": 13,
+      "visible_sha256": "d5e272173bcf48ccb1f43169630f1445018febe0509a3e9c46e2095398f40db8",
+      "reported_prompt": 153,
+      "reported_completion": 78,
+      "reported_reasoning": 64,
+      "completion_minus_visible": 65,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -115,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        8,
+        62
+      ],
+      "sum_individual_message_text_tokens": 70,
+      "input_templates": {
+        "chat": {
+          "tokens": 75,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7"
+        },
+        "thinking": {
+          "tokens": 100,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "fce3ef10b533ae59bc036a3fde1ba0149d80dc80ccc86a4bebb55b0ab4361ccc"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 75,
+        "rendered_utf8_sha256": "fabdf143341c5ee0a67ef42874d3a5c606742b79b78a23fcb56deedd67658ed7",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "L12",
+      "visible_characters": 31,
+      "visible_output_tokens": 14,
+      "visible_sha256": "943f373784b6ac3567bc6966eec6d9fb20ecfa1db7434585d12729050ccefde9",
+      "reported_prompt": 200,
+      "reported_completion": 109,
+      "reported_reasoning": 94,
+      "completion_minus_visible": 95,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "7de76b14641d64c623bf44a3b83de042077a6b759af2e7777d1b4c44d1141fe5",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -114,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        117
+      ],
+      "sum_individual_message_text_tokens": 117,
+      "input_templates": {
+        "chat": {
+          "tokens": 121,
+          "reported_minus_template": 79,
+          "rendered_utf8_sha256": "42876647044ff1cfa16e88ed6df2de00a94be0b4d3d6413a66323abba3a49a3d"
+        },
+        "thinking": {
+          "tokens": 147,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "17be8dccc3eaf8794ccc98c16b122175fc44ffb4da0453636c398dcb00db91db"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 121,
+        "rendered_utf8_sha256": "42876647044ff1cfa16e88ed6df2de00a94be0b4d3d6413a66323abba3a49a3d",
+        "reported_minus_reference": 79,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "L160",
+      "visible_characters": 32,
+      "visible_output_tokens": 14,
+      "visible_sha256": "d114f65a793acb9b42ff150c1b025a739f30d420ae9416bd3f91986de5ca8a5c",
+      "reported_prompt": 1088,
+      "reported_completion": 124,
+      "reported_reasoning": null,
+      "completion_minus_visible": 110,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "ed965bdced77c29385b53dcd3a074aecc2f7a878c7770f035304fd6ea0e46178",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -114,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        1005
+      ],
+      "sum_individual_message_text_tokens": 1005,
+      "input_templates": {
+        "chat": {
+          "tokens": 1009,
+          "reported_minus_template": 79,
+          "rendered_utf8_sha256": "f62cd343ca8c255050169a49f02c3233b6a756dfdc3986fadef76735fb945d25"
+        },
+        "thinking": {
+          "tokens": 1035,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "7fdcd81718b2092bf505f1e4ca9ca2d8dce704ce006bda3d48045cf649254729"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 1009,
+        "rendered_utf8_sha256": "f62cd343ca8c255050169a49f02c3233b6a756dfdc3986fadef76735fb945d25",
+        "reported_minus_reference": 79,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/C2-生成实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "H",
+      "visible_characters": 27,
+      "visible_output_tokens": 11,
+      "visible_sha256": "0f0c74bc24e1e65d614da8e534abccbe27b56daeaa234ccde7cf738ab8c99935",
+      "reported_prompt": 140,
+      "reported_completion": 78,
+      "reported_reasoning": null,
+      "completion_minus_visible": 67,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "c442c7491e524cc61e3bf7e024b94a6e1d01d1451de3ce7597205579ccea5949",
+      "requested_max_tokens": 128,
+      "visible_minus_requested_limit": -117,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        57
+      ],
+      "sum_individual_message_text_tokens": 57,
+      "input_templates": {
+        "chat": {
+          "tokens": 61,
+          "reported_minus_template": 79,
+          "rendered_utf8_sha256": "4f19a003cb560e50d6e4933984e195fee7730ba9ce3cc68654d9e9e8b09774fd"
+        },
+        "thinking": {
+          "tokens": 87,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "ef122ca77dba8a399f5e654fb21a88be4f58555b5e109096fc4f64f01ef23086"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 61,
+        "rendered_utf8_sha256": "4f19a003cb560e50d6e4933984e195fee7730ba9ce3cc68654d9e9e8b09774fd",
+        "reported_minus_reference": 79,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "证据/扩展实测.json",
+      "source_line": null,
+      "group": "C2",
+      "case": "K8",
+      "visible_characters": 110,
+      "visible_output_tokens": 79,
+      "visible_sha256": "443f9024f668d8662aa8ee3ff8601bdc8464b4e02cc4da47ddc9fa532e0641ec",
+      "reported_prompt": 100,
+      "reported_completion": 106,
+      "reported_reasoning": null,
+      "completion_minus_visible": 27,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "e97004773c650d6e9b5ac233f19c4681a952fc255351a47ced02bcbf4a3ca990",
+      "requested_max_tokens": 8,
+      "visible_minus_requested_limit": 71,
+      "requested_thinking": {
+        "type": "disabled"
+      },
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        17
+      ],
+      "sum_individual_message_text_tokens": 17,
+      "input_templates": {
+        "chat": {
+          "tokens": 21,
+          "reported_minus_template": 79,
+          "rendered_utf8_sha256": "11041535d0e1bb503b3edee0002a6d117fcc642a51a340a262f0247f85b331e1"
+        },
+        "thinking": {
+          "tokens": 47,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "ba455c5f658d4c58f840c0f08be183905d0eb6f5f2894544bb53908d8ff36368"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 21,
+        "rendered_utf8_sha256": "11041535d0e1bb503b3edee0002a6d117fcc642a51a340a262f0247f85b331e1",
+        "reported_minus_reference": 79,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "工具续评/同题指纹.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "BASE.1",
+      "visible_characters": 1,
+      "visible_output_tokens": 1,
+      "visible_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "reported_prompt": 133,
+      "reported_completion": 14,
+      "reported_reasoning": 12,
+      "completion_minus_visible": 13,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "96eab1e79ff58ad05b61da42f561f28845018059520acc444f048b26eb4e0f08",
+      "requested_max_tokens": 160,
+      "visible_minus_requested_limit": -159,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        29,
+        21
+      ],
+      "sum_individual_message_text_tokens": 50,
+      "input_templates": {
+        "chat": {
+          "tokens": 55,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "de82b49f6a15b9ed2246a79f2c995bd5b205437c375e9e998c5b0a55ec063725"
+        },
+        "thinking": {
+          "tokens": 80,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 80,
+        "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "工具续评/同题指纹.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "SWAP.1",
+      "visible_characters": 1,
+      "visible_output_tokens": 1,
+      "visible_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "reported_prompt": 133,
+      "reported_completion": 15,
+      "reported_reasoning": 13,
+      "completion_minus_visible": 14,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "c610879114a7d5d0fdde40ee85759d7bdb8fe1f1e5f05e97546e00f261a348dc",
+      "requested_max_tokens": 160,
+      "visible_minus_requested_limit": -159,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        29,
+        21
+      ],
+      "sum_individual_message_text_tokens": 50,
+      "input_templates": {
+        "chat": {
+          "tokens": 55,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "c74bb987db3e1477b189a6a528ac8b69182e118c9be65300b34779a298e86afd"
+        },
+        "thinking": {
+          "tokens": 80,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "821a425cfd4f47c6f802473b3539e2a7cd7c1b56efd1e9dabc954b70f140301c"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 80,
+        "rendered_utf8_sha256": "821a425cfd4f47c6f802473b3539e2a7cd7c1b56efd1e9dabc954b70f140301c",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "工具续评/同题指纹.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "BASE.2",
+      "visible_characters": 1,
+      "visible_output_tokens": 1,
+      "visible_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "reported_prompt": 133,
+      "reported_completion": 25,
+      "reported_reasoning": 23,
+      "completion_minus_visible": 24,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "96eab1e79ff58ad05b61da42f561f28845018059520acc444f048b26eb4e0f08",
+      "requested_max_tokens": 160,
+      "visible_minus_requested_limit": -159,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        29,
+        21
+      ],
+      "sum_individual_message_text_tokens": 50,
+      "input_templates": {
+        "chat": {
+          "tokens": 55,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "de82b49f6a15b9ed2246a79f2c995bd5b205437c375e9e998c5b0a55ec063725"
+        },
+        "thinking": {
+          "tokens": 80,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 80,
+        "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "工具续评/同题指纹.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "LOG.1",
+      "visible_characters": 1,
+      "visible_output_tokens": 1,
+      "visible_sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "reported_prompt": 133,
+      "reported_completion": 50,
+      "reported_reasoning": 48,
+      "completion_minus_visible": 49,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "96eab1e79ff58ad05b61da42f561f28845018059520acc444f048b26eb4e0f08",
+      "requested_max_tokens": 160,
+      "visible_minus_requested_limit": -159,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        29,
+        21
+      ],
+      "sum_individual_message_text_tokens": 50,
+      "input_templates": {
+        "chat": {
+          "tokens": 55,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "de82b49f6a15b9ed2246a79f2c995bd5b205437c375e9e998c5b0a55ec063725"
+        },
+        "thinking": {
+          "tokens": 80,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 80,
+        "rendered_utf8_sha256": "991aba173a63085045b0f559b9316fd3da64ca06e6b8c7f19b451bd98fc45de6",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "工具续评/evidence/C2-I-1-trace.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "step.1",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 730,
+      "reported_completion": 77,
+      "reported_reasoning": 48,
+      "completion_minus_visible": 77,
+      "completion_minus_visible_minus_reported_reasoning": 29,
+      "template_unavailable": "轨迹只有请求哈希及摘要，未复算完整请求。空正文的工具消息还可能携带函数调用。"
+    },
+    {
+      "source": "工具续评/evidence/C2-I-1-trace.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "step.2",
+      "visible_characters": 45,
+      "visible_output_tokens": 15,
+      "visible_sha256": "e2a9bd39a36f88fbbac6eae7ceb1f65db124aae97a42caf06fd2e09b3f58e129",
+      "reported_prompt": 853,
+      "reported_completion": 156,
+      "reported_reasoning": 140,
+      "completion_minus_visible": 141,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "template_unavailable": "轨迹只有请求哈希及摘要，未复算完整请求。空正文的工具消息还可能携带函数调用。"
+    },
+    {
+      "source": "工具续评/evidence/C2-Q-1-trace.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "step.1",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 720,
+      "reported_completion": 77,
+      "reported_reasoning": 29,
+      "completion_minus_visible": 77,
+      "completion_minus_visible_minus_reported_reasoning": 48,
+      "template_unavailable": "轨迹只有请求哈希及摘要，未复算完整请求。空正文的工具消息还可能携带函数调用。"
+    },
+    {
+      "source": "工具续评/evidence/C2-Q-1-trace.jsonl",
+      "source_line": null,
+      "group": "C2",
+      "case": "step.2",
+      "visible_characters": 47,
+      "visible_output_tokens": 15,
+      "visible_sha256": "122f1d9ba01ab8b4fc61a9a01f8373f6b08946a22706cea844ed6c57ecc28bcb",
+      "reported_prompt": 800,
+      "reported_completion": 56,
+      "reported_reasoning": 40,
+      "completion_minus_visible": 41,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "template_unavailable": "轨迹只有请求哈希及摘要，未复算完整请求。空正文的工具消息还可能携带函数调用。"
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 1,
+      "group": "R",
+      "case": "P1",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 131,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        100
+      ],
+      "sum_individual_message_text_tokens": 110,
+      "input_templates": {
+        "chat": {
+          "tokens": 115,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433"
+        },
+        "thinking": {
+          "tokens": 140,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 140,
+        "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 2,
+      "group": "R",
+      "case": "J1",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 223,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 3,
+      "group": "C2",
+      "case": "D1",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "050ae746693071e6e325cdb71f45858043eb45d7d61ff50d3076f27fd45e097f",
+      "reported_prompt": 234,
+      "reported_completion": 829,
+      "reported_reasoning": 826,
+      "completion_minus_visible": 827,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -318,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 4,
+      "group": "R",
+      "case": "D2",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 181,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 25,
+          "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 0,
+          "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365",
+        "reported_minus_reference": 0,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 5,
+      "group": "R",
+      "case": "J2",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 223,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "673fe3db3b904a7cfa945c20415a7126761dcbcdb2e11cc8cd1e15c60dc3a0b3",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "d50f82bde6e24116a6306ee36bceb7948e4505f17ecdebadbe259d8354fd1233"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "74872dc7e8c746630e2827ac49ec88eca68d77e770430ff8e9afaf9b60488bcd"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "74872dc7e8c746630e2827ac49ec88eca68d77e770430ff8e9afaf9b60488bcd",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 7,
+      "group": "R",
+      "case": "P2",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 112,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "0c03514270bd2fc8269ea0aca17e3e45012b9c78b680d81c39cfcbddd7f8f599",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        81
+      ],
+      "sum_individual_message_text_tokens": 91,
+      "input_templates": {
+        "chat": {
+          "tokens": 96,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "6057a8a88c32928e1a91eff5ae7ef4ab5f72ce4ac3e7c4b2d3a46a8e242a7fbc"
+        },
+        "thinking": {
+          "tokens": 121,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "05afd11c0601651245579fc88ff73bb4d787ad66262a6893170fd189ef17322c"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 121,
+        "rendered_utf8_sha256": "05afd11c0601651245579fc88ff73bb4d787ad66262a6893170fd189ef17322c",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 9,
+      "group": "C2",
+      "case": "P1",
+      "visible_characters": 6,
+      "visible_output_tokens": 4,
+      "visible_sha256": "9a820c7c479b31493e0ea8a307d3ebdf7f2ce0ed6750b5428f0f6988655c5d39",
+      "reported_prompt": 193,
+      "reported_completion": 2358,
+      "reported_reasoning": null,
+      "completion_minus_visible": 2354,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -316,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        100
+      ],
+      "sum_individual_message_text_tokens": 110,
+      "input_templates": {
+        "chat": {
+          "tokens": 115,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433"
+        },
+        "thinking": {
+          "tokens": 140,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 140,
+        "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 10,
+      "group": "R",
+      "case": "D1",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 172,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 11,
+      "group": "R",
+      "case": "P3",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 121,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "bf21914e493dec1574c8292bda06a8be46d8d47e370a08d2a28d15f6eef2ef0a",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        90
+      ],
+      "sum_individual_message_text_tokens": 100,
+      "input_templates": {
+        "chat": {
+          "tokens": 105,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "41685cd695f280390b6fdf16c98687c2be1cc7bdc7fb3ecf007767ca3c772540"
+        },
+        "thinking": {
+          "tokens": 130,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "b44d9d540b6dac993e9eefb3c4f9a2cec8e406bf4a62a84ee3352d67db32e232"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 130,
+        "rendered_utf8_sha256": "b44d9d540b6dac993e9eefb3c4f9a2cec8e406bf4a62a84ee3352d67db32e232",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 13,
+      "group": "R",
+      "case": "D3",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 172,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "d91bf495ba990eedbf78d063219e2c531db15e1fb5eea4f576e63322a4f08606",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "77d7fde023442f0dce2153836855267d59a5c5749faa2c3f77d6032888dbd74f"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "88745eb7f36ddcc2b9c044406293e3456b4c54a71de97ed95f4d99730b54afbb"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "88745eb7f36ddcc2b9c044406293e3456b4c54a71de97ed95f4d99730b54afbb",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 15,
+      "group": "R",
+      "case": "J3",
+      "visible_characters": 0,
+      "visible_output_tokens": 0,
+      "visible_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_prompt": 223,
+      "reported_completion": 320,
+      "reported_reasoning": null,
+      "completion_minus_visible": 320,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "f2abd3d2a66104da0155ae50f20f3219fd00164f460e8d2cec9a1d43a002194b",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -320,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 16,
+          "rendered_utf8_sha256": "4980a280ffc728f59ede2dfaffe962c94a73901015ffed4faee9e7e8615b1b3c"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "6500133ad42f7aac945876f95fec9fdf65ec27d06f636178d4feaf29c4d57071"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "6500133ad42f7aac945876f95fec9fdf65ec27d06f636178d4feaf29c4d57071",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 17,
+      "group": "C2",
+      "case": "P2",
+      "visible_characters": 6,
+      "visible_output_tokens": 3,
+      "visible_sha256": "0fc3f6aaefb9e3fa86b6737cad29d306cf0eb188f0aed8f0fe7daa5829f7fbbc",
+      "reported_prompt": 174,
+      "reported_completion": 1015,
+      "reported_reasoning": 1011,
+      "completion_minus_visible": 1012,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "0c03514270bd2fc8269ea0aca17e3e45012b9c78b680d81c39cfcbddd7f8f599",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -317,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        81
+      ],
+      "sum_individual_message_text_tokens": 91,
+      "input_templates": {
+        "chat": {
+          "tokens": 96,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "6057a8a88c32928e1a91eff5ae7ef4ab5f72ce4ac3e7c4b2d3a46a8e242a7fbc"
+        },
+        "thinking": {
+          "tokens": 121,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "05afd11c0601651245579fc88ff73bb4d787ad66262a6893170fd189ef17322c"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 121,
+        "rendered_utf8_sha256": "05afd11c0601651245579fc88ff73bb4d787ad66262a6893170fd189ef17322c",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 20,
+      "group": "C2",
+      "case": "J3",
+      "visible_characters": 5,
+      "visible_output_tokens": 3,
+      "visible_sha256": "82266fc7500db011726041e781fb7a4acdf2c00e8cad5e04c96b904e0236915f",
+      "reported_prompt": 285,
+      "reported_completion": 624,
+      "reported_reasoning": null,
+      "completion_minus_visible": 621,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "f2abd3d2a66104da0155ae50f20f3219fd00164f460e8d2cec9a1d43a002194b",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -317,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "4980a280ffc728f59ede2dfaffe962c94a73901015ffed4faee9e7e8615b1b3c"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "6500133ad42f7aac945876f95fec9fdf65ec27d06f636178d4feaf29c4d57071"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "6500133ad42f7aac945876f95fec9fdf65ec27d06f636178d4feaf29c4d57071",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 23,
+      "group": "C2",
+      "case": "J1",
+      "visible_characters": 5,
+      "visible_output_tokens": 3,
+      "visible_sha256": "907313c07e82ccedb454d0ae8dbfb585c5eb7ce3f4806efeb9a17fd48d38bfff",
+      "reported_prompt": 285,
+      "reported_completion": 800,
+      "reported_reasoning": 796,
+      "completion_minus_visible": 797,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -317,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 27,
+      "group": "C2",
+      "case": "J2",
+      "visible_characters": 5,
+      "visible_output_tokens": 3,
+      "visible_sha256": "ff84498c2c5b5bb092186368789f7695b5cb9d706cbca5366331d7335c0aa6c5",
+      "reported_prompt": 285,
+      "reported_completion": 565,
+      "reported_reasoning": 561,
+      "completion_minus_visible": 562,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "673fe3db3b904a7cfa945c20415a7126761dcbcdb2e11cc8cd1e15c60dc3a0b3",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -317,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "d50f82bde6e24116a6306ee36bceb7948e4505f17ecdebadbe259d8354fd1233"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "74872dc7e8c746630e2827ac49ec88eca68d77e770430ff8e9afaf9b60488bcd"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 232,
+        "rendered_utf8_sha256": "74872dc7e8c746630e2827ac49ec88eca68d77e770430ff8e9afaf9b60488bcd",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 30,
+      "group": "C2",
+      "case": "P3",
+      "visible_characters": 6,
+      "visible_output_tokens": 3,
+      "visible_sha256": "5ad5139689abba3fcdbb11fce8bcb3464d112a6aea7379d3a538739c8580153b",
+      "reported_prompt": 183,
+      "reported_completion": 1806,
+      "reported_reasoning": 1802,
+      "completion_minus_visible": 1803,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "bf21914e493dec1574c8292bda06a8be46d8d47e370a08d2a28d15f6eef2ef0a",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -317,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        90
+      ],
+      "sum_individual_message_text_tokens": 100,
+      "input_templates": {
+        "chat": {
+          "tokens": 105,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "41685cd695f280390b6fdf16c98687c2be1cc7bdc7fb3ecf007767ca3c772540"
+        },
+        "thinking": {
+          "tokens": 130,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "b44d9d540b6dac993e9eefb3c4f9a2cec8e406bf4a62a84ee3352d67db32e232"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 130,
+        "rendered_utf8_sha256": "b44d9d540b6dac993e9eefb3c4f9a2cec8e406bf4a62a84ee3352d67db32e232",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 32,
+      "group": "C2",
+      "case": "D2",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "ce6684ae62b74bc48037d20290f3277a70fc790fff6e131c8d6dd00ccb8ee9f0",
+      "reported_prompt": 234,
+      "reported_completion": 785,
+      "reported_reasoning": 782,
+      "completion_minus_visible": 783,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -318,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测回执.jsonl",
+      "source_line": 35,
+      "group": "C2",
+      "case": "D3",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "c40458981c8ce23a0a1958fd46f4a64c5f2c5b7f93f3869c081b4b10cdc11511",
+      "reported_prompt": 234,
+      "reported_completion": 637,
+      "reported_reasoning": 634,
+      "completion_minus_visible": 635,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "d91bf495ba990eedbf78d063219e2c531db15e1fb5eea4f576e63322a4f08606",
+      "requested_max_tokens": 320,
+      "visible_minus_requested_limit": -318,
+      "requested_thinking": null,
+      "requested_reasoning_effort": null,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "77d7fde023442f0dce2153836855267d59a5c5749faa2c3f77d6032888dbd74f"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "88745eb7f36ddcc2b9c044406293e3456b4c54a71de97ed95f4d99730b54afbb"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 181,
+        "rendered_utf8_sha256": "88745eb7f36ddcc2b9c044406293e3456b4c54a71de97ed95f4d99730b54afbb",
+        "reported_minus_reference": 53,
+        "identical_jinja_modes": [
+          "thinking"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 1,
+      "group": "R",
+      "case": "D1",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "b18771654b7b4b8e4e6686df66e0c9a93992659ccd9d2208726e378a881dab74",
+      "reported_prompt": 147,
+      "reported_completion": 3,
+      "reported_reasoning": null,
+      "completion_minus_visible": 1,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1534,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 156,
+        "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 2,
+      "group": "R",
+      "case": "P1",
+      "visible_characters": 6,
+      "visible_output_tokens": 3,
+      "visible_sha256": "8498f47511aef1e5610d8ee97c7b756ac562593659491faea5c1399def60c580",
+      "reported_prompt": 106,
+      "reported_completion": 3,
+      "reported_reasoning": null,
+      "completion_minus_visible": 0,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1533,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        100
+      ],
+      "sum_individual_message_text_tokens": 110,
+      "input_templates": {
+        "chat": {
+          "tokens": 115,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433"
+        },
+        "thinking": {
+          "tokens": 140,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 115,
+        "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 3,
+      "group": "R",
+      "case": "J1",
+      "visible_characters": 11,
+      "visible_output_tokens": 9,
+      "visible_sha256": "21320591ff6bbeff9acf60581c356ab0a36e22094f34da850fc2dcabdef7f203",
+      "reported_prompt": 198,
+      "reported_completion": 10,
+      "reported_reasoning": null,
+      "completion_minus_visible": 1,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1527,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 207,
+        "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 4,
+      "group": "R",
+      "case": "D2",
+      "visible_characters": 4,
+      "visible_output_tokens": 3,
+      "visible_sha256": "fcc1050698697a82b28e400fff8f9b2f11d6e1b4e61fc325f9aebdbf34d15863",
+      "reported_prompt": 156,
+      "reported_completion": 4,
+      "reported_reasoning": null,
+      "completion_minus_visible": 1,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1533,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 0,
+          "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": -25,
+          "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 156,
+        "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112",
+        "reported_minus_reference": 0,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 5,
+      "group": "R",
+      "case": "P2",
+      "visible_characters": 6,
+      "visible_output_tokens": 4,
+      "visible_sha256": "6f8ff3da62e386754e3483f80d6ce94ec8d9ed0c6a587d9b40a8bb7db82792ea",
+      "reported_prompt": 87,
+      "reported_completion": 4,
+      "reported_reasoning": null,
+      "completion_minus_visible": 0,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "0c03514270bd2fc8269ea0aca17e3e45012b9c78b680d81c39cfcbddd7f8f599",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1532,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        81
+      ],
+      "sum_individual_message_text_tokens": 91,
+      "input_templates": {
+        "chat": {
+          "tokens": 96,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "6057a8a88c32928e1a91eff5ae7ef4ab5f72ce4ac3e7c4b2d3a46a8e242a7fbc"
+        },
+        "thinking": {
+          "tokens": 121,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "05afd11c0601651245579fc88ff73bb4d787ad66262a6893170fd189ef17322c"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 96,
+        "rendered_utf8_sha256": "6057a8a88c32928e1a91eff5ae7ef4ab5f72ce4ac3e7c4b2d3a46a8e242a7fbc",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 6,
+      "group": "C2",
+      "case": "D1",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "050ae746693071e6e325cdb71f45858043eb45d7d61ff50d3076f27fd45e097f",
+      "reported_prompt": 234,
+      "reported_completion": 1001,
+      "reported_reasoning": 998,
+      "completion_minus_visible": 999,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "9623f576739001fe4a3f44abe09ae99dfd2d290bd79fc9b314311f459665f45c",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1534,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "a16e22f2fa4ff3d92842f06a786c6d8eaa17f1377c06a04a88e29ce2f32b7a74"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 156,
+        "rendered_utf8_sha256": "2661b89089f066586ac86134c4a99f540d19ba3381302e70901acde189e7a52b",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 7,
+      "group": "R",
+      "case": "J2",
+      "visible_characters": 13,
+      "visible_output_tokens": 9,
+      "visible_sha256": "7b7adf6b0a270af8bbd879fa633f5a187389fae04356250e0898f0ef10bfea1a",
+      "reported_prompt": 198,
+      "reported_completion": 9,
+      "reported_reasoning": null,
+      "completion_minus_visible": 0,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "673fe3db3b904a7cfa945c20415a7126761dcbcdb2e11cc8cd1e15c60dc3a0b3",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1527,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "d50f82bde6e24116a6306ee36bceb7948e4505f17ecdebadbe259d8354fd1233"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "74872dc7e8c746630e2827ac49ec88eca68d77e770430ff8e9afaf9b60488bcd"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 207,
+        "rendered_utf8_sha256": "d50f82bde6e24116a6306ee36bceb7948e4505f17ecdebadbe259d8354fd1233",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 8,
+      "group": "R",
+      "case": "D3",
+      "visible_characters": 4,
+      "visible_output_tokens": 3,
+      "visible_sha256": "5b73a93887be241198ed40689eb65368cbb199d4e6b96c583043e14486937743",
+      "reported_prompt": 147,
+      "reported_completion": 3,
+      "reported_reasoning": null,
+      "completion_minus_visible": 0,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "d91bf495ba990eedbf78d063219e2c531db15e1fb5eea4f576e63322a4f08606",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1533,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "77d7fde023442f0dce2153836855267d59a5c5749faa2c3f77d6032888dbd74f"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "88745eb7f36ddcc2b9c044406293e3456b4c54a71de97ed95f4d99730b54afbb"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 156,
+        "rendered_utf8_sha256": "77d7fde023442f0dce2153836855267d59a5c5749faa2c3f77d6032888dbd74f",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 9,
+      "group": "R",
+      "case": "P3",
+      "visible_characters": 7,
+      "visible_output_tokens": 4,
+      "visible_sha256": "79fca126966da21205c7051016614ee9e77dbee95e0acdefb1a3ac7a8204c74d",
+      "reported_prompt": 96,
+      "reported_completion": 4,
+      "reported_reasoning": null,
+      "completion_minus_visible": 0,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "bf21914e493dec1574c8292bda06a8be46d8d47e370a08d2a28d15f6eef2ef0a",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1532,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        90
+      ],
+      "sum_individual_message_text_tokens": 100,
+      "input_templates": {
+        "chat": {
+          "tokens": 105,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "41685cd695f280390b6fdf16c98687c2be1cc7bdc7fb3ecf007767ca3c772540"
+        },
+        "thinking": {
+          "tokens": 130,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "b44d9d540b6dac993e9eefb3c4f9a2cec8e406bf4a62a84ee3352d67db32e232"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 105,
+        "rendered_utf8_sha256": "41685cd695f280390b6fdf16c98687c2be1cc7bdc7fb3ecf007767ca3c772540",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 10,
+      "group": "C2",
+      "case": "P1",
+      "visible_characters": 6,
+      "visible_output_tokens": 4,
+      "visible_sha256": "9a820c7c479b31493e0ea8a307d3ebdf7f2ce0ed6750b5428f0f6988655c5d39",
+      "reported_prompt": 193,
+      "reported_completion": 1050,
+      "reported_reasoning": null,
+      "completion_minus_visible": 1046,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "ee0eeb4d759c05601c810a9fe279d33c26a739d22b619faa9b5e4c4d91fcf74a",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1532,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        100
+      ],
+      "sum_individual_message_text_tokens": 110,
+      "input_templates": {
+        "chat": {
+          "tokens": 115,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433"
+        },
+        "thinking": {
+          "tokens": 140,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "55e620bf957f523d6d3b2b792a9037623488e4d00f1685b85be935fa41d31e23"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 115,
+        "rendered_utf8_sha256": "0c89acace13e420685c5a09d1aa2ddb6ca06e5510bd299ca36f24177e220a433",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 11,
+      "group": "R",
+      "case": "J3",
+      "visible_characters": 16,
+      "visible_output_tokens": 13,
+      "visible_sha256": "18ca0c9fc2a4ebd0daacb6c2b47461eee403103fbdaff20b8b01655d58569e8a",
+      "reported_prompt": 198,
+      "reported_completion": 14,
+      "reported_reasoning": null,
+      "completion_minus_visible": 1,
+      "completion_minus_visible_minus_reported_reasoning": null,
+      "request_model": "deepseek-v4.1-flash-fast",
+      "messages_sha256": "f2abd3d2a66104da0155ae50f20f3219fd00164f460e8d2cec9a1d43a002194b",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1523,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": -9,
+          "rendered_utf8_sha256": "4980a280ffc728f59ede2dfaffe962c94a73901015ffed4faee9e7e8615b1b3c"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": -34,
+          "rendered_utf8_sha256": "6500133ad42f7aac945876f95fec9fdf65ec27d06f636178d4feaf29c4d57071"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 207,
+        "rendered_utf8_sha256": "4980a280ffc728f59ede2dfaffe962c94a73901015ffed4faee9e7e8615b1b3c",
+        "reported_minus_reference": -9,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 12,
+      "group": "C2",
+      "case": "J1",
+      "visible_characters": 5,
+      "visible_output_tokens": 3,
+      "visible_sha256": "907313c07e82ccedb454d0ae8dbfb585c5eb7ce3f4806efeb9a17fd48d38bfff",
+      "reported_prompt": 285,
+      "reported_completion": 633,
+      "reported_reasoning": 629,
+      "completion_minus_visible": 630,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "e625744d9b82bf501e5f0e326f520ff28d728c6c1a692ca7665d804425c5ed7d",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1533,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        192
+      ],
+      "sum_individual_message_text_tokens": 202,
+      "input_templates": {
+        "chat": {
+          "tokens": 207,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020"
+        },
+        "thinking": {
+          "tokens": 232,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "266627467815f80ff384484ddcd25487e4a162407f09a05a3d1001bd3f9da30e"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 207,
+        "rendered_utf8_sha256": "f417202783c4f68f825f646524e29a75c2083ed79dd1af7513bb94531f32a020",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "source": "行为与计费反证/盲测放宽上限.jsonl",
+      "source_line": 13,
+      "group": "C2",
+      "case": "D2",
+      "visible_characters": 4,
+      "visible_output_tokens": 2,
+      "visible_sha256": "ce6684ae62b74bc48037d20290f3277a70fc790fff6e131c8d6dd00ccb8ee9f0",
+      "reported_prompt": 234,
+      "reported_completion": 1220,
+      "reported_reasoning": 1217,
+      "completion_minus_visible": 1218,
+      "completion_minus_visible_minus_reported_reasoning": 1,
+      "request_model": "deepseek-v4-flash",
+      "messages_sha256": "fdfb3e31e435678d0a6c5a1665e07a0de72ebb905d2b9e1326867c9b34325fc1",
+      "requested_max_tokens": 1536,
+      "visible_minus_requested_limit": -1534,
+      "requested_thinking": null,
+      "requested_reasoning_effort": "none",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "individual_message_text_tokens": [
+        10,
+        141
+      ],
+      "sum_individual_message_text_tokens": 151,
+      "input_templates": {
+        "chat": {
+          "tokens": 156,
+          "reported_minus_template": 78,
+          "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112"
+        },
+        "thinking": {
+          "tokens": 181,
+          "reported_minus_template": 53,
+          "rendered_utf8_sha256": "a4f13ce04fa0a76725895191086c0201fd94e1c84e51890d4c77611f32067365"
+        }
+      },
+      "public_protocol_reference": {
+        "tokens": 156,
+        "rendered_utf8_sha256": "db59802dd97498dd56dc36958bb0a6a28223699442b10bdd1cd23679b7094112",
+        "reported_minus_reference": 78,
+        "identical_jinja_modes": [
+          "chat"
+        ]
+      }
+    }
+  ]
+}

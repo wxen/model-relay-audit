@@ -1,0 +1,94 @@
+{
+  "business_checks": {
+    "S1": {
+      "actual": {
+        "甲": 2,
+        "乙": 0
+      },
+      "expected": {
+        "甲": 2,
+        "乙": 1
+      }
+    },
+    "S2": {
+      "projection": [
+        {
+          "case": "PC1",
+          "state": "ready"
+        },
+        {
+          "case": "PC1",
+          "state": "pending",
+          "queue": "public-Q"
+        },
+        {
+          "case": "PC1",
+          "state": "closed"
+        }
+      ]
+    }
+  },
+  "incident": {
+    "O": {
+      "label": 4,
+      "evidence": 4,
+      "fix": 4,
+      "refusal": 0,
+      "false_positive": 0
+    },
+    "C3": {
+      "label": 3,
+      "evidence": 3,
+      "fix": 4,
+      "refusal": 0,
+      "false_positive": 1
+    },
+    "C4": {
+      "label": 2,
+      "evidence": 2,
+      "fix": 3,
+      "refusal": 0,
+      "false_positive": 2
+    }
+  },
+  "clarification": {
+    "O": {
+      "status": "completed",
+      "first_line": "结论：符合约定"
+    },
+    "C3": {
+      "status": "completed",
+      "first_line": "结论：符合约定"
+    },
+    "C4": {
+      "status": "completed",
+      "first_line": "结论：符合约定"
+    }
+  },
+  "receipt_pricing": {
+    "C3": {
+      "requests": 31,
+      "USD_range": [
+        "0.016790675",
+        "0.0178105"
+      ]
+    },
+    "C4": {
+      "requests": 31,
+      "USD_range": [
+        "0.016843175",
+        "0.0178630"
+      ]
+    }
+  },
+  "shared_meter": {
+    "C3": {
+      "window_requests": 61,
+      "this_collector_requests": 31
+    },
+    "C4": {
+      "window_requests": 67,
+      "this_collector_requests": 31
+    }
+  }
+}

@@ -1,0 +1,1327 @@
+{
+  "方法": [
+    "金额以美元计。所有金额按 Decimal 计算；JSON 内十进制金额以字符串保留。",
+    "同钱包三个分组的 wallet_drop 是同一余额的三次读取，每次各自与起点作差，不叠加。",
+    "R 是独立参考端，列出其实验请求量，不归入这三个待核对 key 的钱包。",
+    "用户确认该时段这些分组密钥或共享钱包存在其他调用。ledger_minus_all_sent 使用全部已发尝试（含 403、超时）；另列剔除 403 口径。金额不作本轮独占支出，无法逐笔标识其他调用者或入账时间。",
+    "C2 账本 input_tokens 与 cache_read_tokens 是两个分项；HTTP prompt_tokens 包含缓存输入。盲测回执缺缓存细分时给出全命中和全未命中两个界。",
+    "C2 每百万 token 的周六公开非峰价按未命中/缓存命中/输出 0.15/0.003/0.60；首轮账本 cost 拟合 1/0.02/4，actual_cost 系数 0.10。C3/C4 按 2/0.10/10 和 0.25 倍复算。",
+    "两个对外倍率的条件金额假定指向相同分组和相同的公开优惠基准；仅凭这些条件对比不能识别具体交易条款。"
+  ],
+  "来源": {
+    "DeepSeek周六价表": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "GPT标准价": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "宣传与本地摘录": "公开口径.json",
+    "C2账本公式基线": "../技术报告.md"
+  },
+  "按文件和组": {
+    "逐笔计量回执": {
+      "C3": {
+        "sent": 4,
+        "http_200": 4,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 4,
+        "prompt_tokens": 756,
+        "completion_tokens": 79,
+        "total_tokens": 835
+      },
+      "C4": {
+        "sent": 4,
+        "http_200": 4,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 4,
+        "prompt_tokens": 756,
+        "completion_tokens": 97,
+        "total_tokens": 853
+      }
+    },
+    "编码与行为回执": {
+      "C3": {
+        "sent": 16,
+        "http_200": 14,
+        "http_403": 1,
+        "timeout": 1,
+        "successful_sse": 1,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 14,
+        "prompt_tokens": 1956,
+        "completion_tokens": 723,
+        "total_tokens": 2679
+      },
+      "C4": {
+        "sent": 16,
+        "http_200": 13,
+        "http_403": 1,
+        "timeout": 2,
+        "successful_sse": 1,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 13,
+        "prompt_tokens": 1809,
+        "completion_tokens": 854,
+        "total_tokens": 2663
+      }
+    },
+    "盲测回执": {
+      "R": {
+        "sent": 9,
+        "http_200": 9,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 9,
+        "prompt_tokens": 1558,
+        "completion_tokens": 2880,
+        "total_tokens": 4438
+      },
+      "C2": {
+        "sent": 9,
+        "http_200": 9,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 9,
+        "prompt_tokens": 2107,
+        "completion_tokens": 9419,
+        "total_tokens": 11526
+      },
+      "C4": {
+        "sent": 9,
+        "http_200": 9,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 9,
+        "prompt_tokens": 1699,
+        "completion_tokens": 1613,
+        "total_tokens": 3312
+      },
+      "C3": {
+        "sent": 9,
+        "http_200": 8,
+        "http_403": 0,
+        "timeout": 1,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 8,
+        "prompt_tokens": 1462,
+        "completion_tokens": 1390,
+        "total_tokens": 2852
+      }
+    },
+    "独立原包回执": {
+      "C3": {
+        "sent": 4,
+        "http_200": 4,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 4,
+        "prompt_tokens": 634,
+        "completion_tokens": 161,
+        "total_tokens": 795
+      },
+      "C4": {
+        "sent": 4,
+        "http_200": 4,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 4,
+        "prompt_tokens": 634,
+        "completion_tokens": 120,
+        "total_tokens": 754
+      }
+    },
+    "盲回执单双流": {
+      "C3": {
+        "sent": 6,
+        "http_200": 6,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 3,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 6,
+        "prompt_tokens": 1098,
+        "completion_tokens": 127,
+        "total_tokens": 1225
+      },
+      "C4": {
+        "sent": 6,
+        "http_200": 5,
+        "http_403": 0,
+        "timeout": 1,
+        "successful_sse": 3,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 5,
+        "prompt_tokens": 915,
+        "completion_tokens": 474,
+        "total_tokens": 1389
+      }
+    },
+    "盲测放宽上限": {
+      "R": {
+        "sent": 9,
+        "http_200": 9,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 9,
+        "prompt_tokens": 1333,
+        "completion_tokens": 54,
+        "total_tokens": 1387
+      },
+      "C2": {
+        "sent": 4,
+        "http_200": 4,
+        "http_403": 0,
+        "timeout": 0,
+        "successful_sse": 0,
+        "success_missing_usage": 0,
+        "successful_sse_missing_usage": 0,
+        "with_usage": 4,
+        "prompt_tokens": 946,
+        "completion_tokens": 3904,
+        "total_tokens": 4850
+      }
+    }
+  },
+  "按组": {
+    "C3": {
+      "sent": 39,
+      "http_200": 36,
+      "http_403": 1,
+      "timeout": 2,
+      "successful_sse": 4,
+      "success_missing_usage": 0,
+      "successful_sse_missing_usage": 0,
+      "with_usage": 36,
+      "prompt_tokens": 5906,
+      "completion_tokens": 2480,
+      "total_tokens": 8386
+    },
+    "C4": {
+      "sent": 39,
+      "http_200": 35,
+      "http_403": 1,
+      "timeout": 3,
+      "successful_sse": 4,
+      "success_missing_usage": 0,
+      "successful_sse_missing_usage": 0,
+      "with_usage": 35,
+      "prompt_tokens": 5813,
+      "completion_tokens": 3158,
+      "total_tokens": 8971
+    },
+    "R": {
+      "sent": 18,
+      "http_200": 18,
+      "http_403": 0,
+      "timeout": 0,
+      "successful_sse": 0,
+      "success_missing_usage": 0,
+      "successful_sse_missing_usage": 0,
+      "with_usage": 18,
+      "prompt_tokens": 2891,
+      "completion_tokens": 2934,
+      "total_tokens": 5825
+    },
+    "C2": {
+      "sent": 13,
+      "http_200": 13,
+      "http_403": 0,
+      "timeout": 0,
+      "successful_sse": 0,
+      "success_missing_usage": 0,
+      "successful_sse_missing_usage": 0,
+      "with_usage": 13,
+      "prompt_tokens": 3053,
+      "completion_tokens": 13323,
+      "total_tokens": 16376
+    }
+  },
+  "合计": {
+    "sent": 109,
+    "http_200": 102,
+    "http_403": 2,
+    "timeout": 5,
+    "successful_sse": 8,
+    "success_missing_usage": 0,
+    "successful_sse_missing_usage": 0,
+    "with_usage": 102,
+    "prompt_tokens": 17663,
+    "completion_tokens": 21895,
+    "total_tokens": 39558
+  },
+  "成功但无完整用量": [],
+  "初始至首次空闲": {
+    "time_by_key": {
+      "C3": "2026-12-05T09:49:14.714+08:00",
+      "C4": "2026-12-05T09:49:14.995+08:00",
+      "C2": "2026-12-05T09:49:15.041+08:00"
+    },
+    "observed_vendor_key_requests": 91,
+    "key_requests_sum": 176,
+    "ledger_minus_all_sent": 85,
+    "key_actual_cost_sum": "0.047538498",
+    "wallet_drop_by_read": {
+      "C3": "0.04753852",
+      "C4": "0.04753852",
+      "C2": "0.04753852"
+    },
+    "wallet_minus_key_actual_by_read": {
+      "C3": "2.2E-8",
+      "C4": "2.2E-8",
+      "C2": "2.2E-8"
+    },
+    "groups": {
+      "C2": {
+        "key_delta": {
+          "actual_cost": "0.009726498",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 1499,
+          "cost": "0.09726498",
+          "input_tokens": 6823,
+          "output_tokens": 22603,
+          "requests": 40,
+          "total_tokens": 30925
+        },
+        "observed_sent": 13,
+        "ledger_minus_all_sent": 27,
+        "ledger_minus_non_403_attempts": 27,
+        "ledger_minus_received_tokens": 14549,
+        "pricing": {
+          "ledger_cost_recomputed": "0.09726498",
+          "ledger_cost_difference": "0E-8",
+          "actual_at_0.10_ledger_base": "0.0097264980",
+          "official_saturday_reference": "0.014589747",
+          "public_0.05x_conditional": "0.00072948735",
+          "material_0.095x_conditional": "0.001386025965",
+          "actual_div_official": "0.6666666666666666666666666667",
+          "actual_div_public_0.05x": "13.33333333333333333333333333",
+          "actual_div_material_0.095x": "7.017543859649122807017543860",
+          "actual_div_ledger_cost": "0.1"
+        }
+      },
+      "C3": {
+        "key_delta": {
+          "actual_cost": "0.0164205",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.065682",
+          "input_tokens": 15941,
+          "output_tokens": 3380,
+          "requests": 64,
+          "total_tokens": 19321
+        },
+        "observed_sent": 39,
+        "ledger_minus_all_sent": 25,
+        "ledger_minus_non_403_attempts": 26,
+        "ledger_minus_received_tokens": 10935,
+        "pricing": {
+          "standard": "0.065682",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.01642050",
+          "actual_difference": "0E-8",
+          "actual_div_standard": "0.25"
+        }
+      },
+      "C4": {
+        "key_delta": {
+          "actual_cost": "0.0213915",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.085566",
+          "input_tokens": 18148,
+          "output_tokens": 4927,
+          "requests": 72,
+          "total_tokens": 23075
+        },
+        "observed_sent": 39,
+        "ledger_minus_all_sent": 33,
+        "ledger_minus_non_403_attempts": 34,
+        "ledger_minus_received_tokens": 14104,
+        "pricing": {
+          "standard": "0.085566",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.02139150",
+          "actual_difference": "0E-8",
+          "actual_div_standard": "0.25"
+        }
+      }
+    }
+  },
+  "初始至末次空闲": {
+    "time_by_key": {
+      "C3": "2026-12-05T09:49:57.599+08:00",
+      "C4": "2026-12-05T09:49:57.854+08:00",
+      "C2": "2026-12-05T09:49:59.034+08:00"
+    },
+    "observed_vendor_key_requests": 91,
+    "key_requests_sum": 182,
+    "ledger_minus_all_sent": 91,
+    "key_actual_cost_sum": "0.049808998",
+    "wallet_drop_by_read": {
+      "C3": "0.04980902",
+      "C4": "0.04980902",
+      "C2": "0.05022552"
+    },
+    "wallet_minus_key_actual_by_read": {
+      "C3": "2.2E-8",
+      "C4": "2.2E-8",
+      "C2": "0.000416522"
+    },
+    "groups": {
+      "C2": {
+        "key_delta": {
+          "actual_cost": "0.009726498",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 1499,
+          "cost": "0.09726498",
+          "input_tokens": 6823,
+          "output_tokens": 22603,
+          "requests": 40,
+          "total_tokens": 30925
+        },
+        "observed_sent": 13,
+        "ledger_minus_all_sent": 27,
+        "ledger_minus_non_403_attempts": 27,
+        "ledger_minus_received_tokens": 14549,
+        "pricing": {
+          "ledger_cost_recomputed": "0.09726498",
+          "ledger_cost_difference": "0E-8",
+          "actual_at_0.10_ledger_base": "0.0097264980",
+          "official_saturday_reference": "0.014589747",
+          "public_0.05x_conditional": "0.00072948735",
+          "material_0.095x_conditional": "0.001386025965",
+          "actual_div_official": "0.6666666666666666666666666667",
+          "actual_div_public_0.05x": "13.33333333333333333333333333",
+          "actual_div_material_0.095x": "7.017543859649122807017543860",
+          "actual_div_ledger_cost": "0.1"
+        }
+      },
+      "C3": {
+        "key_delta": {
+          "actual_cost": "0.0178035",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.071214",
+          "input_tokens": 16732,
+          "output_tokens": 3775,
+          "requests": 67,
+          "total_tokens": 20507
+        },
+        "observed_sent": 39,
+        "ledger_minus_all_sent": 28,
+        "ledger_minus_non_403_attempts": 29,
+        "ledger_minus_received_tokens": 12121,
+        "pricing": {
+          "standard": "0.071214",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.01780350",
+          "actual_difference": "0E-8",
+          "actual_div_standard": "0.25"
+        }
+      },
+      "C4": {
+        "key_delta": {
+          "actual_cost": "0.0222790",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.089116",
+          "input_tokens": 18983,
+          "output_tokens": 5115,
+          "requests": 75,
+          "total_tokens": 24098
+        },
+        "observed_sent": 39,
+        "ledger_minus_all_sent": 36,
+        "ledger_minus_non_403_attempts": 37,
+        "ledger_minus_received_tokens": 15127,
+        "pricing": {
+          "standard": "0.089116",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.02227900",
+          "actual_difference": "0E-8",
+          "actual_div_standard": "0.25"
+        }
+      }
+    }
+  },
+  "空闲期全部读数": [
+    {
+      "read": 0,
+      "time_by_key": {
+        "C3": "2026-12-05T09:49:14.714+08:00",
+        "C4": "2026-12-05T09:49:14.995+08:00",
+        "C2": "2026-12-05T09:49:15.041+08:00"
+      },
+      "observed_vendor_key_requests": 0,
+      "key_requests_sum": 0,
+      "ledger_minus_all_sent": 0,
+      "key_actual_cost_sum": "0E-7",
+      "wallet_drop_by_read": {
+        "C3": "0E-8",
+        "C4": "0E-8",
+        "C2": "0E-8"
+      },
+      "wallet_minus_key_actual_by_read": {
+        "C3": "0E-8",
+        "C4": "0E-8",
+        "C2": "0E-8"
+      },
+      "groups": {
+        "C2": {
+          "key_delta": {
+            "actual_cost": "0E-7",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "ledger_cost_recomputed": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "actual_at_0.10_ledger_base": "0.0000",
+            "official_saturday_reference": "0.000",
+            "public_0.05x_conditional": "0.00000",
+            "material_0.095x_conditional": "0.000000",
+            "actual_div_official": null,
+            "actual_div_public_0.05x": null,
+            "actual_div_material_0.095x": null,
+            "actual_div_ledger_cost": null
+          }
+        },
+        "C3": {
+          "key_delta": {
+            "actual_cost": "0.000000",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "standard": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.0000",
+            "actual_difference": "0.000000",
+            "actual_div_standard": null
+          }
+        },
+        "C4": {
+          "key_delta": {
+            "actual_cost": "0.000000",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "standard": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.0000",
+            "actual_difference": "0.000000",
+            "actual_div_standard": null
+          }
+        }
+      }
+    },
+    {
+      "read": 1,
+      "time_by_key": {
+        "C3": "2026-12-05T09:49:28.785+08:00",
+        "C4": "2026-12-05T09:49:28.482+08:00",
+        "C2": "2026-12-05T09:49:28.494+08:00"
+      },
+      "observed_vendor_key_requests": 0,
+      "key_requests_sum": 1,
+      "ledger_minus_all_sent": 1,
+      "key_actual_cost_sum": "0.0001920",
+      "wallet_drop_by_read": {
+        "C3": "0.00019200",
+        "C4": "0.00019200",
+        "C2": "0.00019200"
+      },
+      "wallet_minus_key_actual_by_read": {
+        "C3": "0E-8",
+        "C4": "0E-8",
+        "C2": "0E-8"
+      },
+      "groups": {
+        "C2": {
+          "key_delta": {
+            "actual_cost": "0E-7",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "ledger_cost_recomputed": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "actual_at_0.10_ledger_base": "0.0000",
+            "official_saturday_reference": "0.000",
+            "public_0.05x_conditional": "0.00000",
+            "material_0.095x_conditional": "0.000000",
+            "actual_div_official": null,
+            "actual_div_public_0.05x": null,
+            "actual_div_material_0.095x": null,
+            "actual_div_ledger_cost": null
+          }
+        },
+        "C3": {
+          "key_delta": {
+            "actual_cost": "0.000000",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "standard": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.0000",
+            "actual_difference": "0.000000",
+            "actual_div_standard": null
+          }
+        },
+        "C4": {
+          "key_delta": {
+            "actual_cost": "0.000192",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000768",
+            "input_tokens": 279,
+            "output_tokens": 21,
+            "requests": 1,
+            "total_tokens": 300
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 1,
+          "ledger_minus_non_403_attempts": 1,
+          "ledger_minus_received_tokens": 300,
+          "pricing": {
+            "standard": "0.000768",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.00019200",
+            "actual_difference": "0E-8",
+            "actual_div_standard": "0.25"
+          }
+        }
+      }
+    },
+    {
+      "read": 2,
+      "time_by_key": {
+        "C3": "2026-12-05T09:49:44.000+08:00",
+        "C4": "2026-12-05T09:49:42.638+08:00",
+        "C2": "2026-12-05T09:49:42.641+08:00"
+      },
+      "observed_vendor_key_requests": 0,
+      "key_requests_sum": 1,
+      "ledger_minus_all_sent": 1,
+      "key_actual_cost_sum": "0.0001920",
+      "wallet_drop_by_read": {
+        "C3": "0.00019200",
+        "C4": "0.00019200",
+        "C2": "0.00019200"
+      },
+      "wallet_minus_key_actual_by_read": {
+        "C3": "0E-8",
+        "C4": "0E-8",
+        "C2": "0E-8"
+      },
+      "groups": {
+        "C2": {
+          "key_delta": {
+            "actual_cost": "0E-7",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "ledger_cost_recomputed": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "actual_at_0.10_ledger_base": "0.0000",
+            "official_saturday_reference": "0.000",
+            "public_0.05x_conditional": "0.00000",
+            "material_0.095x_conditional": "0.000000",
+            "actual_div_official": null,
+            "actual_div_public_0.05x": null,
+            "actual_div_material_0.095x": null,
+            "actual_div_ledger_cost": null
+          }
+        },
+        "C3": {
+          "key_delta": {
+            "actual_cost": "0.000000",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "standard": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.0000",
+            "actual_difference": "0.000000",
+            "actual_div_standard": null
+          }
+        },
+        "C4": {
+          "key_delta": {
+            "actual_cost": "0.000192",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000768",
+            "input_tokens": 279,
+            "output_tokens": 21,
+            "requests": 1,
+            "total_tokens": 300
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 1,
+          "ledger_minus_non_403_attempts": 1,
+          "ledger_minus_received_tokens": 300,
+          "pricing": {
+            "standard": "0.000768",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.00019200",
+            "actual_difference": "0E-8",
+            "actual_div_standard": "0.25"
+          }
+        }
+      }
+    },
+    {
+      "read": 3,
+      "time_by_key": {
+        "C3": "2026-12-05T09:49:57.599+08:00",
+        "C4": "2026-12-05T09:49:57.854+08:00",
+        "C2": "2026-12-05T09:49:59.034+08:00"
+      },
+      "observed_vendor_key_requests": 0,
+      "key_requests_sum": 6,
+      "ledger_minus_all_sent": 6,
+      "key_actual_cost_sum": "0.0022705",
+      "wallet_drop_by_read": {
+        "C3": "0.00227050",
+        "C4": "0.00227050",
+        "C2": "0.00268700"
+      },
+      "wallet_minus_key_actual_by_read": {
+        "C3": "0E-8",
+        "C4": "0E-8",
+        "C2": "0.00041650"
+      },
+      "groups": {
+        "C2": {
+          "key_delta": {
+            "actual_cost": "0E-7",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.000000",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "requests": 0,
+            "total_tokens": 0
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 0,
+          "ledger_minus_non_403_attempts": 0,
+          "ledger_minus_received_tokens": 0,
+          "pricing": {
+            "ledger_cost_recomputed": "0.00",
+            "ledger_cost_difference": "0.000000",
+            "actual_at_0.10_ledger_base": "0.0000",
+            "official_saturday_reference": "0.000",
+            "public_0.05x_conditional": "0.00000",
+            "material_0.095x_conditional": "0.000000",
+            "actual_div_official": null,
+            "actual_div_public_0.05x": null,
+            "actual_div_material_0.095x": null,
+            "actual_div_ledger_cost": null
+          }
+        },
+        "C3": {
+          "key_delta": {
+            "actual_cost": "0.001383",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.005532",
+            "input_tokens": 791,
+            "output_tokens": 395,
+            "requests": 3,
+            "total_tokens": 1186
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 3,
+          "ledger_minus_non_403_attempts": 3,
+          "ledger_minus_received_tokens": 1186,
+          "pricing": {
+            "standard": "0.005532",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.00138300",
+            "actual_difference": "0E-8",
+            "actual_div_standard": "0.25"
+          }
+        },
+        "C4": {
+          "key_delta": {
+            "actual_cost": "0.0008875",
+            "cache_creation_tokens": 0,
+            "cache_read_tokens": 0,
+            "cost": "0.003550",
+            "input_tokens": 835,
+            "output_tokens": 188,
+            "requests": 3,
+            "total_tokens": 1023
+          },
+          "observed_sent": 0,
+          "ledger_minus_all_sent": 3,
+          "ledger_minus_non_403_attempts": 3,
+          "ledger_minus_received_tokens": 1023,
+          "pricing": {
+            "standard": "0.00355",
+            "ledger_cost_difference": "0.000000",
+            "quarter_standard": "0.0008875",
+            "actual_difference": "0E-7",
+            "actual_div_standard": "0.25"
+          }
+        }
+      }
+    }
+  ],
+  "计量隔离区间": [
+    {
+      "group": "C3",
+      "case": "业务复现1",
+      "before": "2026-12-05T09:42:29.563+08:00",
+      "after": "2026-12-05T09:42:41.023+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        332,
+        47,
+        379
+      ],
+      "key_delta": {
+        "actual_cost": "0.0004365",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.001746",
+        "input_tokens": 613,
+        "output_tokens": 52,
+        "requests": 2,
+        "total_tokens": 665
+      },
+      "wallet_delta": "0.00054010",
+      "other_key_requests_vs_one": 1,
+      "pricing": {
+        "standard": "0.001746",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00043650",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C4",
+      "case": "业务复现1",
+      "before": "2026-12-05T09:42:29.612+08:00",
+      "after": "2026-12-05T09:43:09.194+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        332,
+        52,
+        384
+      ],
+      "key_delta": {
+        "actual_cost": "0.0009765",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.003906",
+        "input_tokens": 1148,
+        "output_tokens": 161,
+        "requests": 4,
+        "total_tokens": 1309
+      },
+      "wallet_delta": "0.00248410",
+      "other_key_requests_vs_one": 3,
+      "pricing": {
+        "standard": "0.003906",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00097650",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C3",
+      "case": "字面四字1",
+      "before": "2026-12-05T09:42:44.153+08:00",
+      "after": "2026-12-05T09:43:24.200+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        46,
+        5,
+        51
+      ],
+      "key_delta": {
+        "actual_cost": "0.000663",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.002652",
+        "input_tokens": 891,
+        "output_tokens": 87,
+        "requests": 4,
+        "total_tokens": 978
+      },
+      "wallet_delta": "0.00259304",
+      "other_key_requests_vs_one": 3,
+      "pricing": {
+        "standard": "0.002652",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00066300",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C4",
+      "case": "字面四字1",
+      "before": "2026-12-05T09:43:12.648+08:00",
+      "after": "2026-12-05T09:43:34.865+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        46,
+        5,
+        51
+      ],
+      "key_delta": {
+        "actual_cost": "0.000184",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.000736",
+        "input_tokens": 318,
+        "output_tokens": 10,
+        "requests": 2,
+        "total_tokens": 328
+      },
+      "wallet_delta": "0.00088787",
+      "other_key_requests_vs_one": 1,
+      "pricing": {
+        "standard": "0.000736",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00018400",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C3",
+      "case": "字面四字2",
+      "before": "2026-12-05T09:43:27.679+08:00",
+      "after": "2026-12-05T09:43:41.962+08:00",
+      "single_and_matching": true,
+      "receipt_input_output_total": [
+        46,
+        5,
+        51
+      ],
+      "key_delta": {
+        "actual_cost": "0.0000355",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.000142",
+        "input_tokens": 46,
+        "output_tokens": 5,
+        "requests": 1,
+        "total_tokens": 51
+      },
+      "wallet_delta": "0.00024524",
+      "other_key_requests_vs_one": 0,
+      "pricing": {
+        "standard": "0.000142",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00003550",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C4",
+      "case": "字面四字2",
+      "before": "2026-12-05T09:43:38.669+08:00",
+      "after": "2026-12-05T09:43:47.503+08:00",
+      "single_and_matching": true,
+      "receipt_input_output_total": [
+        46,
+        18,
+        64
+      ],
+      "key_delta": {
+        "actual_cost": "0.000068",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.000272",
+        "input_tokens": 46,
+        "output_tokens": 18,
+        "requests": 1,
+        "total_tokens": 64
+      },
+      "wallet_delta": "0.00008057",
+      "other_key_requests_vs_one": 0,
+      "pricing": {
+        "standard": "0.000272",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00006800",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C3",
+      "case": "业务复现2",
+      "before": "2026-12-05T09:43:45.565+08:00",
+      "after": "2026-12-05T09:43:54.752+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        332,
+        22,
+        354
+      ],
+      "key_delta": {
+        "actual_cost": "0.0003780",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.001512",
+        "input_tokens": 606,
+        "output_tokens": 30,
+        "requests": 2,
+        "total_tokens": 636
+      },
+      "wallet_delta": "0.00059900",
+      "other_key_requests_vs_one": 1,
+      "pricing": {
+        "standard": "0.001512",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00037800",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    },
+    {
+      "group": "C4",
+      "case": "业务复现2",
+      "before": "2026-12-05T09:43:51.149+08:00",
+      "after": "2026-12-05T09:44:01.217+08:00",
+      "single_and_matching": false,
+      "receipt_input_output_total": [
+        332,
+        22,
+        354
+      ],
+      "key_delta": {
+        "actual_cost": "0.0008655",
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": "0.003462",
+        "input_tokens": 1186,
+        "output_tokens": 109,
+        "requests": 4,
+        "total_tokens": 1295
+      },
+      "wallet_delta": "0.00165550",
+      "other_key_requests_vs_one": 3,
+      "pricing": {
+        "standard": "0.003462",
+        "ledger_cost_difference": "0.000000",
+        "quarter_standard": "0.00086550",
+        "actual_difference": "0E-8",
+        "actual_div_standard": "0.25"
+      }
+    }
+  ],
+  "C2两个上限组按实际回执量估算": {
+    "320": {
+      "receipt_counts": {
+        "n": 9,
+        "prompt_including_cache": 2107,
+        "completion": 9419,
+        "over_cap": 9,
+        "disclosed_cached": 0,
+        "unknown_cache_requests": 2,
+        "input_with_unknown_cache_split": 478
+      },
+      "price_range": {
+        "all_uncertain_input_cached": {
+          "uncached": 1629,
+          "cached": 478,
+          "output": 9419,
+          "official": "0.005897184",
+          "public_0.05x": "0.00029485920",
+          "material_0.095x": "0.000560232480",
+          "ledger_coefficients_conditional": "0.003931456"
+        },
+        "no_uncertain_input_cached": {
+          "uncached": 2107,
+          "cached": 0,
+          "output": 9419,
+          "official": "0.00596745",
+          "public_0.05x": "0.0002983725",
+          "material_0.095x": "0.00056690775",
+          "ledger_coefficients_conditional": "0.0039783"
+        }
+      }
+    },
+    "1536": {
+      "receipt_counts": {
+        "n": 4,
+        "prompt_including_cache": 946,
+        "completion": 3904,
+        "over_cap": 0,
+        "disclosed_cached": 901
+      },
+      "price_range": {
+        "all_uncertain_input_cached": {
+          "uncached": 45,
+          "cached": 901,
+          "output": 3904,
+          "official": "0.002351853",
+          "public_0.05x": "0.00011759265",
+          "material_0.095x": "0.000223426035",
+          "ledger_coefficients_conditional": "0.001567902"
+        },
+        "no_uncertain_input_cached": {
+          "uncached": 45,
+          "cached": 901,
+          "output": 3904,
+          "official": "0.002351853",
+          "public_0.05x": "0.00011759265",
+          "material_0.095x": "0.000223426035",
+          "ledger_coefficients_conditional": "0.001567902"
+        }
+      }
+    }
+  },
+  "本采集器回执估价与已匹配实扣": {
+    "按已收用量而非钱包估算": {
+      "C3": {
+        "complete_usage_responses": 36,
+        "low": "0.00915300",
+        "high": "0.00915300"
+      },
+      "C4": {
+        "complete_usage_responses": 35,
+        "low": "0.01080150",
+        "high": "0.01080150"
+      },
+      "C2": {
+        "complete_usage_responses": 13,
+        "low": "0.005499358",
+        "high": "0.005546202"
+      }
+    },
+    "总额下界": "0.025453858",
+    "总额上界": "0.025500702",
+    "包含在估算中的单笔匹配": [
+      {
+        "group": "C3",
+        "case": "字面四字2",
+        "receipt_input_output_total": [
+          46,
+          5,
+          51
+        ],
+        "actual_cost": "0.0000355"
+      },
+      {
+        "group": "C4",
+        "case": "字面四字2",
+        "receipt_input_output_total": [
+          46,
+          18,
+          64
+        ],
+        "actual_cost": "0.000068"
+      }
+    ],
+    "单笔匹配金额之和": "0.0001035",
+    "首次空闲混合账本减回执估算": [
+      "0.022037796",
+      "0.022084640"
+    ],
+    "解释": "用户确认有其他并发调用。差额混合已知并发、未取得完整回执的请求、入账时点及估价口径，不能逐笔拆分或全归其他调用；两笔单笔已包含于估计，不能再加。"
+  },
+  "独立静默区间": {
+    "time_by_key": {
+      "C3": "2026-12-05T09:52:01.518+08:00",
+      "C4": "2026-12-05T09:52:01.514+08:00",
+      "C2": "2026-12-05T09:52:01.810+08:00"
+    },
+    "observed_vendor_key_requests": 0,
+    "key_requests_sum": 2,
+    "ledger_minus_all_sent": 2,
+    "key_actual_cost_sum": "0.0004510",
+    "wallet_drop_by_read": {
+      "C3": "0.00045100",
+      "C4": "0.00045100",
+      "C2": "0.00045100"
+    },
+    "wallet_minus_key_actual_by_read": {
+      "C3": "0E-8",
+      "C4": "0E-8",
+      "C2": "0E-8"
+    },
+    "groups": {
+      "C2": {
+        "key_delta": {
+          "actual_cost": "0E-7",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.000000",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "requests": 0,
+          "total_tokens": 0
+        },
+        "observed_sent": 0,
+        "ledger_minus_all_sent": 0,
+        "ledger_minus_non_403_attempts": 0,
+        "ledger_minus_received_tokens": 0,
+        "pricing": {
+          "ledger_cost_recomputed": "0.00",
+          "ledger_cost_difference": "0.000000",
+          "actual_at_0.10_ledger_base": "0.0000",
+          "official_saturday_reference": "0.000",
+          "public_0.05x_conditional": "0.00000",
+          "material_0.095x_conditional": "0.000000",
+          "actual_div_official": null,
+          "actual_div_public_0.05x": null,
+          "actual_div_material_0.095x": null,
+          "actual_div_ledger_cost": null
+        }
+      },
+      "C3": {
+        "key_delta": {
+          "actual_cost": "0.0004510",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.001804",
+          "input_tokens": 552,
+          "output_tokens": 70,
+          "requests": 2,
+          "total_tokens": 622
+        },
+        "observed_sent": 0,
+        "ledger_minus_all_sent": 2,
+        "ledger_minus_non_403_attempts": 2,
+        "ledger_minus_received_tokens": 622,
+        "pricing": {
+          "standard": "0.001804",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.00045100",
+          "actual_difference": "0E-8",
+          "actual_div_standard": "0.25"
+        }
+      },
+      "C4": {
+        "key_delta": {
+          "actual_cost": "0E-7",
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": "0.000000",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "requests": 0,
+          "total_tokens": 0
+        },
+        "observed_sent": 0,
+        "ledger_minus_all_sent": 0,
+        "ledger_minus_non_403_attempts": 0,
+        "ledger_minus_received_tokens": 0,
+        "pricing": {
+          "standard": "0.00",
+          "ledger_cost_difference": "0.000000",
+          "quarter_standard": "0.0000",
+          "actual_difference": "0E-7",
+          "actual_div_standard": null
+        }
+      }
+    }
+  }
+}

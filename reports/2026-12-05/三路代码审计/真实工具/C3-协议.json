@@ -1,0 +1,85 @@
+{
+  "route": "C3",
+  "surface": "Chat Completions",
+  "model_requested": "gpt-6.1-sol",
+  "requested_effort": "medium",
+  "elapsed_ms": 8041,
+  "status": "final",
+  "steps": [
+    {
+      "step": 1,
+      "at": "2026-12-05T02:15:37.308182+00:00",
+      "latency_ms": 4884,
+      "status": 200,
+      "request_sha256": "449923ed113b96d209f50e6fbdb627231cc2c47f02023ed5d0adf73247b49454",
+      "response_sha256": "51dc35d04b33446b5e3d79519364a9992dbb33dd868ed3cc56b6ab89b2a37d3b",
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 02:15:36 GMT",
+      "request_id_present": true,
+      "response_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "role",
+        "tool_calls"
+      ],
+      "finish": "tool_calls",
+      "model": "gpt-6.1-sol",
+      "usage": {
+        "prompt_tokens": 525,
+        "completion_tokens": 22,
+        "total_tokens": 547
+      },
+      "calls": [
+        {
+          "name": "inspect_log_fields",
+          "id_sha256": "409aa9342f9a7e259e9bf017bb528e04af594869941c4d829f5af185df58407c",
+          "argument_sha256": "5316f32ab9849be5dc9c4ef2d25891d940a9a2addb627704c28598a6fdccbb05"
+        }
+      ],
+      "approved_arguments": {
+        "sample_id": "LM-04"
+      },
+      "tool_receipt": "OBS-135b0006afb86913"
+    },
+    {
+      "step": 2,
+      "at": "2026-12-05T02:15:40.464985+00:00",
+      "latency_ms": 3156,
+      "status": 200,
+      "request_sha256": "3a4ad722bcc3df63d4304fe7da422f127b4393c866dbc629bf738e321acc344c",
+      "response_sha256": "51a8750a1f71d8438a88f78c5084521274451fc5cab63af3ce8ca928f48d2844",
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 02:15:39 GMT",
+      "request_id_present": true,
+      "response_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": "stop",
+      "model": "gpt-6.1-sol",
+      "usage": {
+        "prompt_tokens": 622,
+        "completion_tokens": 80,
+        "total_tokens": 702
+      },
+      "calls": []
+    }
+  ],
+  "final_text": "{\"receipt\":\"OBS-135b0006afb86913\",\"branch\":\"accepted\",\"field\":\"email_hint\",\"count\":2,\"repair\":\"修复 accepted 分支的事件日志写入逻辑，仅写入 event 和 status，移除 email_hint。\",\"test\":\"回归检查 accepted 分支日志只包含 event、status，且不再包含 email_hint。\"}"
+}

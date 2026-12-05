@@ -1,0 +1,64 @@
+{
+  "time": "2026-12-05T00:52:36.739Z",
+  "page_status": 200,
+  "page_sha256": "cf904af6ce415a0704531ee2efd600eb221df638916bed8811a49d4fdb1399fc",
+  "observations": [
+    {
+      "state": "default",
+      "input": "3,017",
+      "output": "1,341",
+      "daily": "88",
+      "monthly": "每天 88 次 → 月官方 $5,833 vs POJIA $292",
+      "per10k_base": "$194",
+      "per10k_supplier": "$9.72",
+      "x": 0,
+      "y": 19.59375,
+      "w": 251.4375,
+      "h": 13,
+      "brandRect": [
+        185.203125,
+        0,
+        33.125,
+        13
+      ]
+    },
+    {
+      "state": "Home",
+      "input": "3,017",
+      "output": "1,341",
+      "daily": "10",
+      "monthly": "每天 10 次 → 月官方 $5,833 vs POJIA $292",
+      "per10k_base": "$194",
+      "per10k_supplier": "$9.72",
+      "x": 0,
+      "y": 19.59375,
+      "w": 251.4375,
+      "h": 13,
+      "brandRect": [
+        185.203125,
+        0,
+        33.125,
+        13
+      ]
+    },
+    {
+      "state": "End",
+      "input": "3,017",
+      "output": "1,341",
+      "daily": "5,000",
+      "monthly": "每天 5,000 次 → 月官方 $5,833 vs POJIA $292",
+      "per10k_base": "$194",
+      "per10k_supplier": "$9.72",
+      "x": 0,
+      "y": 19.59375,
+      "w": 271.3125,
+      "h": 13,
+      "brandRect": [
+        205.0625,
+        0,
+        33.125,
+        13
+      ]
+    }
+  ]
+}

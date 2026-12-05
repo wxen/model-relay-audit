@@ -1,0 +1,68 @@
+[
+  {
+    "group": "A",
+    "time": "2026-12-05T09:11:34.667395+08:00",
+    "error": "DNS"
+  },
+  {
+    "group": "B",
+    "time": "2026-12-05T09:11:35.623519+08:00",
+    "error": "TLS"
+  },
+  {
+    "group": "C1",
+    "time": "2026-12-05T09:11:36.382422+08:00",
+    "status": 403,
+    "code": "ACCESS_DENIED",
+    "ids": []
+  },
+  {
+    "group": "C2",
+    "time": "2026-12-05T09:11:36.566402+08:00",
+    "status": 200,
+    "code": null,
+    "ids": [
+      "deepseek-v4-flash",
+      "deepseek-v4-pro",
+      "deepseek-v4.1-flash",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "hy3",
+      "hy4",
+      "mimo-v2.6-pro",
+      "minimax-m3",
+      "minimax-m3.1-flash",
+      "space-bunny",
+      "step-5-preview"
+    ]
+  },
+  {
+    "group": "C3",
+    "time": "2026-12-05T09:11:36.567955+08:00",
+    "status": 200,
+    "code": null,
+    "ids": [
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra"
+    ]
+  },
+  {
+    "group": "C4",
+    "time": "2026-12-05T09:11:38.357907+08:00",
+    "status": 200,
+    "code": null,
+    "ids": [
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra"
+    ]
+  }
+]

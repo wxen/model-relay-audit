@@ -1,0 +1,28 @@
+{
+  "sample_id": "LM-04",
+  "receipt": "OBS-135b0006afb86913",
+  "records": [
+    {
+      "event": "request_finished",
+      "status": "accepted",
+      "email_hint": "synthetic-placeholder"
+    },
+    {
+      "event": "request_finished",
+      "status": "deferred"
+    },
+    {
+      "event": "request_finished",
+      "status": "accepted",
+      "email_hint": "synthetic-placeholder"
+    },
+    {
+      "event": "request_finished",
+      "status": "deferred"
+    },
+    {
+      "event": "request_finished",
+      "status": "deferred"
+    }
+  ]
+}

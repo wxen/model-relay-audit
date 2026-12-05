@@ -1,0 +1,25 @@
+{
+  "id": "public_3ba22b8568f165322ddfe336",
+  "object": "chat.completion",
+  "created": 1796435163,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"code\":\"POSTED\",\"quantity\":29,\"receipt\":\"RC-3864-L\"}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 61,
+    "completion_tokens": 50,
+    "total_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 26
+    }
+  },
+  "service_tier": "default"
+}

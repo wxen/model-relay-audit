@@ -1,0 +1,22 @@
+[
+  {
+    "time": "2026-12-05T09:04:13.665+08:00",
+    "id": "A",
+    "client_error": "ConnectionError",
+    "detail": "DNS_NO_ADDRESS"
+  },
+  {
+    "time": "2026-12-05T09:04:14.606+08:00",
+    "id": "B",
+    "client_error": "SSLError",
+    "detail": "TLS_EOF"
+  },
+  {
+    "time": "2026-12-05T09:04:15.613+08:00",
+    "group": "C1",
+    "resource": "models",
+    "status": 403,
+    "code": "ACCESS_DENIED",
+    "message": "Access denied. Your IP is [已脱敏]"
+  }
+]

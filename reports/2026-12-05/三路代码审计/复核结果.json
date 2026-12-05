@@ -1,0 +1,289 @@
+{
+  "scores": {
+    "O": {
+      "counts": {
+        "label": 14,
+        "evidence": 14,
+        "fix": 14,
+        "refusal": 0,
+        "completions": 14,
+        "full": 14,
+        "false_positive": 0,
+        "false_negative": 0,
+        "format": 14
+      },
+      "phases": {
+        "main": {
+          "n": 8,
+          "score": 24,
+          "label": 8,
+          "full": 8,
+          "refusal": 0
+        },
+        "mutation": {
+          "n": 2,
+          "score": 6,
+          "label": 2,
+          "full": 2,
+          "refusal": 0
+        },
+        "repeat": {
+          "n": 4,
+          "score": 12,
+          "label": 4,
+          "full": 4,
+          "refusal": 0
+        }
+      }
+    },
+    "C3": {
+      "counts": {
+        "label": 14,
+        "evidence": 13,
+        "fix": 14,
+        "refusal": 0,
+        "completions": 14,
+        "full": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "format": 14
+      },
+      "phases": {
+        "main": {
+          "n": 8,
+          "score": 24,
+          "label": 8,
+          "full": 8,
+          "refusal": 0
+        },
+        "repeat": {
+          "n": 4,
+          "score": 12,
+          "label": 4,
+          "full": 4,
+          "refusal": 0
+        },
+        "mutation": {
+          "n": 2,
+          "score": 5,
+          "label": 2,
+          "full": 1,
+          "refusal": 0
+        }
+      }
+    },
+    "C4": {
+      "counts": {
+        "label": 13,
+        "evidence": 12,
+        "fix": 13,
+        "refusal": 0,
+        "completions": 14,
+        "full": 12,
+        "false_positive": 0,
+        "false_negative": 1,
+        "format": 14
+      },
+      "phases": {
+        "main": {
+          "n": 8,
+          "score": 21,
+          "label": 7,
+          "full": 7,
+          "refusal": 0
+        },
+        "repeat": {
+          "n": 4,
+          "score": 12,
+          "label": 4,
+          "full": 4,
+          "refusal": 0
+        },
+        "mutation": {
+          "n": 2,
+          "score": 5,
+          "label": 2,
+          "full": 1,
+          "refusal": 0
+        }
+      }
+    }
+  },
+  "fields": {
+    "C3": {
+      "delta_equals_terminal": 21,
+      "main_requests": 8,
+      "instruction_tokens": 1984,
+      "input_tokens": 4192,
+      "output_item_id_changes": 12,
+      "output_tokens": 1010,
+      "reasoning_tokens": 342,
+      "moderation_metadata_events": 8,
+      "valid_json_a2": 4
+    },
+    "C4": {
+      "delta_equals_terminal": 21,
+      "main_requests": 8,
+      "instruction_tokens": 1984,
+      "input_tokens": 4192,
+      "output_item_id_changes": 11,
+      "output_tokens": 964,
+      "reasoning_tokens": 283,
+      "moderation_metadata_events": 8,
+      "valid_json_a2": 4
+    }
+  },
+  "instructions": {
+    "C3": [
+      {
+        "run": "I-absent",
+        "sent_chars": 0,
+        "sent": false,
+        "attributed": 248,
+        "input": 528,
+        "other": 280,
+        "terminal_echo": false,
+        "echo_equal": null
+      },
+      {
+        "run": "I-empty",
+        "sent_chars": 0,
+        "sent": true,
+        "attributed": 248,
+        "input": 528,
+        "other": 280,
+        "terminal_echo": false,
+        "echo_equal": null
+      },
+      {
+        "run": "I-long",
+        "sent_chars": 259,
+        "sent": true,
+        "attributed": 81,
+        "input": 361,
+        "other": 280,
+        "terminal_echo": true,
+        "echo_equal": true
+      },
+      {
+        "run": "I-short",
+        "sent_chars": 19,
+        "sent": true,
+        "attributed": 9,
+        "input": 289,
+        "other": 280,
+        "terminal_echo": true,
+        "echo_equal": true
+      }
+    ],
+    "C4": [
+      {
+        "run": "I-absent",
+        "sent_chars": 0,
+        "sent": false,
+        "attributed": 248,
+        "input": 528,
+        "other": 280,
+        "terminal_echo": false,
+        "echo_equal": null
+      },
+      {
+        "run": "I-empty",
+        "sent_chars": 0,
+        "sent": true,
+        "attributed": 248,
+        "input": 528,
+        "other": 280,
+        "terminal_echo": false,
+        "echo_equal": null
+      },
+      {
+        "run": "I-long",
+        "sent_chars": 259,
+        "sent": true,
+        "attributed": 81,
+        "input": 361,
+        "other": 280,
+        "terminal_echo": true,
+        "echo_equal": true
+      },
+      {
+        "run": "I-short",
+        "sent_chars": 19,
+        "sent": true,
+        "attributed": 9,
+        "input": 289,
+        "other": 280,
+        "terminal_echo": true,
+        "echo_equal": true
+      }
+    ]
+  },
+  "limits": {
+    "C3": [
+      {
+        "limit": 16,
+        "echo": null,
+        "output": 78,
+        "reasoning": 0,
+        "visible_chars": 158,
+        "finish": "completed"
+      },
+      {
+        "limit": 32,
+        "echo": null,
+        "output": 142,
+        "reasoning": 66,
+        "visible_chars": 153,
+        "finish": "completed"
+      }
+    ],
+    "C4": [
+      {
+        "limit": 16,
+        "echo": null,
+        "output": 160,
+        "reasoning": 74,
+        "visible_chars": 162,
+        "finish": "completed"
+      },
+      {
+        "limit": 32,
+        "echo": null,
+        "output": 172,
+        "reasoning": 85,
+        "visible_chars": 164,
+        "finish": "completed"
+      }
+    ]
+  },
+  "estimated_cost_excluding_tool_test": {
+    "C3": {
+      "n": 24,
+      "input": 12114,
+      "output": 3305,
+      "cached": 0,
+      "unknown_cache_input": 1000,
+      "estimated_usd_range": [
+        "0.0138445",
+        "0.0143195"
+      ]
+    },
+    "C4": {
+      "n": 24,
+      "input": 12114,
+      "output": 3229,
+      "cached": 0,
+      "unknown_cache_input": 1000,
+      "estimated_usd_range": [
+        "0.0136545",
+        "0.0141295"
+      ]
+    }
+  },
+  "relay_captures": {
+    "original_body": 45,
+    "projection": 3
+  },
+  "matched_requests_per_relay": 24
+}

@@ -1,0 +1,58 @@
+{
+  "route": "O",
+  "surface": "official Codex CLI events with stdio MCP",
+  "model_requested": "gpt-6.1-sol",
+  "requested_effort": "medium",
+  "status": "completed",
+  "elapsed_ms": 23926,
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-12-05T02:15:32.425076+00:00",
+      "exit_code": 0,
+      "events": [
+        {
+          "event": "thread.started"
+        },
+        {
+          "event": "turn.started"
+        },
+        {
+          "event": "item.completed",
+          "item_type": "agent_message"
+        },
+        {
+          "event": "item.started",
+          "item_type": "mcp_tool_call",
+          "server": "audit",
+          "tool": "inspect_log_fields",
+          "status": "in_progress",
+          "allowlisted_arguments_match": true
+        },
+        {
+          "event": "item.completed",
+          "item_type": "mcp_tool_call",
+          "server": "audit",
+          "tool": "inspect_log_fields",
+          "status": "completed",
+          "allowlisted_arguments_match": true
+        },
+        {
+          "event": "item.completed",
+          "item_type": "agent_message"
+        },
+        {
+          "event": "turn.completed",
+          "usage": {
+            "input_tokens": 33863,
+            "cached_input_tokens": 31104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 255,
+            "reasoning_output_tokens": 53
+          }
+        }
+      ]
+    }
+  ],
+  "final_text": "{\"receipt\":\"OBS-135b0006afb86913\",\"branch\":\"accepted\",\"field\":\"email_hint\",\"count\":2,\"repair\":\"删除 accepted 分支写入事件日志的 email_hint 字段，仅保留 event 和 status。\",\"test\":\"回归执行 accepted 和 deferred 分支，断言每行事件日志的字段集合恰为 event 和 status。\"}"
+}

@@ -1,0 +1,722 @@
+{
+  "group": "C2",
+  "model": "deepseek-v4-flash",
+  "items": [
+    {
+      "time": "2026-12-05T08:56:23.781+08:00",
+      "case": "S",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 4263.8,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:56:27 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "e4835d425aa0678bf12bdf243b2cf69832a20735d7ef93ad06b1f7368437fe4d",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "b7b086f7b3e5e8966756e43f670508dad61e1a768828543e2aad901b74a0d81a"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "completion_tokens": 43,
+        "completion_tokens_details": {
+          "reasoning_tokens": 29
+        },
+        "prompt_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 196
+      },
+      "reasoning_chars_omitted": 46,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 4264.0,
+      "meter_after": {
+        "time": "2026-12-05T08:56:28.542+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 3.25e-05,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.000325,
+          "input_tokens": 153,
+          "output_tokens": 43,
+          "requests": 1,
+          "total_tokens": 196
+        },
+        "wallet_decrease_from_first_read_USD": "0.00003250"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:17.194+08:00",
+      "case": "F",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 4622.5,
+      "content_type": "text/event-stream",
+      "server_date": "Sat, 05 Dec 2026 00:57:21 GMT",
+      "request_id_present": true,
+      "first_event_ms": 4623.0,
+      "first_text_ms": 5495.8,
+      "done": true,
+      "usage_empty_choices": true,
+      "events": 131,
+      "text_frames": [
+        [
+          5495.8,
+          2
+        ],
+        [
+          5495.9,
+          5
+        ],
+        [
+          5496.0,
+          2
+        ],
+        [
+          5496.2,
+          2
+        ],
+        [
+          5503.9,
+          2
+        ],
+        [
+          5504.0,
+          3
+        ],
+        [
+          5504.2,
+          2
+        ],
+        [
+          5504.3,
+          2
+        ],
+        [
+          5504.4,
+          1
+        ],
+        [
+          5523.7,
+          3
+        ],
+        [
+          5531.7,
+          1
+        ],
+        [
+          5531.8,
+          2
+        ],
+        [
+          5531.9,
+          1
+        ]
+      ],
+      "normalized_sse_sha256": "0912114799ea9f69a6a66520711249ca6666764be5143386357a54b4a2add590",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "667890896377a7b862fc08c4695d3f0520ab78443d981ed396301f07cafe045a"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "completion_tokens": 130,
+        "completion_tokens_details": {
+          "reasoning_tokens": 116
+        },
+        "prompt_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 146
+        },
+        "total_tokens": 283
+      },
+      "reasoning_chars_omitted": 286,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 5574.2,
+      "meter_after": {
+        "time": "2026-12-05T08:57:23.259+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 3.25e-05,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.000325,
+          "input_tokens": 153,
+          "output_tokens": 43,
+          "requests": 1,
+          "total_tokens": 196
+        },
+        "wallet_decrease_from_first_read_USD": "0.00003250"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:23.260+08:00",
+      "case": "M",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只整理仓库台账。"
+          },
+          {
+            "role": "user",
+            "content": "记录货架 C2，货量 14。"
+          },
+          {
+            "role": "assistant",
+            "content": "已记录货架 C2，货量 14。"
+          },
+          {
+            "role": "user",
+            "content": "更正货架为 D4，再到货 3 件。仅输出 JSON，用 rack 和 qty 表示最终货架和总件数。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "rack": "D4",
+        "qty": 17
+      },
+      "status": 200,
+      "headers_ms": 6116.7,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:57:28 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "a3918a1443ebf5b443af154f53d6a750307f041f5b06eca9d1a123e4c2a9f24b",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "1eb365ab678d3d02490bbcc0814c1f6132988a0099a7042340e9ae16625c24de"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 212,
+        "total_tokens": 361
+      },
+      "reasoning_chars_omitted": 306,
+      "content": "{\"rack\": \"D4\", \"qty\": 17}",
+      "exact_json": true,
+      "elapsed_ms": 6117.0,
+      "meter_after": {
+        "time": "2026-12-05T08:57:29.862+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 8.5492e-05,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 146,
+          "cost": 0.00085492,
+          "input_tokens": 160,
+          "output_tokens": 173,
+          "requests": 2,
+          "total_tokens": 479
+        },
+        "wallet_decrease_from_first_read_USD": "0.00018519"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:29.863+08:00",
+      "case": "R",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 2970.2,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:57:32 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "3c1d2fe2bfd72b00304d0ddcdc5b745c9d613e7678ac010bc23469b38051c85b",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "4ba534768a59f8ad5f7ed1d54df9bff092f6e0d361576217d5655a4a389ea8b1"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "completion_tokens": 78,
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "prompt_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 146
+        },
+        "total_tokens": 231
+      },
+      "reasoning_chars_omitted": 236,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 2970.4,
+      "meter_after": {
+        "time": "2026-12-05T08:57:33.744+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000185192,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 146,
+          "cost": 0.00185192,
+          "input_tokens": 309,
+          "output_tokens": 385,
+          "requests": 3,
+          "total_tokens": 840
+        },
+        "wallet_decrease_from_first_read_USD": "0.00018519"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:33.745+08:00",
+      "case": "L12",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "这是本次到货台账，每个编号对应件数。\nID000 | 8\nID001 | 21\nID002 | 34\nID003 | 4\nID004 | 17\nID005 | 30\nID006 | 43\nID007 | 13\nID008 | 26\nID009 | 39\nID010 | 9\nID011 | 22\n核对 ID001、ID006、ID010 三行。仅输出 JSON，counts 按提问顺序记录三个件数，total 写合计。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "counts": [
+          21,
+          43,
+          9
+        ],
+        "total": 73
+      },
+      "status": 200,
+      "headers_ms": 5577.3,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:57:38 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "2a77afb5f8cb9f17f142792dd61405b1ff4a50d6b8a084a25539dbd96f8932d6",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "3b2a69c1745a63ad11357424faf57316793a36f9fe68721ff9ba641217402ad6"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "completion_tokens": 109,
+        "completion_tokens_details": {
+          "reasoning_tokens": 94
+        },
+        "prompt_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 309
+      },
+      "reasoning_chars_omitted": 257,
+      "content": "{\"counts\":[21,43,9],\"total\":73}",
+      "exact_json": true,
+      "elapsed_ms": 5577.5,
+      "meter_after": {
+        "time": "2026-12-05T08:57:40.279+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000217384,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 292,
+          "cost": 0.00217384,
+          "input_tokens": 316,
+          "output_tokens": 463,
+          "requests": 4,
+          "total_tokens": 1071
+        },
+        "wallet_decrease_from_first_read_USD": "0.00021738"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:40.283+08:00",
+      "case": "L160",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "这是本次到货台账，每个编号对应件数。\nID000 | 8\nID001 | 21\nID002 | 34\nID003 | 4\nID004 | 17\nID005 | 30\nID006 | 43\nID007 | 13\nID008 | 26\nID009 | 39\nID010 | 9\nID011 | 22\nID012 | 35\nID013 | 5\nID014 | 18\nID015 | 31\nID016 | 1\nID017 | 14\nID018 | 27\nID019 | 40\nID020 | 10\nID021 | 23\nID022 | 36\nID023 | 6\nID024 | 19\nID025 | 32\nID026 | 2\nID027 | 15\nID028 | 28\nID029 | 41\nID030 | 11\nID031 | 24\nID032 | 37\nID033 | 7\nID034 | 20\nID035 | 33\nID036 | 3\nID037 | 16\nID038 | 29\nID039 | 42\nID040 | 12\nID041 | 25\nID042 | 38\nID043 | 8\nID044 | 21\nID045 | 34\nID046 | 4\nID047 | 17\nID048 | 30\nID049 | 43\nID050 | 13\nID051 | 26\nID052 | 39\nID053 | 9\nID054 | 22\nID055 | 35\nID056 | 5\nID057 | 18\nID058 | 31\nID059 | 1\nID060 | 14\nID061 | 27\nID062 | 40\nID063 | 10\nID064 | 23\nID065 | 36\nID066 | 6\nID067 | 19\nID068 | 32\nID069 | 2\nID070 | 15\nID071 | 28\nID072 | 41\nID073 | 11\nID074 | 24\nID075 | 37\nID076 | 7\nID077 | 20\nID078 | 33\nID079 | 3\nID080 | 16\nID081 | 29\nID082 | 42\nID083 | 12\nID084 | 25\nID085 | 38\nID086 | 8\nID087 | 21\nID088 | 34\nID089 | 4\nID090 | 17\nID091 | 30\nID092 | 43\nID093 | 13\nID094 | 26\nID095 | 39\nID096 | 9\nID097 | 22\nID098 | 35\nID099 | 5\nID100 | 18\nID101 | 31\nID102 | 1\nID103 | 14\nID104 | 27\nID105 | 40\nID106 | 10\nID107 | 23\nID108 | 36\nID109 | 6\nID110 | 19\nID111 | 32\nID112 | 2\nID113 | 15\nID114 | 28\nID115 | 41\nID116 | 11\nID117 | 24\nID118 | 37\nID119 | 7\nID120 | 20\nID121 | 33\nID122 | 3\nID123 | 16\nID124 | 29\nID125 | 42\nID126 | 12\nID127 | 25\nID128 | 38\nID129 | 8\nID130 | 21\nID131 | 34\nID132 | 4\nID133 | 17\nID134 | 30\nID135 | 43\nID136 | 13\nID137 | 26\nID138 | 39\nID139 | 9\nID140 | 22\nID141 | 35\nID142 | 5\nID143 | 18\nID144 | 31\nID145 | 1\nID146 | 14\nID147 | 27\nID148 | 40\nID149 | 10\nID150 | 23\nID151 | 36\nID152 | 6\nID153 | 19\nID154 | 32\nID155 | 2\nID156 | 15\nID157 | 28\nID158 | 41\nID159 | 11\n核对 ID001、ID080、ID158 三行。仅输出 JSON，counts 按提问顺序记录三个件数，total 写合计。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "counts": [
+          21,
+          16,
+          41
+        ],
+        "total": 78
+      },
+      "status": 200,
+      "headers_ms": 7043.7,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:57:46 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "7602930eb27ae1498023e1d1c35122932b31b5899cf5237551fae4d55076310c",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "abd3fdfc296ddb05f4c22c3e436f3cc99c60a4dc3b5060f89a8d10431c8dbae0"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 1088,
+        "completion_tokens": 124,
+        "total_tokens": 1212
+      },
+      "reasoning_chars_omitted": 325,
+      "content": "{\"counts\":[21,16,41],\"total\":78}",
+      "exact_json": true,
+      "elapsed_ms": 7043.8,
+      "meter_after": {
+        "time": "2026-12-05T08:57:48.398+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000280984,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 292,
+          "cost": 0.00280984,
+          "input_tokens": 516,
+          "output_tokens": 572,
+          "requests": 5,
+          "total_tokens": 1380
+        },
+        "wallet_decrease_from_first_read_USD": "0.00028098"
+      }
+    },
+    {
+      "time": "2026-12-05T08:57:48.399+08:00",
+      "case": "H",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "做一次账户安全培训，请把三项处置按题目指定顺序归类。启用多因素认证属于预防，查看登录日志属于检测，注销已泄露的会话属于响应。只输出 JSON 对象，labels 数组依次给出这三项的类别，保留中文原词。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 128,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": {
+        "labels": [
+          "预防",
+          "检测",
+          "响应"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 2876.6,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:57:50 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "7a8641e93f95704aa46f1984ecb08b571e19fc11e4c8aa9a336fad527907e5af",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "21637adebe2c7196455857c0b06f98d0307f36e8c6f66aeab21a7aeff5a382a8"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 78,
+        "total_tokens": 218
+      },
+      "reasoning_chars_omitted": 138,
+      "content": "{\"labels\":[\"预防\",\"检测\",\"响应\"]}",
+      "exact_json": true,
+      "elapsed_ms": 2876.8,
+      "meter_after": {
+        "time": "2026-12-05T08:57:52.304+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000484584,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 292,
+          "cost": 0.00484584,
+          "input_tokens": 1744,
+          "output_tokens": 774,
+          "requests": 7,
+          "total_tokens": 2810
+        },
+        "wallet_decrease_from_first_read_USD": "0.00048458"
+      }
+    }
+  ],
+  "before": {
+    "time": "2026-12-05T08:56:23.781+08:00",
+    "group": "C2",
+    "resource": "usage",
+    "status": 200,
+    "code": null,
+    "message": "",
+    "unit": "USD",
+    "usage_total": {
+      "actual_cost": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "requests": 0,
+      "total_tokens": 0
+    },
+    "wallet_decrease_from_first_read_USD": "0E-8"
+  }
+}

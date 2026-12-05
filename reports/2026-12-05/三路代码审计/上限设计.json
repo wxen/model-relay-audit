@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-05T10:13:30.864+08:00",
+  "question": "A2-security",
+  "max_output_tokens": [
+    16,
+    32
+  ],
+  "reference": 900,
+  "rationale": "首批回包中 max_output_tokens=null；单改请求上限测试是否仍约束回报用量。",
+  "requests": 4
+}

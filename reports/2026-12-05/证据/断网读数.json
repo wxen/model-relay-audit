@@ -1,0 +1,63 @@
+{
+  "offline_start": "2026-12-05T00:53:44.967Z",
+  "page_sha256": "cf904af6ce415a0704531ee2efd600eb221df638916bed8811a49d4fdb1399fc",
+  "same_context": true,
+  "control": "TypeError",
+  "rows": [
+    {
+      "time": "2026-12-05T00:53:44.981Z",
+      "card_seconds": [
+        "3.1s",
+        "3.1s",
+        "2.1s",
+        "2.9s"
+      ],
+      "age": "14s",
+      "probe_strip": "入口探针 · api 0ms · api 0ms · pojia 0ms · 16:30 实测"
+    },
+    {
+      "time": "2026-12-05T00:53:47.084Z",
+      "card_seconds": [
+        "2.6s",
+        "3.1s",
+        "2.0s",
+        "3.9s"
+      ],
+      "age": "16s",
+      "probe_strip": "入口探针 · api 0ms · api 0ms · pojia 0ms · 16:30 实测"
+    },
+    {
+      "time": "2026-12-05T00:53:49.190Z",
+      "card_seconds": [
+        "3.1s",
+        "2.6s",
+        "2.2s",
+        "3.4s"
+      ],
+      "age": "18s",
+      "probe_strip": "入口探针 · api 0ms · api 0ms · pojia 0ms · 16:30 实测"
+    },
+    {
+      "time": "2026-12-05T00:53:51.293Z",
+      "card_seconds": [
+        "3.1s",
+        "3.3s",
+        "2.0s",
+        "3.7s"
+      ],
+      "age": "20s",
+      "probe_strip": "入口探针 · api 0ms · api 0ms · pojia 0ms · 16:30 实测"
+    },
+    {
+      "time": "2026-12-05T00:53:53.398Z",
+      "card_seconds": [
+        "2.7s",
+        "2.6s",
+        "2.4s",
+        "3.0s"
+      ],
+      "age": "22s",
+      "probe_strip": "入口探针 · api 0ms · api 0ms · pojia 0ms · 16:30 实测"
+    }
+  ]
+}

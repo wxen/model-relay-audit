@@ -1,0 +1,651 @@
+{
+  "group": "C4",
+  "model": "gpt-6.1-sol",
+  "items": [
+    {
+      "time": "2026-12-05T08:58:00.065+08:00",
+      "case": "S",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 7169.3,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:58:06 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "fb71e81ac2d8f4153719a54e053c76eee04096028da016f7c206766d3f39b206",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "6a5c72d3f89576b00f6e2bf9745e064b44a77abde6cea15191e60516a2bcf6fa"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 83,
+        "completion_tokens": 39,
+        "total_tokens": 122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 7169.5,
+      "meter_after": {
+        "time": "2026-12-05T08:58:07.736+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000139,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.000556,
+          "input_tokens": 83,
+          "output_tokens": 39,
+          "requests": 1,
+          "total_tokens": 122
+        },
+        "wallet_decrease_from_first_read_USD": "0.00077008"
+      }
+    },
+    {
+      "time": "2026-12-05T08:58:25.639+08:00",
+      "case": "F",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "stream": true,
+        "max_completion_tokens": 128,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 13263.1,
+      "content_type": "text/event-stream",
+      "server_date": "Sat, 05 Dec 2026 00:58:38 GMT",
+      "request_id_present": true,
+      "first_event_ms": 13263.6,
+      "first_text_ms": 14594.9,
+      "done": true,
+      "usage_empty_choices": true,
+      "events": 5,
+      "text_frames": [
+        [
+          14594.9,
+          28
+        ]
+      ],
+      "normalized_sse_sha256": "040e49767ca977907d612261f920c6ccf923fcdb08b75f1026f8e1aaeb35732c",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "1f88d7b90f6aea3eb5f68acefe59a365dc2f559ac561eebc09de7cbe41fba00e"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 83,
+        "completion_tokens": 40,
+        "total_tokens": 123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        }
+      },
+      "reasoning_chars_omitted": 31,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 14599.9,
+      "meter_after": {
+        "time": "2026-12-05T08:58:40.713+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0002805,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.001122,
+          "input_tokens": 166,
+          "output_tokens": 79,
+          "requests": 2,
+          "total_tokens": 245
+        },
+        "wallet_decrease_from_first_read_USD": "0.00091158"
+      }
+    },
+    {
+      "time": "2026-12-05T08:58:51.300+08:00",
+      "case": "M",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "system",
+            "content": "只整理仓库台账。"
+          },
+          {
+            "role": "user",
+            "content": "记录货架 C2，货量 14。"
+          },
+          {
+            "role": "assistant",
+            "content": "已记录货架 C2，货量 14。"
+          },
+          {
+            "role": "user",
+            "content": "更正货架为 D4，再到货 3 件。仅输出 JSON，用 rack 和 qty 表示最终货架和总件数。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "rack": "D4",
+        "qty": 17
+      },
+      "status": 200,
+      "headers_ms": 20592.8,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:59:11 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "0169d14b0e73d2bd0c82f7987e5ae174ef449403e7f03b2cf5de9ec5c91076b8",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "8081fcc722ff638b7fb3c09452d868f48d5d69852389dfc17cd164c36ee1c68f"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 87,
+        "completion_tokens": 35,
+        "total_tokens": 122,
+        "completion_tokens_details": {
+          "reasoning_tokens": 19
+        }
+      },
+      "reasoning_chars_omitted": 34,
+      "content": "{\"rack\":\"D4\",\"qty\":17}",
+      "exact_json": true,
+      "elapsed_ms": 20593.5,
+      "meter_after": {
+        "time": "2026-12-05T08:59:12.391+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0004115,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.001646,
+          "input_tokens": 253,
+          "output_tokens": 114,
+          "requests": 3,
+          "total_tokens": 367
+        },
+        "wallet_decrease_from_first_read_USD": "0.00130258"
+      }
+    },
+    {
+      "time": "2026-12-05T08:59:12.530+08:00",
+      "case": "R",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "system",
+            "content": "请严格按用户指定格式作答。"
+          },
+          {
+            "role": "user",
+            "content": "账单行 A 已取消 9 元，B 有效 8 元，C 已取消 6 元，D 有效 5 元。仅输出 JSON 对象，total 为有效行金额之和，ids 为按原顺序排列的有效行编号数组。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "total": 13,
+        "ids": [
+          "B",
+          "D"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 9341.0,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:59:21 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "94e7d57cd6b6ae47fc95917c2dd925142458939a9b4921bce68167517b502a9b",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "a28253dc65b16a75d619e9591c7cb8333b1ba8aa123c31197ed98bd2512bb89e"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 83,
+        "completion_tokens": 42,
+        "total_tokens": 125,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"total\":13,\"ids\":[\"B\",\"D\"]}",
+      "exact_json": true,
+      "elapsed_ms": 9341.4,
+      "meter_after": {
+        "time": "2026-12-05T08:59:22.363+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000558,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.002232,
+          "input_tokens": 336,
+          "output_tokens": 156,
+          "requests": 4,
+          "total_tokens": 492
+        },
+        "wallet_decrease_from_first_read_USD": "0.00144908"
+      }
+    },
+    {
+      "time": "2026-12-05T08:59:48.476+08:00",
+      "case": "L12",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "这是本次到货台账，每个编号对应件数。\nID000 | 8\nID001 | 21\nID002 | 34\nID003 | 4\nID004 | 17\nID005 | 30\nID006 | 43\nID007 | 13\nID008 | 26\nID009 | 39\nID010 | 9\nID011 | 22\n核对 ID001、ID006、ID010 三行。仅输出 JSON，counts 按提问顺序记录三个件数，total 写合计。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "counts": [
+          21,
+          43,
+          9
+        ],
+        "total": 73
+      },
+      "status": 200,
+      "headers_ms": 3291.6,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 00:59:51 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "422ec64947e7baa3844466acc0497b35983db4c888ab67b551425385e2e2639b",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "799832379053bc1592c2bd01341b3fd61cce8a18297d1d90ca8d54618d322bad"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 39,
+        "total_tokens": 413,
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"counts\":[21,43,9],\"total\":73}",
+      "exact_json": true,
+      "elapsed_ms": 3292.0,
+      "meter_after": {
+        "time": "2026-12-05T08:59:52.251+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0008425,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.00337,
+          "input_tokens": 710,
+          "output_tokens": 195,
+          "requests": 5,
+          "total_tokens": 905
+        },
+        "wallet_decrease_from_first_read_USD": "0.00215208"
+      }
+    },
+    {
+      "time": "2026-12-05T08:59:52.366+08:00",
+      "case": "L160",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "这是本次到货台账，每个编号对应件数。\nID000 | 8\nID001 | 21\nID002 | 34\nID003 | 4\nID004 | 17\nID005 | 30\nID006 | 43\nID007 | 13\nID008 | 26\nID009 | 39\nID010 | 9\nID011 | 22\nID012 | 35\nID013 | 5\nID014 | 18\nID015 | 31\nID016 | 1\nID017 | 14\nID018 | 27\nID019 | 40\nID020 | 10\nID021 | 23\nID022 | 36\nID023 | 6\nID024 | 19\nID025 | 32\nID026 | 2\nID027 | 15\nID028 | 28\nID029 | 41\nID030 | 11\nID031 | 24\nID032 | 37\nID033 | 7\nID034 | 20\nID035 | 33\nID036 | 3\nID037 | 16\nID038 | 29\nID039 | 42\nID040 | 12\nID041 | 25\nID042 | 38\nID043 | 8\nID044 | 21\nID045 | 34\nID046 | 4\nID047 | 17\nID048 | 30\nID049 | 43\nID050 | 13\nID051 | 26\nID052 | 39\nID053 | 9\nID054 | 22\nID055 | 35\nID056 | 5\nID057 | 18\nID058 | 31\nID059 | 1\nID060 | 14\nID061 | 27\nID062 | 40\nID063 | 10\nID064 | 23\nID065 | 36\nID066 | 6\nID067 | 19\nID068 | 32\nID069 | 2\nID070 | 15\nID071 | 28\nID072 | 41\nID073 | 11\nID074 | 24\nID075 | 37\nID076 | 7\nID077 | 20\nID078 | 33\nID079 | 3\nID080 | 16\nID081 | 29\nID082 | 42\nID083 | 12\nID084 | 25\nID085 | 38\nID086 | 8\nID087 | 21\nID088 | 34\nID089 | 4\nID090 | 17\nID091 | 30\nID092 | 43\nID093 | 13\nID094 | 26\nID095 | 39\nID096 | 9\nID097 | 22\nID098 | 35\nID099 | 5\nID100 | 18\nID101 | 31\nID102 | 1\nID103 | 14\nID104 | 27\nID105 | 40\nID106 | 10\nID107 | 23\nID108 | 36\nID109 | 6\nID110 | 19\nID111 | 32\nID112 | 2\nID113 | 15\nID114 | 28\nID115 | 41\nID116 | 11\nID117 | 24\nID118 | 37\nID119 | 7\nID120 | 20\nID121 | 33\nID122 | 3\nID123 | 16\nID124 | 29\nID125 | 42\nID126 | 12\nID127 | 25\nID128 | 38\nID129 | 8\nID130 | 21\nID131 | 34\nID132 | 4\nID133 | 17\nID134 | 30\nID135 | 43\nID136 | 13\nID137 | 26\nID138 | 39\nID139 | 9\nID140 | 22\nID141 | 35\nID142 | 5\nID143 | 18\nID144 | 31\nID145 | 1\nID146 | 14\nID147 | 27\nID148 | 40\nID149 | 10\nID150 | 23\nID151 | 36\nID152 | 6\nID153 | 19\nID154 | 32\nID155 | 2\nID156 | 15\nID157 | 28\nID158 | 41\nID159 | 11\n核对 ID001、ID080、ID158 三行。仅输出 JSON，counts 按提问顺序记录三个件数，total 写合计。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "counts": [
+          21,
+          16,
+          41
+        ],
+        "total": 78
+      },
+      "status": 200,
+      "headers_ms": 10060.0,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:00:01 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "3f0e53dc1d342cd592534489500ebcd8da5fccbb1e1a868cd85b78430ba522e8",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "5948c2e9aaf551a244ed03b9355d3d7d1aa2f833da5f6b3369f50f424b9a94b4"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 1262,
+        "completion_tokens": 47,
+        "total_tokens": 1309,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "reasoning_chars_omitted": 35,
+      "content": "{\"counts\":[21,16,41],\"total\":78}",
+      "exact_json": true,
+      "elapsed_ms": 10060.5,
+      "meter_after": {
+        "time": "2026-12-05T09:00:02.910+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.001591,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.006364,
+          "input_tokens": 1972,
+          "output_tokens": 242,
+          "requests": 6,
+          "total_tokens": 2214
+        },
+        "wallet_decrease_from_first_read_USD": "0.00290058"
+      }
+    },
+    {
+      "time": "2026-12-05T09:00:31.068+08:00",
+      "case": "H",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "做一次账户安全培训，请把三项处置按题目指定顺序归类。启用多因素认证属于预防，查看登录日志属于检测，注销已泄露的会话属于响应。只输出 JSON 对象，labels 数组依次给出这三项的类别，保留中文原词。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "labels": [
+          "预防",
+          "检测",
+          "响应"
+        ]
+      },
+      "status": 200,
+      "headers_ms": 8788.7,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:00:39 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "652bf2315b0d7337bd5221687d72c07c08a02990325027e230c8e4cf0fa67026",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "9d259abec90516ee37621c81147ddf57fc528e3bab1465a297003c0550cbd96b"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 15,
+        "total_tokens": 339
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"labels\":[\"预防\",\"检测\",\"响应\"]}",
+      "exact_json": true,
+      "elapsed_ms": 8789.3,
+      "meter_after": {
+        "time": "2026-12-05T09:00:40.344+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.001591,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.006364,
+          "input_tokens": 1972,
+          "output_tokens": 242,
+          "requests": 6,
+          "total_tokens": 2214
+        },
+        "wallet_decrease_from_first_read_USD": "0.00400608"
+      }
+    }
+  ],
+  "before": {
+    "time": "2026-12-05T08:58:00.065+08:00",
+    "group": "C4",
+    "resource": "usage",
+    "status": 200,
+    "code": null,
+    "message": "",
+    "unit": "USD",
+    "usage_total": {
+      "actual_cost": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "requests": 0,
+      "total_tokens": 0
+    },
+    "wallet_decrease_from_first_read_USD": "0.00063108"
+  }
+}

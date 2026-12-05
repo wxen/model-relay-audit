@@ -1,0 +1,33 @@
+{
+  "start": "2026-12-05T10:11:57.746+08:00",
+  "mutation": [
+    "A5",
+    "A6"
+  ],
+  "repeat": {
+    "A1": [
+      2,
+      3
+    ],
+    "A4": [
+      2,
+      3
+    ]
+  },
+  "instruction_cases": [
+    "absent",
+    "empty",
+    "short",
+    "long"
+  ],
+  "json_modes": [
+    "responses_sse",
+    "responses_json",
+    "chat_sse",
+    "chat_json"
+  ],
+  "audit_case": "A2",
+  "relay_calls_main": 16,
+  "relay_calls_followup": 28,
+  "official_calls_excluding_smoke": 14
+}

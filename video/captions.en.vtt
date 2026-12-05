@@ -1,0 +1,72 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.000
+One work order recorded 82 units. The status, quantity and receipt number
+were all in the prompt. We sent the same task to the same model route twice.
+
+2
+00:00:12.000 --> 00:00:24.000
+Streaming returned all three values. With streaming off, the body was just
+four letters: JSON. Both calls reported 183 input tokens and 21 output
+tokens.
+
+3
+00:00:24.000 --> 00:00:36.000
+Three work orders went to two routes. We sent each order twice per route. A
+field-by-field comparison found only one change: the Boolean value of stream.
+
+4
+00:00:36.000 --> 00:00:48.000
+All six streamed answers were correct. Five non-streamed calls returned only
+JSON and one timed out. A separate HTTP client also captured the four letters
+in a raw response.
+
+5
+00:00:48.000 --> 00:01:00.000
+A separate test actually ran local tools. Of 37 units received, eight were
+damaged, leaving 29 to book. Every run started with a fresh test ledger in
+the same state.
+
+6
+00:01:00.000 --> 00:01:12.000
+The special route booked 29 on each of its first two runs. On the third it
+read nine unrelated synthetic login events and made no write. All three final
+replies were identical.
+
+7
+00:01:12.000 --> 00:01:24.000
+On a route with a different model label, we set the output limit to eight
+tokens and asked for 1 through 40, separated by spaces. All forty numbers
+were printed.
+
+8
+00:01:24.000 --> 00:01:36.000
+The advertised model’s publisher tokenizer counted 79 tokens in the visible
+text alone. The service reported 106. The delivered answer exceeded the cap
+even before counting any hidden reasoning.
+
+9
+00:01:36.000 --> 00:01:48.000
+For one audit task, the caller sent only a user message. Both routes reported
+528 input units, including 248 under instructions. An explicitly empty
+instruction string changed neither figure.
+
+10
+00:01:48.000 --> 00:02:00.000
+A 19-character marker brought instruction usage down to nine and total input
+to 289. The other 280 units stayed fixed. The responses did not reveal the
+text behind the default 248.
+
+11
+00:02:00.000 --> 00:02:12.000
+Each question has a corresponding check. Inspect the raw response for
+delivery, the local database for a booking, and an independent tokenization
+for visible length.
+
+12
+00:02:12.000 --> 00:02:24.000
+These records establish what happened in the sampled requests. Identifying
+the backend model or the layer responsible for default metering still
+requires independent upstream evidence.
+

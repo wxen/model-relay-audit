@@ -1,0 +1,370 @@
+[
+  {
+    "read": 0,
+    "groups": [
+      {
+        "time": "2026-12-05T09:49:14.714+08:00",
+        "group": "C3",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04753852",
+        "total": {
+          "actual_cost": 0.038988,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.155952,
+          "input_tokens": 45891,
+          "output_tokens": 6417,
+          "requests": 145,
+          "total_tokens": 52308
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 145,
+            "input_tokens": 45891,
+            "output_tokens": 6417,
+            "cache_read_tokens": 0,
+            "total_tokens": 52308,
+            "cost": 0.155952,
+            "actual_cost": 0.038988
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:14.995+08:00",
+        "group": "C4",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04753852",
+        "total": {
+          "actual_cost": 0.043254,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.173016,
+          "input_tokens": 47693,
+          "output_tokens": 7763,
+          "requests": 150,
+          "total_tokens": 55456
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 150,
+            "input_tokens": 47693,
+            "output_tokens": 7763,
+            "cache_read_tokens": 0,
+            "total_tokens": 55456,
+            "cost": 0.173016,
+            "actual_cost": 0.043254
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:15.041+08:00",
+        "group": "C2",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04753852",
+        "total": {
+          "actual_cost": 0.0136892,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 3800,
+          "cost": 0.136892,
+          "input_tokens": 13964,
+          "output_tokens": 30713,
+          "requests": 91,
+          "total_tokens": 48477
+        },
+        "model_stats": [
+          {
+            "model": "deepseek-v4-flash",
+            "requests": 91,
+            "input_tokens": 13964,
+            "output_tokens": 30713,
+            "cache_read_tokens": 3800,
+            "total_tokens": 48477,
+            "cost": 0.136892,
+            "actual_cost": 0.0136892
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "read": 1,
+    "groups": [
+      {
+        "time": "2026-12-05T09:49:28.785+08:00",
+        "group": "C3",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.038988,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.155952,
+          "input_tokens": 45891,
+          "output_tokens": 6417,
+          "requests": 145,
+          "total_tokens": 52308
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 145,
+            "input_tokens": 45891,
+            "output_tokens": 6417,
+            "cache_read_tokens": 0,
+            "total_tokens": 52308,
+            "cost": 0.155952,
+            "actual_cost": 0.038988
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:28.482+08:00",
+        "group": "C4",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.043446,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.173784,
+          "input_tokens": 47972,
+          "output_tokens": 7784,
+          "requests": 151,
+          "total_tokens": 55756
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 151,
+            "input_tokens": 47972,
+            "output_tokens": 7784,
+            "cache_read_tokens": 0,
+            "total_tokens": 55756,
+            "cost": 0.173784,
+            "actual_cost": 0.043446
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:28.494+08:00",
+        "group": "C2",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.0136892,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 3800,
+          "cost": 0.136892,
+          "input_tokens": 13964,
+          "output_tokens": 30713,
+          "requests": 91,
+          "total_tokens": 48477
+        },
+        "model_stats": [
+          {
+            "model": "deepseek-v4-flash",
+            "requests": 91,
+            "input_tokens": 13964,
+            "output_tokens": 30713,
+            "cache_read_tokens": 3800,
+            "total_tokens": 48477,
+            "cost": 0.136892,
+            "actual_cost": 0.0136892
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "read": 2,
+    "groups": [
+      {
+        "time": "2026-12-05T09:49:44.000+08:00",
+        "group": "C3",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.038988,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.155952,
+          "input_tokens": 45891,
+          "output_tokens": 6417,
+          "requests": 145,
+          "total_tokens": 52308
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 145,
+            "input_tokens": 45891,
+            "output_tokens": 6417,
+            "cache_read_tokens": 0,
+            "total_tokens": 52308,
+            "cost": 0.155952,
+            "actual_cost": 0.038988
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:42.638+08:00",
+        "group": "C4",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.043446,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.173784,
+          "input_tokens": 47972,
+          "output_tokens": 7784,
+          "requests": 151,
+          "total_tokens": 55756
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 151,
+            "input_tokens": 47972,
+            "output_tokens": 7784,
+            "cache_read_tokens": 0,
+            "total_tokens": 55756,
+            "cost": 0.173784,
+            "actual_cost": 0.043446
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:42.641+08:00",
+        "group": "C2",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04773052",
+        "total": {
+          "actual_cost": 0.0136892,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 3800,
+          "cost": 0.136892,
+          "input_tokens": 13964,
+          "output_tokens": 30713,
+          "requests": 91,
+          "total_tokens": 48477
+        },
+        "model_stats": [
+          {
+            "model": "deepseek-v4-flash",
+            "requests": 91,
+            "input_tokens": 13964,
+            "output_tokens": 30713,
+            "cache_read_tokens": 3800,
+            "total_tokens": 48477,
+            "cost": 0.136892,
+            "actual_cost": 0.0136892
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "read": 3,
+    "groups": [
+      {
+        "time": "2026-12-05T09:49:57.599+08:00",
+        "group": "C3",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04980902",
+        "total": {
+          "actual_cost": 0.040371,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.161484,
+          "input_tokens": 46682,
+          "output_tokens": 6812,
+          "requests": 148,
+          "total_tokens": 53494
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 148,
+            "input_tokens": 46682,
+            "output_tokens": 6812,
+            "cache_read_tokens": 0,
+            "total_tokens": 53494,
+            "cost": 0.161484,
+            "actual_cost": 0.040371
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:57.854+08:00",
+        "group": "C4",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.04980902",
+        "total": {
+          "actual_cost": 0.0441415,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.176566,
+          "input_tokens": 48528,
+          "output_tokens": 7951,
+          "requests": 153,
+          "total_tokens": 56479
+        },
+        "model_stats": [
+          {
+            "model": "gpt-6.1-sol",
+            "requests": 153,
+            "input_tokens": 48528,
+            "output_tokens": 7951,
+            "cache_read_tokens": 0,
+            "total_tokens": 56479,
+            "cost": 0.176566,
+            "actual_cost": 0.0441415
+          }
+        ]
+      },
+      {
+        "time": "2026-12-05T09:49:59.034+08:00",
+        "group": "C2",
+        "unit": "USD",
+        "planName": "钱包余额",
+        "wallet_drop": "0.05022552",
+        "total": {
+          "actual_cost": 0.0136892,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 3800,
+          "cost": 0.136892,
+          "input_tokens": 13964,
+          "output_tokens": 30713,
+          "requests": 91,
+          "total_tokens": 48477
+        },
+        "model_stats": [
+          {
+            "model": "deepseek-v4-flash",
+            "requests": 91,
+            "input_tokens": 13964,
+            "output_tokens": 30713,
+            "cache_read_tokens": 3800,
+            "total_tokens": 48477,
+            "cost": 0.136892,
+            "actual_cost": 0.0136892
+          }
+        ]
+      }
+    ]
+  }
+]

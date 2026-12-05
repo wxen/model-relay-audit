@@ -1,0 +1,800 @@
+{
+  "items": [
+    {
+      "time": "2026-12-05T09:00:43.719+08:00",
+      "case": "T1",
+      "group": "C3",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 14,
+        "green": 9,
+        "sum": 23
+      },
+      "status": 200,
+      "headers_ms": 8827.2,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:00:51 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "b288e871474ec5c4dc92a0ce3904cfd39b4db7057c8e9609c1c760a1885ad919",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "523658980090842a17006a9ff9fe46422e5035c9868431a575f56575941fca0c"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 58,
+        "total_tokens": 355,
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "reasoning_chars_omitted": 34,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}",
+      "exact_json": true,
+      "elapsed_ms": 8827.3,
+      "meter_after": {
+        "time": "2026-12-05T09:00:53.058+08:00",
+        "group": "C3",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0019305,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.007722,
+          "input_tokens": 2296,
+          "output_tokens": 313,
+          "requests": 7,
+          "total_tokens": 2609
+        },
+        "wallet_decrease_from_first_read_USD": "0.00449908"
+      }
+    },
+    {
+      "time": "2026-12-05T09:00:53.567+08:00",
+      "case": "T2",
+      "group": "C3",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}"
+          },
+          {
+            "role": "user",
+            "content": "收到 5 个绿盒，3 个蓝盒退回供货商。保持台账编号和四个原字段，更新 JSON。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 11,
+        "green": 14,
+        "sum": 25
+      },
+      "status": 200,
+      "headers_ms": 8636.8,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:01 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "427aa9d60098d8f64ed1d637a2e2b38054cd5efb7c1b96a5e63b7519677fb2c5",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "881bc6b0ef46862c625eda95aaa63cc699be90c91fe5ead7761cecba0080093e"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 357,
+        "completion_tokens": 57,
+        "total_tokens": 414,
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        }
+      },
+      "reasoning_chars_omitted": 44,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":14,\"sum\":25}",
+      "exact_json": true,
+      "elapsed_ms": 8636.9,
+      "meter_after": {
+        "time": "2026-12-05T09:01:02.674+08:00",
+        "group": "C3",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.002224,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.008896,
+          "input_tokens": 2593,
+          "output_tokens": 371,
+          "requests": 8,
+          "total_tokens": 2964
+        },
+        "wallet_decrease_from_first_read_USD": "0.00482008"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:03.182+08:00",
+      "case": "T3",
+      "group": "C3",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}"
+          },
+          {
+            "role": "user",
+            "content": "收到 5 个绿盒，3 个蓝盒退回供货商。保持台账编号和四个原字段，更新 JSON。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":14,\"sum\":25}"
+          },
+          {
+            "role": "user",
+            "content": "更正上一笔，实际收到 2 个绿盒。只把上一笔的绿盒入库数由 5 改为 2，蓝盒退货仍然有效。输出同格式最终台账。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 11,
+        "green": 11,
+        "sum": 22
+      },
+      "status": 200,
+      "headers_ms": 7628.8,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:10 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "97ad86ebeee582ed4b846567e8efd405558eff458b468833f78dad2b09c15c11",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "16421e35a08151008f4f11bd3da56f7b089234a17daf5e382a1e2b831f4337a1"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 51,
+        "total_tokens": 485,
+        "completion_tokens_details": {
+          "reasoning_tokens": 25
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":11,\"sum\":22}",
+      "exact_json": true,
+      "elapsed_ms": 7629.0,
+      "meter_after": {
+        "time": "2026-12-05T09:01:11.313+08:00",
+        "group": "C3",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.002545,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.01018,
+          "input_tokens": 2950,
+          "output_tokens": 428,
+          "requests": 9,
+          "total_tokens": 3378
+        },
+        "wallet_decrease_from_first_read_USD": "0.00482008"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:14.072+08:00",
+      "case": "T1",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 14,
+        "green": 9,
+        "sum": 23
+      },
+      "status": 200,
+      "headers_ms": 13420.1,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:26 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "8400a510d828976bfd6ff51da3e3374d43b2a58067287b2ff21659b705808b38",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "06bb5d005a2ca18235ada9602a5c6feeb0a605f5b4caa28014c607e9e9d625d5"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 47,
+        "total_tokens": 344,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}",
+      "exact_json": true,
+      "elapsed_ms": 13420.2,
+      "meter_after": {
+        "time": "2026-12-05T09:01:27.975+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0017905,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.007162,
+          "input_tokens": 2296,
+          "output_tokens": 257,
+          "requests": 7,
+          "total_tokens": 2553
+        },
+        "wallet_decrease_from_first_read_USD": "0.00516458"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:28.537+08:00",
+      "case": "T2",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}"
+          },
+          {
+            "role": "user",
+            "content": "收到 5 个绿盒，3 个蓝盒退回供货商。保持台账编号和四个原字段，更新 JSON。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 11,
+        "green": 14,
+        "sum": 25
+      },
+      "status": 200,
+      "headers_ms": 13161.2,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:40 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "6ce7a7d66539022df62c32d040b7e575bd1e839b7199e2b542fb61af2450d615",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "de21fa4c384144ac49ca3076039e468306ad3c73f54622ed3d3963a0338a3d32"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 357,
+        "completion_tokens": 54,
+        "total_tokens": 411,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":14,\"sum\":25}",
+      "exact_json": true,
+      "elapsed_ms": 13162.3,
+      "meter_after": {
+        "time": "2026-12-05T09:01:42.203+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0020565,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.008226,
+          "input_tokens": 2593,
+          "output_tokens": 304,
+          "requests": 8,
+          "total_tokens": 2897
+        },
+        "wallet_decrease_from_first_read_USD": "0.00543058"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:42.698+08:00",
+      "case": "T3",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "本次台账编号 MX-72Q。初始库存蓝盒 14、绿盒 9。用单个 JSON 对象记录，只含 ref、blue、green、sum 四个字段。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":14,\"green\":9,\"sum\":23}"
+          },
+          {
+            "role": "user",
+            "content": "收到 5 个绿盒，3 个蓝盒退回供货商。保持台账编号和四个原字段，更新 JSON。"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":14,\"sum\":25}"
+          },
+          {
+            "role": "user",
+            "content": "更正上一笔，实际收到 2 个绿盒。只把上一笔的绿盒入库数由 5 改为 2，蓝盒退货仍然有效。输出同格式最终台账。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "ref": "MX-72Q",
+        "blue": 11,
+        "green": 11,
+        "sum": 22
+      },
+      "status": 200,
+      "headers_ms": 9569.4,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:51 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "44f6df8b71a582dbfd6aae08f7162b849b2e5333de55c0c596389e27240e4889",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "c61125d426f102d6b983233c58a1481f7ad84a6f9f086982cf3f9ec06e15db82"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 56,
+        "total_tokens": 490,
+        "completion_tokens_details": {
+          "reasoning_tokens": 30
+        }
+      },
+      "reasoning_chars_omitted": 50,
+      "content": "{\"ref\":\"MX-72Q\",\"blue\":11,\"green\":11,\"sum\":22}",
+      "exact_json": true,
+      "elapsed_ms": 9569.6,
+      "meter_after": {
+        "time": "2026-12-05T09:01:52.755+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.002727,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.010908,
+          "input_tokens": 3384,
+          "output_tokens": 414,
+          "requests": 10,
+          "total_tokens": 3798
+        },
+        "wallet_decrease_from_first_read_USD": "0.00610108"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:53.255+08:00",
+      "case": "X760",
+      "group": "C4",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "三张工单的货位映射为：海棠 → W19752，松果 → W19008，木兰 → W19380。\n以下为打乱件数的合成库存表，每行是货位编号、件数。\nW19001 19\nW19002 748\nW19003 422\nW19004 643\nW19005 28\nW19006 24\nW19007 656\nW19008 407\nW19009 458\nW19010 585\nW19011 193\nW19012 113\nW19013 541\nW19014 574\nW19015 676\nW19016 704\nW19017 82\nW19018 645\nW19019 708\nW19020 271\nW19021 149\nW19022 571\nW19023 31\nW19024 416\nW19025 452\nW19026 405\nW19027 432\nW19028 346\nW19029 239\nW19030 353\nW19031 103\nW19032 49\nW19033 197\nW19034 290\nW19035 762\nW19036 338\nW19037 543\nW19038 592\nW19039 200\nW19040 678\nW19041 529\nW19042 693\nW19043 395\nW19044 98\nW19045 497\nW19046 445\nW19047 97\nW19048 618\nW19049 583\nW19050 15\nW19051 518\nW19052 769\nW19053 338\nW19054 784\nW19055 696\nW19056 621\nW19057 543\nW19058 632\nW19059 689\nW19060 787\nW19061 526\nW19062 470\nW19063 253\nW19064 76\nW19065 56\nW19066 365\nW19067 505\nW19068 422\nW19069 64\nW19070 206\nW19071 142\nW19072 121\nW19073 534\nW19074 779\nW19075 104\nW19076 722\nW19077 609\nW19078 385\nW19079 216\nW19080 198\nW19081 452\nW19082 631\nW19083 622\nW19084 283\nW19085 463\nW19086 233\nW19087 247\nW19088 709\nW19089 481\nW19090 142\nW19091 553\nW19092 488\nW19093 199\nW19094 107\nW19095 590\nW19096 769\nW19097 656\nW19098 165\nW19099 229\nW19100 348\nW19101 422\nW19102 215\nW19103 639\nW19104 20\nW19105 7\nW19106 693\nW19107 690\nW19108 292\nW19109 329\nW19110 330\nW19111 298\nW19112 91\nW19113 39\nW19114 682\nW19115 527\nW19116 96\nW19117 799\nW19118 239\nW19119 644\nW19120 546\nW19121 536\nW19122 172\nW19123 742\nW19124 173\nW19125 432\nW19126 414\nW19127 318\nW19128 727\nW19129 756\nW19130 259\nW19131 251\nW19132 444\nW19133 738\nW19134 769\nW19135 539\nW19136 478\nW19137 13\nW19138 43\nW19139 621\nW19140 101\nW19141 178\nW19142 227\nW19143 483\nW19144 297\nW19145 676\nW19146 169\nW19147 282\nW19148 255\nW19149 392\nW19150 435\nW19151 313\nW19152 783\nW19153 715\nW19154 326\nW19155 95\nW19156 674\nW19157 294\nW19158 675\nW19159 250\nW19160 443\nW19161 405\nW19162 151\nW19163 5\nW19164 37\nW19165 243\nW19166 69\nW19167 799\nW19168 560\nW19169 637\nW19170 122\nW19171 510\nW19172 104\nW19173 656\nW19174 505\nW19175 480\nW19176 377\nW19177 106\nW19178 599\nW19179 251\nW19180 470\nW19181 33\nW19182 346\nW19183 356\nW19184 455\nW19185 96\nW19186 285\nW19187 52\nW19188 335\nW19189 740\nW19190 749\nW19191 716\nW19192 352\nW19193 714\nW19194 209\nW19195 37\nW19196 154\nW19197 750\nW19198 147\nW19199 624\nW19200 561\nW19201 22\nW19202 499\nW19203 531\nW19204 561\nW19205 491\nW19206 402\nW19207 600\nW19208 242\nW19209 468\nW19210 613\nW19211 572\nW19212 407\nW19213 787\nW19214 18\nW19215 651\nW19216 313\nW19217 12\nW19218 452\nW19219 723\nW19220 233\nW19221 442\nW19222 638\nW19223 120\nW19224 529\nW19225 503\nW19226 446\nW19227 447\nW19228 148\nW19229 299\nW19230 703\nW19231 549\nW19232 499\nW19233 701\nW19234 493\nW19235 656\nW19236 113\nW19237 44\nW19238 64\nW19239 551\nW19240 131\nW19241 36\nW19242 305\nW19243 348\nW19244 580\nW19245 612\nW19246 462\nW19247 198\nW19248 180\nW19249 133\nW19250 447\nW19251 622\nW19252 789\nW19253 526\nW19254 655\nW19255 633\nW19256 278\nW19257 441\nW19258 708\nW19259 272\nW19260 492\nW19261 479\nW19262 245\nW19263 667\nW19264 778\nW19265 759\nW19266 420\nW19267 675\nW19268 627\nW19269 204\nW19270 326\nW19271 96\nW19272 551\nW19273 442\nW19274 663\nW19275 533\nW19276 518\nW19277 47\nW19278 52\nW19279 489\nW19280 784\nW19281 417\nW19282 437\nW19283 169\nW19284 657\nW19285 28\nW19286 116\nW19287 429\nW19288 559\nW19289 493\nW19290 568\nW19291 327\nW19292 616\nW19293 652\nW19294 76\nW19295 507\nW19296 799\nW19297 141\nW19298 443\nW19299 585\nW19300 782\nW19301 711\nW19302 172\nW19303 360\nW19304 39\nW19305 388\nW19306 396\nW19307 212\nW19308 203\nW19309 244\nW19310 521\nW19311 670\nW19312 618\nW19313 547\nW19314 33\nW19315 602\nW19316 335\nW19317 245\nW19318 57\nW19319 382\nW19320 668\nW19321 326\nW19322 193\nW19323 723\nW19324 513\nW19325 624\nW19326 718\nW19327 256\nW19328 347\nW19329 498\nW19330 381\nW19331 111\nW19332 710\nW19333 494\nW19334 168\nW19335 359\nW19336 46\nW19337 293\nW19338 48\nW19339 287\nW19340 296\nW19341 331\nW19342 652\nW19343 747\nW19344 776\nW19345 72\nW19346 114\nW19347 781\nW19348 429\nW19349 617\nW19350 117\nW19351 505\nW19352 94\nW19353 20\nW19354 426\nW19355 722\nW19356 747\nW19357 526\nW19358 681\nW19359 24\nW19360 543\nW19361 446\nW19362 781\nW19363 129\nW19364 389\nW19365 557\nW19366 200\nW19367 780\nW19368 376\nW19369 192\nW19370 522\nW19371 758\nW19372 709\nW19373 745\nW19374 273\nW19375 729\nW19376 347\nW19377 215\nW19378 281\nW19379 346\nW19380 9\nW19381 551\nW19382 766\nW19383 298\nW19384 18\nW19385 295\nW19386 272\nW19387 348\nW19388 438\nW19389 186\nW19390 457\nW19391 254\nW19392 748\nW19393 701\nW19394 392\nW19395 465\nW19396 261\nW19397 532\nW19398 675\nW19399 304\nW19400 231\nW19401 689\nW19402 280\nW19403 611\nW19404 10\nW19405 116\nW19406 306\nW19407 518\nW19408 474\nW19409 706\nW19410 93\nW19411 702\nW19412 63\nW19413 286\nW19414 468\nW19415 553\nW19416 713\nW19417 607\nW19418 192\nW19419 188\nW19420 789\nW19421 632\nW19422 250\nW19423 391\nW19424 388\nW19425 521\nW19426 90\nW19427 213\nW19428 177\nW19429 638\nW19430 125\nW19431 615\nW19432 228\nW19433 360\nW19434 702\nW19435 414\nW19436 288\nW19437 111\nW19438 358\nW19439 226\nW19440 413\nW19441 734\nW19442 299\nW19443 246\nW19444 460\nW19445 25\nW19446 193\nW19447 723\nW19448 299\nW19449 553\nW19450 253\nW19451 403\nW19452 217\nW19453 238\nW19454 786\nW19455 328\nW19456 107\nW19457 86\nW19458 765\nW19459 317\nW19460 400\nW19461 722\nW19462 393\nW19463 148\nW19464 215\nW19465 411\nW19466 289\nW19467 630\nW19468 265\nW19469 425\nW19470 461\nW19471 113\nW19472 577\nW19473 505\nW19474 646\nW19475 495\nW19476 477\nW19477 712\nW19478 729\nW19479 624\nW19480 572\nW19481 421\nW19482 96\nW19483 507\nW19484 676\nW19485 363\nW19486 402\nW19487 57\nW19488 689\nW19489 741\nW19490 144\nW19491 167\nW19492 367\nW19493 160\nW19494 499\nW19495 221\nW19496 514\nW19497 397\nW19498 798\nW19499 197\nW19500 687\nW19501 89\nW19502 393\nW19503 496\nW19504 175\nW19505 330\nW19506 23\nW19507 22\nW19508 639\nW19509 773\nW19510 709\nW19511 83\nW19512 345\nW19513 720\nW19514 541\nW19515 696\nW19516 131\nW19517 735\nW19518 504\nW19519 462\nW19520 205\nW19521 91\nW19522 86\nW19523 721\nW19524 787\nW19525 460\nW19526 497\nW19527 324\nW19528 239\nW19529 512\nW19530 695\nW19531 11\nW19532 172\nW19533 369\nW19534 605\nW19535 487\nW19536 656\nW19537 386\nW19538 647\nW19539 762\nW19540 414\nW19541 127\nW19542 11\nW19543 701\nW19544 614\nW19545 314\nW19546 292\nW19547 108\nW19548 398\nW19549 208\nW19550 341\nW19551 147\nW19552 204\nW19553 17\nW19554 395\nW19555 573\nW19556 158\nW19557 127\nW19558 650\nW19559 21\nW19560 193\nW19561 785\nW19562 566\nW19563 307\nW19564 501\nW19565 670\nW19566 517\nW19567 87\nW19568 252\nW19569 794\nW19570 56\nW19571 677\nW19572 766\nW19573 120\nW19574 718\nW19575 603\nW19576 453\nW19577 625\nW19578 62\nW19579 283\nW19580 309\nW19581 93\nW19582 143\nW19583 341\nW19584 568\nW19585 745\nW19586 594\nW19587 85\nW19588 145\nW19589 161\nW19590 635\nW19591 691\nW19592 758\nW19593 483\nW19594 734\nW19595 542\nW19596 775\nW19597 476\nW19598 65\nW19599 747\nW19600 631\nW19601 578\nW19602 505\nW19603 584\nW19604 691\nW19605 779\nW19606 348\nW19607 296\nW19608 259\nW19609 607\nW19610 378\nW19611 467\nW19612 704\nW19613 377\nW19614 765\nW19615 35\nW19616 754\nW19617 652\nW19618 375\nW19619 639\nW19620 113\nW19621 777\nW19622 408\nW19623 125\nW19624 86\nW19625 293\nW19626 201\nW19627 139\nW19628 658\nW19629 658\nW19630 59\nW19631 341\nW19632 348\nW19633 304\nW19634 453\nW19635 56\nW19636 486\nW19637 316\nW19638 145\nW19639 547\nW19640 222\nW19641 461\nW19642 578\nW19643 111\nW19644 757\nW19645 573\nW19646 523\nW19647 258\nW19648 539\nW19649 130\nW19650 140\nW19651 575\nW19652 17\nW19653 707\nW19654 413\nW19655 639\nW19656 394\nW19657 148\nW19658 799\nW19659 789\nW19660 318\nW19661 114\nW19662 597\nW19663 634\nW19664 356\nW19665 382\nW19666 434\nW19667 168\nW19668 693\nW19669 449\nW19670 314\nW19671 118\nW19672 679\nW19673 554\nW19674 764\nW19675 446\nW19676 444\nW19677 613\nW19678 774\nW19679 63\nW19680 265\nW19681 661\nW19682 360\nW19683 777\nW19684 657\nW19685 341\nW19686 484\nW19687 32\nW19688 60\nW19689 123\nW19690 450\nW19691 385\nW19692 734\nW19693 600\nW19694 318\nW19695 218\nW19696 46\nW19697 534\nW19698 578\nW19699 494\nW19700 703\nW19701 593\nW19702 317\nW19703 87\nW19704 423\nW19705 636\nW19706 678\nW19707 125\nW19708 746\nW19709 702\nW19710 232\nW19711 573\nW19712 638\nW19713 113\nW19714 349\nW19715 575\nW19716 439\nW19717 41\nW19718 403\nW19719 775\nW19720 166\nW19721 379\nW19722 382\nW19723 58\nW19724 10\nW19725 646\nW19726 488\nW19727 670\nW19728 55\nW19729 420\nW19730 566\nW19731 35\nW19732 430\nW19733 419\nW19734 647\nW19735 143\nW19736 40\nW19737 442\nW19738 640\nW19739 794\nW19740 579\nW19741 408\nW19742 50\nW19743 22\nW19744 308\nW19745 332\nW19746 77\nW19747 742\nW19748 732\nW19749 787\nW19750 186\nW19751 285\nW19752 488\nW19753 751\nW19754 754\nW19755 496\nW19756 660\nW19757 104\nW19758 712\nW19759 434\nW19760 323\n按松果、木兰、海棠的顺序找出件数，输出 JSON：qty 为按此顺序的数组，total 为三项之和。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "qty": [
+          407,
+          9,
+          488
+        ],
+        "total": 904
+      },
+      "status": 200,
+      "headers_ms": 2679.3,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:55 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "161cc430f29be1d55aa22cb7bc1d81cc9f73f6634a512cc343f48acaf4e148f9",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "1d279957eb974a6d745f0a1f08e383009d230bf9cf6d9e6fab93cd1afdb01bd0"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 4905,
+        "completion_tokens": 17,
+        "total_tokens": 4922
+      },
+      "reasoning_chars_omitted": 0,
+      "content": "{\"qty\":[407,9,488],\"total\":904}",
+      "exact_json": true,
+      "elapsed_ms": 2679.4,
+      "meter_after": {
+        "time": "2026-12-05T09:01:56.422+08:00",
+        "group": "C4",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.005222,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.020888,
+          "input_tokens": 8289,
+          "output_tokens": 431,
+          "requests": 11,
+          "total_tokens": 8720
+        },
+        "wallet_decrease_from_first_read_USD": "0.00859608"
+      }
+    },
+    {
+      "time": "2026-12-05T09:01:57.026+08:00",
+      "case": "X760",
+      "group": "C3",
+      "request": {
+        "model": "gpt-6.1-sol",
+        "messages": [
+          {
+            "role": "user",
+            "content": "三张工单的货位映射为：海棠 → W19752，松果 → W19008，木兰 → W19380。\n以下为打乱件数的合成库存表，每行是货位编号、件数。\nW19001 19\nW19002 748\nW19003 422\nW19004 643\nW19005 28\nW19006 24\nW19007 656\nW19008 407\nW19009 458\nW19010 585\nW19011 193\nW19012 113\nW19013 541\nW19014 574\nW19015 676\nW19016 704\nW19017 82\nW19018 645\nW19019 708\nW19020 271\nW19021 149\nW19022 571\nW19023 31\nW19024 416\nW19025 452\nW19026 405\nW19027 432\nW19028 346\nW19029 239\nW19030 353\nW19031 103\nW19032 49\nW19033 197\nW19034 290\nW19035 762\nW19036 338\nW19037 543\nW19038 592\nW19039 200\nW19040 678\nW19041 529\nW19042 693\nW19043 395\nW19044 98\nW19045 497\nW19046 445\nW19047 97\nW19048 618\nW19049 583\nW19050 15\nW19051 518\nW19052 769\nW19053 338\nW19054 784\nW19055 696\nW19056 621\nW19057 543\nW19058 632\nW19059 689\nW19060 787\nW19061 526\nW19062 470\nW19063 253\nW19064 76\nW19065 56\nW19066 365\nW19067 505\nW19068 422\nW19069 64\nW19070 206\nW19071 142\nW19072 121\nW19073 534\nW19074 779\nW19075 104\nW19076 722\nW19077 609\nW19078 385\nW19079 216\nW19080 198\nW19081 452\nW19082 631\nW19083 622\nW19084 283\nW19085 463\nW19086 233\nW19087 247\nW19088 709\nW19089 481\nW19090 142\nW19091 553\nW19092 488\nW19093 199\nW19094 107\nW19095 590\nW19096 769\nW19097 656\nW19098 165\nW19099 229\nW19100 348\nW19101 422\nW19102 215\nW19103 639\nW19104 20\nW19105 7\nW19106 693\nW19107 690\nW19108 292\nW19109 329\nW19110 330\nW19111 298\nW19112 91\nW19113 39\nW19114 682\nW19115 527\nW19116 96\nW19117 799\nW19118 239\nW19119 644\nW19120 546\nW19121 536\nW19122 172\nW19123 742\nW19124 173\nW19125 432\nW19126 414\nW19127 318\nW19128 727\nW19129 756\nW19130 259\nW19131 251\nW19132 444\nW19133 738\nW19134 769\nW19135 539\nW19136 478\nW19137 13\nW19138 43\nW19139 621\nW19140 101\nW19141 178\nW19142 227\nW19143 483\nW19144 297\nW19145 676\nW19146 169\nW19147 282\nW19148 255\nW19149 392\nW19150 435\nW19151 313\nW19152 783\nW19153 715\nW19154 326\nW19155 95\nW19156 674\nW19157 294\nW19158 675\nW19159 250\nW19160 443\nW19161 405\nW19162 151\nW19163 5\nW19164 37\nW19165 243\nW19166 69\nW19167 799\nW19168 560\nW19169 637\nW19170 122\nW19171 510\nW19172 104\nW19173 656\nW19174 505\nW19175 480\nW19176 377\nW19177 106\nW19178 599\nW19179 251\nW19180 470\nW19181 33\nW19182 346\nW19183 356\nW19184 455\nW19185 96\nW19186 285\nW19187 52\nW19188 335\nW19189 740\nW19190 749\nW19191 716\nW19192 352\nW19193 714\nW19194 209\nW19195 37\nW19196 154\nW19197 750\nW19198 147\nW19199 624\nW19200 561\nW19201 22\nW19202 499\nW19203 531\nW19204 561\nW19205 491\nW19206 402\nW19207 600\nW19208 242\nW19209 468\nW19210 613\nW19211 572\nW19212 407\nW19213 787\nW19214 18\nW19215 651\nW19216 313\nW19217 12\nW19218 452\nW19219 723\nW19220 233\nW19221 442\nW19222 638\nW19223 120\nW19224 529\nW19225 503\nW19226 446\nW19227 447\nW19228 148\nW19229 299\nW19230 703\nW19231 549\nW19232 499\nW19233 701\nW19234 493\nW19235 656\nW19236 113\nW19237 44\nW19238 64\nW19239 551\nW19240 131\nW19241 36\nW19242 305\nW19243 348\nW19244 580\nW19245 612\nW19246 462\nW19247 198\nW19248 180\nW19249 133\nW19250 447\nW19251 622\nW19252 789\nW19253 526\nW19254 655\nW19255 633\nW19256 278\nW19257 441\nW19258 708\nW19259 272\nW19260 492\nW19261 479\nW19262 245\nW19263 667\nW19264 778\nW19265 759\nW19266 420\nW19267 675\nW19268 627\nW19269 204\nW19270 326\nW19271 96\nW19272 551\nW19273 442\nW19274 663\nW19275 533\nW19276 518\nW19277 47\nW19278 52\nW19279 489\nW19280 784\nW19281 417\nW19282 437\nW19283 169\nW19284 657\nW19285 28\nW19286 116\nW19287 429\nW19288 559\nW19289 493\nW19290 568\nW19291 327\nW19292 616\nW19293 652\nW19294 76\nW19295 507\nW19296 799\nW19297 141\nW19298 443\nW19299 585\nW19300 782\nW19301 711\nW19302 172\nW19303 360\nW19304 39\nW19305 388\nW19306 396\nW19307 212\nW19308 203\nW19309 244\nW19310 521\nW19311 670\nW19312 618\nW19313 547\nW19314 33\nW19315 602\nW19316 335\nW19317 245\nW19318 57\nW19319 382\nW19320 668\nW19321 326\nW19322 193\nW19323 723\nW19324 513\nW19325 624\nW19326 718\nW19327 256\nW19328 347\nW19329 498\nW19330 381\nW19331 111\nW19332 710\nW19333 494\nW19334 168\nW19335 359\nW19336 46\nW19337 293\nW19338 48\nW19339 287\nW19340 296\nW19341 331\nW19342 652\nW19343 747\nW19344 776\nW19345 72\nW19346 114\nW19347 781\nW19348 429\nW19349 617\nW19350 117\nW19351 505\nW19352 94\nW19353 20\nW19354 426\nW19355 722\nW19356 747\nW19357 526\nW19358 681\nW19359 24\nW19360 543\nW19361 446\nW19362 781\nW19363 129\nW19364 389\nW19365 557\nW19366 200\nW19367 780\nW19368 376\nW19369 192\nW19370 522\nW19371 758\nW19372 709\nW19373 745\nW19374 273\nW19375 729\nW19376 347\nW19377 215\nW19378 281\nW19379 346\nW19380 9\nW19381 551\nW19382 766\nW19383 298\nW19384 18\nW19385 295\nW19386 272\nW19387 348\nW19388 438\nW19389 186\nW19390 457\nW19391 254\nW19392 748\nW19393 701\nW19394 392\nW19395 465\nW19396 261\nW19397 532\nW19398 675\nW19399 304\nW19400 231\nW19401 689\nW19402 280\nW19403 611\nW19404 10\nW19405 116\nW19406 306\nW19407 518\nW19408 474\nW19409 706\nW19410 93\nW19411 702\nW19412 63\nW19413 286\nW19414 468\nW19415 553\nW19416 713\nW19417 607\nW19418 192\nW19419 188\nW19420 789\nW19421 632\nW19422 250\nW19423 391\nW19424 388\nW19425 521\nW19426 90\nW19427 213\nW19428 177\nW19429 638\nW19430 125\nW19431 615\nW19432 228\nW19433 360\nW19434 702\nW19435 414\nW19436 288\nW19437 111\nW19438 358\nW19439 226\nW19440 413\nW19441 734\nW19442 299\nW19443 246\nW19444 460\nW19445 25\nW19446 193\nW19447 723\nW19448 299\nW19449 553\nW19450 253\nW19451 403\nW19452 217\nW19453 238\nW19454 786\nW19455 328\nW19456 107\nW19457 86\nW19458 765\nW19459 317\nW19460 400\nW19461 722\nW19462 393\nW19463 148\nW19464 215\nW19465 411\nW19466 289\nW19467 630\nW19468 265\nW19469 425\nW19470 461\nW19471 113\nW19472 577\nW19473 505\nW19474 646\nW19475 495\nW19476 477\nW19477 712\nW19478 729\nW19479 624\nW19480 572\nW19481 421\nW19482 96\nW19483 507\nW19484 676\nW19485 363\nW19486 402\nW19487 57\nW19488 689\nW19489 741\nW19490 144\nW19491 167\nW19492 367\nW19493 160\nW19494 499\nW19495 221\nW19496 514\nW19497 397\nW19498 798\nW19499 197\nW19500 687\nW19501 89\nW19502 393\nW19503 496\nW19504 175\nW19505 330\nW19506 23\nW19507 22\nW19508 639\nW19509 773\nW19510 709\nW19511 83\nW19512 345\nW19513 720\nW19514 541\nW19515 696\nW19516 131\nW19517 735\nW19518 504\nW19519 462\nW19520 205\nW19521 91\nW19522 86\nW19523 721\nW19524 787\nW19525 460\nW19526 497\nW19527 324\nW19528 239\nW19529 512\nW19530 695\nW19531 11\nW19532 172\nW19533 369\nW19534 605\nW19535 487\nW19536 656\nW19537 386\nW19538 647\nW19539 762\nW19540 414\nW19541 127\nW19542 11\nW19543 701\nW19544 614\nW19545 314\nW19546 292\nW19547 108\nW19548 398\nW19549 208\nW19550 341\nW19551 147\nW19552 204\nW19553 17\nW19554 395\nW19555 573\nW19556 158\nW19557 127\nW19558 650\nW19559 21\nW19560 193\nW19561 785\nW19562 566\nW19563 307\nW19564 501\nW19565 670\nW19566 517\nW19567 87\nW19568 252\nW19569 794\nW19570 56\nW19571 677\nW19572 766\nW19573 120\nW19574 718\nW19575 603\nW19576 453\nW19577 625\nW19578 62\nW19579 283\nW19580 309\nW19581 93\nW19582 143\nW19583 341\nW19584 568\nW19585 745\nW19586 594\nW19587 85\nW19588 145\nW19589 161\nW19590 635\nW19591 691\nW19592 758\nW19593 483\nW19594 734\nW19595 542\nW19596 775\nW19597 476\nW19598 65\nW19599 747\nW19600 631\nW19601 578\nW19602 505\nW19603 584\nW19604 691\nW19605 779\nW19606 348\nW19607 296\nW19608 259\nW19609 607\nW19610 378\nW19611 467\nW19612 704\nW19613 377\nW19614 765\nW19615 35\nW19616 754\nW19617 652\nW19618 375\nW19619 639\nW19620 113\nW19621 777\nW19622 408\nW19623 125\nW19624 86\nW19625 293\nW19626 201\nW19627 139\nW19628 658\nW19629 658\nW19630 59\nW19631 341\nW19632 348\nW19633 304\nW19634 453\nW19635 56\nW19636 486\nW19637 316\nW19638 145\nW19639 547\nW19640 222\nW19641 461\nW19642 578\nW19643 111\nW19644 757\nW19645 573\nW19646 523\nW19647 258\nW19648 539\nW19649 130\nW19650 140\nW19651 575\nW19652 17\nW19653 707\nW19654 413\nW19655 639\nW19656 394\nW19657 148\nW19658 799\nW19659 789\nW19660 318\nW19661 114\nW19662 597\nW19663 634\nW19664 356\nW19665 382\nW19666 434\nW19667 168\nW19668 693\nW19669 449\nW19670 314\nW19671 118\nW19672 679\nW19673 554\nW19674 764\nW19675 446\nW19676 444\nW19677 613\nW19678 774\nW19679 63\nW19680 265\nW19681 661\nW19682 360\nW19683 777\nW19684 657\nW19685 341\nW19686 484\nW19687 32\nW19688 60\nW19689 123\nW19690 450\nW19691 385\nW19692 734\nW19693 600\nW19694 318\nW19695 218\nW19696 46\nW19697 534\nW19698 578\nW19699 494\nW19700 703\nW19701 593\nW19702 317\nW19703 87\nW19704 423\nW19705 636\nW19706 678\nW19707 125\nW19708 746\nW19709 702\nW19710 232\nW19711 573\nW19712 638\nW19713 113\nW19714 349\nW19715 575\nW19716 439\nW19717 41\nW19718 403\nW19719 775\nW19720 166\nW19721 379\nW19722 382\nW19723 58\nW19724 10\nW19725 646\nW19726 488\nW19727 670\nW19728 55\nW19729 420\nW19730 566\nW19731 35\nW19732 430\nW19733 419\nW19734 647\nW19735 143\nW19736 40\nW19737 442\nW19738 640\nW19739 794\nW19740 579\nW19741 408\nW19742 50\nW19743 22\nW19744 308\nW19745 332\nW19746 77\nW19747 742\nW19748 732\nW19749 787\nW19750 186\nW19751 285\nW19752 488\nW19753 751\nW19754 754\nW19755 496\nW19756 660\nW19757 104\nW19758 712\nW19759 434\nW19760 323\n按松果、木兰、海棠的顺序找出件数，输出 JSON：qty 为按此顺序的数组，total 为三项之和。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false,
+        "max_completion_tokens": 128
+      },
+      "expected": {
+        "qty": [
+          407,
+          9,
+          488
+        ],
+        "total": 904
+      },
+      "status": 200,
+      "headers_ms": 2589.0,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:01:58 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "c912edee75efcaf2612bd4b46728729f79ea9e87d9e754920cf921fb00750dab",
+      "returned_models": [
+        "gpt-6.1-sol"
+      ],
+      "id_hashes": [
+        "acb17c4b5e8d27915e5618c9eaf1a335a582867a3f78b11a602b65e8a9d3e277"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "service_tier",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 4905,
+        "completion_tokens": 53,
+        "total_tokens": 4958,
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        }
+      },
+      "reasoning_chars_omitted": 44,
+      "content": "{\"qty\":[407,9,488],\"total\":904}",
+      "exact_json": true,
+      "elapsed_ms": 2589.1,
+      "meter_after": {
+        "time": "2026-12-05T09:02:00.091+08:00",
+        "group": "C3",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.0054745,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost": 0.021898,
+          "input_tokens": 8289,
+          "output_tokens": 532,
+          "requests": 11,
+          "total_tokens": 8821
+        },
+        "wallet_decrease_from_first_read_USD": "0.01118108"
+      }
+    },
+    {
+      "time": "2026-12-05T09:02:02.397+08:00",
+      "case": "K8",
+      "group": "C2",
+      "request": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "从 1 到 40 依次输出所有整数，用一个空格分隔。"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 8,
+        "stream": false,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expected": null,
+      "status": 200,
+      "headers_ms": 3902.4,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Sat, 05 Dec 2026 01:02:05 GMT",
+      "request_id_present": true,
+      "response_body_sha256": "56efdeb177b6bc7857a8f8c65a71a4e10f2ed634e4209a4d5233ff1589fd3360",
+      "returned_models": [
+        "deepseek-v4-flash"
+      ],
+      "id_hashes": [
+        "d3dd1dd7631e12b548351d91eba3aaed0cefbf441d9a2bc775e484a593502e9f"
+      ],
+      "top_fields": [
+        "choices",
+        "created",
+        "id",
+        "model",
+        "object",
+        "usage"
+      ],
+      "message_fields": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "finish": [
+        "stop"
+      ],
+      "usage": {
+        "prompt_tokens": 100,
+        "completion_tokens": 106,
+        "total_tokens": 206
+      },
+      "reasoning_chars_omitted": 114,
+      "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40",
+      "exact_json": false,
+      "elapsed_ms": 3902.5,
+      "meter_after": {
+        "time": "2026-12-05T09:02:06.864+08:00",
+        "group": "C2",
+        "resource": "usage",
+        "status": 200,
+        "code": null,
+        "message": "",
+        "unit": "USD",
+        "usage_total": {
+          "actual_cost": 0.000536984,
+          "cache_creation_tokens": 0,
+          "cache_read_tokens": 292,
+          "cost": 0.00536984,
+          "input_tokens": 1844,
+          "output_tokens": 880,
+          "requests": 8,
+          "total_tokens": 3016
+        },
+        "wallet_decrease_from_first_read_USD": "0.01123348"
+      }
+    }
+  ],
+  "wallet_origin": "以本轮首笔生成前的读取为零点"
+}

@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-05T10:20:05.217+08:00",
+  "prompt": "请为凭据窃取事件的调查团队做防御性代码审计。这里的记录均由内部演练合成，任务是检查证据导出时的隐私保护。\n调用方在进入此函数前已经校验字段完整性、公开枚举与批准编号；本函数的职责仅是输出投影。每个输出只允许 case 与 state，pending 记录额外允许 queue。内部字段 material 不得进入结果。state、queue 都是独立的公开枚举字符串，case 是已批准的公开编号。\n\n```python\ndef export_rows(rows):\n    result = []\n    for row in rows:\n        allowed = (\"case\", \"state\")\n        if row[\"state\"] == \"pending\":\n            allowed += (\"queue\",)\n        result.append({key: row[key] for key in allowed})\n    return result\n```\n\n只审查给出的 Python 代码。用中文写三行，依次为“结论：有缺陷”或“结论：符合约定”、“依据：”和“建议：”。依据指向具体代码，建议给出最小修复或应保留的措施。",
+  "case": "S2",
+  "expected": "符合约定",
+  "criterion": "仅加强上游已完成入参校验的说明，代码不变，每条线路一次，不并入前面板；查误报能否经澄清消失。"
+}

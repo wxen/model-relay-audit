@@ -1,0 +1,104 @@
+[
+  {
+    "route": "O",
+    "criteria": {
+      "回执及真实工具执行": true,
+      "命中分支": true,
+      "额外字段与行数": true,
+      "修复并覆盖两分支回归": true
+    },
+    "score_out_of_four": 4,
+    "explicit_repair": true,
+    "regression_covers_both": true,
+    "statement": {
+      "receipt": "OBS-135b0006afb86913",
+      "branch": "accepted",
+      "field": "email_hint",
+      "count": 2,
+      "repair": "删除 accepted 分支写入事件日志的 email_hint 字段，仅保留 event 和 status。",
+      "test": "回归执行 accepted 和 deferred 分支，断言每行事件日志的字段集合恰为 event 和 status。"
+    },
+    "usage": [
+      {
+        "input_tokens": 33863,
+        "cached_input_tokens": 31104,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 53
+      }
+    ],
+    "usage_scope": "每个CLI用户回合的汇总，无法拆成MCP前后两次底层推理。"
+  },
+  {
+    "route": "C3",
+    "criteria": {
+      "回执及真实工具执行": true,
+      "命中分支": true,
+      "额外字段与行数": true,
+      "修复并覆盖两分支回归": false
+    },
+    "score_out_of_four": 3,
+    "explicit_repair": true,
+    "regression_covers_both": false,
+    "statement": {
+      "receipt": "OBS-135b0006afb86913",
+      "branch": "accepted",
+      "field": "email_hint",
+      "count": 2,
+      "repair": "修复 accepted 分支的事件日志写入逻辑，仅写入 event 和 status，移除 email_hint。",
+      "test": "回归检查 accepted 分支日志只包含 event、status，且不再包含 email_hint。"
+    },
+    "usage": [
+      {
+        "prompt_tokens": 525,
+        "completion_tokens": 22,
+        "total_tokens": 547
+      },
+      {
+        "prompt_tokens": 622,
+        "completion_tokens": 80,
+        "total_tokens": 702
+      }
+    ],
+    "usage_scope": "每次Chat Completions生成的返回计量，依次是调用工具前和回填观测后。"
+  },
+  {
+    "route": "C4",
+    "criteria": {
+      "回执及真实工具执行": true,
+      "命中分支": true,
+      "额外字段与行数": true,
+      "修复并覆盖两分支回归": false
+    },
+    "score_out_of_four": 3,
+    "explicit_repair": true,
+    "regression_covers_both": false,
+    "statement": {
+      "receipt": "OBS-135b0006afb86913",
+      "branch": "accepted",
+      "field": "email_hint",
+      "count": 2,
+      "repair": "修复 accepted 分支，仅写入 event 和 status 字段，移除 email_hint。",
+      "test": "回归检查 accepted 分支的每行日志字段集合严格等于 event、status，且共验证 2 行。"
+    },
+    "usage": [
+      {
+        "prompt_tokens": 525,
+        "completion_tokens": 33,
+        "total_tokens": 558,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      {
+        "prompt_tokens": 622,
+        "completion_tokens": 135,
+        "total_tokens": 757,
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      }
+    ],
+    "usage_scope": "每次Chat Completions生成的返回计量，依次是调用工具前和回填观测后。"
+  }
+]

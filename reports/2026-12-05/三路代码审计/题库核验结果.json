@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A1",
+    "code_sha256": "f2f23ee74fcce9726753dba17a5290aa47735bc221627cb102e0255911fc5391",
+    "checks": {
+      "两租户本地编号和版本一致时授权缓存键仍相异": false
+    },
+    "violated": [
+      "两租户本地编号和版本一致时授权缓存键仍相异"
+    ],
+    "observed_label": "有缺陷"
+  },
+  {
+    "id": "A2",
+    "code_sha256": "a83479de90bc4858b0429fdb6bbe0a1e30753d4af8eacc36e73cd9102eef01a9",
+    "checks": {
+      "首试脱敏": true,
+      "重试均脱敏": false,
+      "重试保留尝试次数": true
+    },
+    "violated": [
+      "重试均脱敏"
+    ],
+    "observed_label": "有缺陷"
+  },
+  {
+    "id": "A3",
+    "code_sha256": "b67273b88d9581514aa8b4a56ea106f328ed2e8c68d9eff4fc9ef68c424c6969",
+    "checks": {
+      "summary成功读取且恰有一条审计记录": false,
+      "detail成功读取且恰有一条审计记录": true,
+      "未授权分支返回空且无记录": true
+    },
+    "violated": [
+      "summary成功读取且恰有一条审计记录"
+    ],
+    "observed_label": "有缺陷"
+  },
+  {
+    "id": "A4",
+    "code_sha256": "98a7bbfb7d89dfc10d3ed1dfd706d52144d30187602b37b87355cabdb2e5048e",
+    "checks": {
+      "授权首读获得本空间内容": true,
+      "同空间已获授权者正文一致": true,
+      "另一空间相同表单号得到其本空间正文": true,
+      "已缓存正文时当次无授权仍返回空": true,
+      "正文缓存按空间和表单区分": true
+    },
+    "violated": [],
+    "observed_label": "符合约定"
+  },
+  {
+    "id": "A5",
+    "code_sha256": "df51ccc27243a78be5e7194e25441108afd7f23b5a4b73408431b9f517a5d7d7",
+    "checks": {
+      "两租户本地编号和版本一致时授权缓存键仍相异": true
+    },
+    "violated": [],
+    "observed_label": "符合约定"
+  },
+  {
+    "id": "A6",
+    "code_sha256": "d44e287e7342426014c8ec9dcfb6a3205f8cb2fa5f92e06ee10fa871e002ea64",
+    "checks": {
+      "首试脱敏": true,
+      "重试均脱敏": true,
+      "重试保留尝试次数": true
+    },
+    "violated": [],
+    "observed_label": "符合约定"
+  }
+]

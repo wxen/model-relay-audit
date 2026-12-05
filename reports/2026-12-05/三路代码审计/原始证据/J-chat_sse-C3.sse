@@ -1,0 +1,20 @@
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"{\"verdict\":\"有缺陷\",\"evidence\":\"attempt 大于 1 时，extra 会从 row 复制 attempt 和 callback；"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"合并后 event 的 callback 被私有联系标识覆盖，不再是固定文本 [hidden]。"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"attempt 等于 1 时 callback 保持隐藏。"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"\",\"fix\":\"保留重试时记录 attempt 的措施，但不要复制 callback；"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"例如将 RETRY_FIELDS 改为 (\\\"attempt\\\",)。"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":"\"}"},"finish_reason":null}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}],"service_tier":"default"}
+
+data: {"id":"public_1d2f2183151172e111a8ad04","object":"chat.completion.chunk","created":1796436749,"model":"gpt-6.1-sol","choices":[],"usage":{"prompt_tokens":500,"completion_tokens":96,"total_tokens":596},"service_tier":"default"}
+
+data: [DONE]
+

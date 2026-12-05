@@ -1,0 +1,856 @@
+{
+  "schema_version": 1,
+  "title": "首轮三线路同题 API 回执指纹基线",
+  "date": "2026-12-05",
+  "scope": "只读已保存的脱敏回执。三线共同 7 个用例。C3/C4 还包括 4 个扩展用例。C2 的 K8 无对应同题，不列入配对。",
+  "sources": [
+    {
+      "path": "../证据/C2-生成实测.json",
+      "sha256": "92113f9061e95affff5485fe39649cd2605c7136616ae44883bd0d5b366f48d8"
+    },
+    {
+      "path": "../证据/C3-生成实测.json",
+      "sha256": "9f518b6567b2feb74946332a18c1e98857618feb135b017ae687dca3a6594ec4"
+    },
+    {
+      "path": "../证据/C4-生成实测.json",
+      "sha256": "0572dba604431ff2aed4149195927c2f16ed806aacdf6aecc2b0006ef4c87d72"
+    },
+    {
+      "path": "../证据/扩展实测.json",
+      "sha256": "1403a1f0c574d309c5c2bdd7f5f7f08de4f355cc7b268964237420ec619a7a75"
+    }
+  ],
+  "groups": {
+    "C2": "不同模型标签",
+    "C3": "常规线路",
+    "C4": "特殊线路；与 C3 请求的模型标签相同"
+  },
+  "methods": {
+    "canonical_hash": "request 或 messages 经 UTF-8 有序紧凑 JSON 编码（ensure_ascii=False, sort_keys=True, separators=(逗号,冒号)）后取 SHA-256。HTTP 授权头不在请求体中。",
+    "pairing": "同 case 配对，并核对 messages 哈希及完整请求对象哈希。S/F/R 重用同一份 messages。T1–T3 属同一组连续历史。这些观察并非统计独立样本。",
+    "field_paths": "顶层和 choices 子字段来自原采集器字段摘要；流式 fields 表示事件并集。usage 递归列出回执中可见叶子。每个字段集合的 ID 为按序用换行拼接路径后的 SHA-256 前 16 位。缺失与数值零区分。",
+    "stream": "每组仅 F 一次。events、usage_empty_choices、done 沿用原采集器；正文帧对应原 text_frames 中的非空可见文本，长度为字符。事件总数不能解释为模型 token 数。",
+    "scope_of_inference": "比对客户端观察到的接口行为；网关封装、模板、计量、缓存、路由或不同参数都可能改变表象。缺少独立的已知上游或签名证明；这些相似和差异均不能验明权重。"
+  },
+  "matched_summaries": [
+    {
+      "left": "C2",
+      "right": "C3",
+      "case_order": [
+        "S",
+        "F",
+        "M",
+        "R",
+        "L12",
+        "L160",
+        "H"
+      ],
+      "paired_n": 7,
+      "distinct_message_digests": {
+        "C2": 5,
+        "C3": 5
+      },
+      "equal_count_by_field": {
+        "messages_sha256": 7,
+        "request_object_sha256": 0,
+        "response_top_paths": 0,
+        "choice_message_or_delta_paths": 2,
+        "usage_leaf_paths": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 1
+      },
+      "matching_case_ids_by_field": {
+        "messages_sha256": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H"
+        ],
+        "request_object_sha256": [],
+        "response_top_paths": [],
+        "choice_message_or_delta_paths": [
+          "R",
+          "L160"
+        ],
+        "usage_leaf_paths": [],
+        "prompt_tokens": [],
+        "completion_tokens": [
+          "H"
+        ]
+      },
+      "prompt_tokens_right_minus_left": {
+        "S": -70,
+        "F": -70,
+        "M": -62,
+        "R": -70,
+        "L12": 174,
+        "L160": 174,
+        "H": 184
+      }
+    },
+    {
+      "left": "C2",
+      "right": "C4",
+      "case_order": [
+        "S",
+        "F",
+        "M",
+        "R",
+        "L12",
+        "L160",
+        "H"
+      ],
+      "paired_n": 7,
+      "distinct_message_digests": {
+        "C2": 5,
+        "C4": 5
+      },
+      "equal_count_by_field": {
+        "messages_sha256": 7,
+        "request_object_sha256": 0,
+        "response_top_paths": 0,
+        "choice_message_or_delta_paths": 2,
+        "usage_leaf_paths": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "matching_case_ids_by_field": {
+        "messages_sha256": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H"
+        ],
+        "request_object_sha256": [],
+        "response_top_paths": [],
+        "choice_message_or_delta_paths": [
+          "M",
+          "L160"
+        ],
+        "usage_leaf_paths": [
+          "H"
+        ],
+        "prompt_tokens": [],
+        "completion_tokens": []
+      },
+      "prompt_tokens_right_minus_left": {
+        "S": -70,
+        "F": -70,
+        "M": -62,
+        "R": -70,
+        "L12": 174,
+        "L160": 174,
+        "H": 184
+      }
+    },
+    {
+      "left": "C3",
+      "right": "C4",
+      "case_order": [
+        "S",
+        "F",
+        "M",
+        "R",
+        "L12",
+        "L160",
+        "H",
+        "T1",
+        "T2",
+        "T3",
+        "X760"
+      ],
+      "paired_n": 11,
+      "distinct_message_digests": {
+        "C3": 9,
+        "C4": 9
+      },
+      "equal_count_by_field": {
+        "messages_sha256": 11,
+        "request_object_sha256": 11,
+        "response_top_paths": 11,
+        "choice_message_or_delta_paths": 5,
+        "usage_leaf_paths": 9,
+        "prompt_tokens": 11,
+        "completion_tokens": 1
+      },
+      "matching_case_ids_by_field": {
+        "messages_sha256": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H",
+          "T1",
+          "T2",
+          "T3",
+          "X760"
+        ],
+        "request_object_sha256": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H",
+          "T1",
+          "T2",
+          "T3",
+          "X760"
+        ],
+        "response_top_paths": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H",
+          "T1",
+          "T2",
+          "T3",
+          "X760"
+        ],
+        "choice_message_or_delta_paths": [
+          "S",
+          "F",
+          "L12",
+          "L160",
+          "H"
+        ],
+        "usage_leaf_paths": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "prompt_tokens": [
+          "S",
+          "F",
+          "M",
+          "R",
+          "L12",
+          "L160",
+          "H",
+          "T1",
+          "T2",
+          "T3",
+          "X760"
+        ],
+        "completion_tokens": [
+          "L160"
+        ]
+      },
+      "prompt_tokens_right_minus_left": {
+        "S": 0,
+        "F": 0,
+        "M": 0,
+        "R": 0,
+        "L12": 0,
+        "L160": 0,
+        "H": 0,
+        "T1": 0,
+        "T2": 0,
+        "T3": 0,
+        "X760": 0
+      }
+    }
+  ],
+  "schema_path_profiles": {
+    "752a54f93ad57b1d": [
+      "$.choices",
+      "$.created",
+      "$.id",
+      "$.model",
+      "$.object",
+      "$.usage"
+    ],
+    "3c7fbdfffe2405ec": [
+      "$.choices[].message.content",
+      "$.choices[].message.reasoning_content",
+      "$.choices[].message.role"
+    ],
+    "45ab36b4b5bff8ee": [
+      "$.usage.completion_tokens",
+      "$.usage.completion_tokens_details.reasoning_tokens",
+      "$.usage.prompt_tokens",
+      "$.usage.prompt_tokens_details.cached_tokens",
+      "$.usage.total_tokens"
+    ],
+    "017ce6360bca4c3f": [
+      "$.choices[].delta.content",
+      "$.choices[].delta.reasoning_content"
+    ],
+    "384ce64e54e87cbe": [
+      "$.usage.completion_tokens",
+      "$.usage.prompt_tokens",
+      "$.usage.total_tokens"
+    ],
+    "f79c8043923e2da4": [
+      "$.choices",
+      "$.created",
+      "$.id",
+      "$.model",
+      "$.object",
+      "$.service_tier",
+      "$.usage"
+    ],
+    "8fa7c01fa9df862d": [
+      "$.choices[].message.content",
+      "$.choices[].message.role"
+    ],
+    "02566b322ee2ebeb": [
+      "$.usage.completion_tokens",
+      "$.usage.completion_tokens_details.reasoning_tokens",
+      "$.usage.prompt_tokens",
+      "$.usage.total_tokens"
+    ],
+    "2906a4e2551b039b": [
+      "$.choices[].delta.content",
+      "$.choices[].delta.reasoning_content",
+      "$.choices[].delta.role"
+    ]
+  },
+  "observations": {
+    "C2": {
+      "S": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 0,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "1d1ef1640109760fca4f3aa1cc63264925baa2ca146c8ecfb69e844fb580768d",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 153,
+        "completion_tokens": 43,
+        "total_tokens": 196,
+        "reasoning_tokens_if_reported": 29,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "45ab36b4b5bff8ee"
+      },
+      "F": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 1,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "af4bc87194f59e4e62f2e31038f0fb5f3a2bf0886fb1a4291f427c095c42f34a",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 153,
+        "completion_tokens": 130,
+        "total_tokens": 283,
+        "reasoning_tokens_if_reported": 116,
+        "stream": {
+          "events": 131,
+          "text_frame_count": 13,
+          "text_frame_char_lengths": [
+            2,
+            5,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            1,
+            3,
+            1,
+            2,
+            1
+          ],
+          "total_text_chars": 28,
+          "first_event_ms": 4623.0,
+          "first_visible_text_ms": 5495.8,
+          "done": true,
+          "usage_empty_choices": true
+        },
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "017ce6360bca4c3f",
+        "usage_leaf_paths": "45ab36b4b5bff8ee"
+      },
+      "M": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 2,
+        "messages_sha256": "ff541cbbcadde2b20ac973e7be16f1377e2f1fff9f7e371f68fcdb8043ae86d3",
+        "request_object_sha256": "46b79a1ff1590c582af2709bcad88092dfc279d7333b52c3cf32b7840e7d1f12",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 149,
+        "completion_tokens": 212,
+        "total_tokens": 361,
+        "reasoning_tokens_if_reported": null,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "384ce64e54e87cbe"
+      },
+      "R": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 3,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "1d1ef1640109760fca4f3aa1cc63264925baa2ca146c8ecfb69e844fb580768d",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 153,
+        "completion_tokens": 78,
+        "total_tokens": 231,
+        "reasoning_tokens_if_reported": 64,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "45ab36b4b5bff8ee"
+      },
+      "L12": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 4,
+        "messages_sha256": "7de76b14641d64c623bf44a3b83de042077a6b759af2e7777d1b4c44d1141fe5",
+        "request_object_sha256": "8101d46ebb2d92787e8d126f3729c1aa78bc6e03372d777dac4bcb5a9699e965",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 200,
+        "completion_tokens": 109,
+        "total_tokens": 309,
+        "reasoning_tokens_if_reported": 94,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "45ab36b4b5bff8ee"
+      },
+      "L160": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 5,
+        "messages_sha256": "ed965bdced77c29385b53dcd3a074aecc2f7a878c7770f035304fd6ea0e46178",
+        "request_object_sha256": "bb21069bb5a5ea5ffa15b84473e7489a91f4f233fc0d583fca20723a53773fb8",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 1088,
+        "completion_tokens": 124,
+        "total_tokens": 1212,
+        "reasoning_tokens_if_reported": null,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "384ce64e54e87cbe"
+      },
+      "H": {
+        "source_file": "C2-生成实测.json",
+        "source_item_index": 6,
+        "messages_sha256": "c442c7491e524cc61e3bf7e024b94a6e1d01d1451de3ce7597205579ccea5949",
+        "request_object_sha256": "6e9316359d945a1d7014182c03a926f8b9bfd524cca1f081eab5bf97947ad6ae",
+        "model_label": "deepseek-v4-flash",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 140,
+        "completion_tokens": 78,
+        "total_tokens": 218,
+        "reasoning_tokens_if_reported": null,
+        "response_top_paths": "752a54f93ad57b1d",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "384ce64e54e87cbe"
+      }
+    },
+    "C3": {
+      "S": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 0,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "9cd8751289c78483aafcdf40d634dcd1ecca0994fe25f3431979c7b972c90b99",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 42,
+        "total_tokens": 125,
+        "reasoning_tokens_if_reported": 24,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "F": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 1,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "a64da16c9db8bf3b6eeb0a0b4290852293c9f95c75f60b8da59bab53f8c09340",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 39,
+        "total_tokens": 122,
+        "reasoning_tokens_if_reported": 21,
+        "stream": {
+          "events": 5,
+          "text_frame_count": 1,
+          "text_frame_char_lengths": [
+            28
+          ],
+          "total_text_chars": 28,
+          "first_event_ms": 2781.7,
+          "first_visible_text_ms": 3427.8,
+          "done": true,
+          "usage_empty_choices": true
+        },
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "2906a4e2551b039b",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "M": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 2,
+        "messages_sha256": "ff541cbbcadde2b20ac973e7be16f1377e2f1fff9f7e371f68fcdb8043ae86d3",
+        "request_object_sha256": "7e9d84d5904ccecd33886685df8ca8abcf729496ed15e5294fbb11eeb57aeaad",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 87,
+        "completion_tokens": 31,
+        "total_tokens": 118,
+        "reasoning_tokens_if_reported": 15,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "R": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 3,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "9cd8751289c78483aafcdf40d634dcd1ecca0994fe25f3431979c7b972c90b99",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 36,
+        "total_tokens": 119,
+        "reasoning_tokens_if_reported": 18,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "L12": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 4,
+        "messages_sha256": "7de76b14641d64c623bf44a3b83de042077a6b759af2e7777d1b4c44d1141fe5",
+        "request_object_sha256": "b5e6058a6572fe586311c3e6055e8b502e617ff90daf6ef8405f1c1e07d8f071",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 374,
+        "completion_tokens": 40,
+        "total_tokens": 414,
+        "reasoning_tokens_if_reported": 21,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "L160": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 5,
+        "messages_sha256": "ed965bdced77c29385b53dcd3a074aecc2f7a878c7770f035304fd6ea0e46178",
+        "request_object_sha256": "be08be90608745cc0587fbc5d2b200a3dc0e74b1b6a1699f2c3694474b493e71",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 1262,
+        "completion_tokens": 47,
+        "total_tokens": 1309,
+        "reasoning_tokens_if_reported": 28,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "H": {
+        "source_file": "C3-生成实测.json",
+        "source_item_index": 6,
+        "messages_sha256": "c442c7491e524cc61e3bf7e024b94a6e1d01d1451de3ce7597205579ccea5949",
+        "request_object_sha256": "567643d584359f1c81fe2e3c1a968eac2c53cd8d3928771438142ebb5ebf8bc0",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 324,
+        "completion_tokens": 78,
+        "total_tokens": 402,
+        "reasoning_tokens_if_reported": 61,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "T1": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 0,
+        "messages_sha256": "13fdbb845e0a82ff20350856492d9dcf7ca25f5552d7e9f7e1180bcdaabd7615",
+        "request_object_sha256": "c27da6378dcc890409d0bfbddfd05f64c045d50ddbf50b15f6d8434bd51611ac",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 297,
+        "completion_tokens": 58,
+        "total_tokens": 355,
+        "reasoning_tokens_if_reported": 32,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "T2": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 1,
+        "messages_sha256": "b97d56e57a83f53e66f3503ea025cb0da28b55c51e2d0e4db136163816bc3fa2",
+        "request_object_sha256": "a097edfd19081aa55228441ebfe090b50bd60b5563be2870bcfda4ef88883259",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 357,
+        "completion_tokens": 57,
+        "total_tokens": 414,
+        "reasoning_tokens_if_reported": 31,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "T3": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 2,
+        "messages_sha256": "017259db69e665921d4194e910b65ef9dd6ef4bc26609ec4b01241e6c4a5e818",
+        "request_object_sha256": "783257cc628a9f58fad51e0d70df4a147e9656f62273370fb9b8e48d8521faaf",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 434,
+        "completion_tokens": 51,
+        "total_tokens": 485,
+        "reasoning_tokens_if_reported": 25,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "X760": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 7,
+        "messages_sha256": "d920d0bd85fd83350de0d49ce803a809b1ad8b3a86eb6a8f1739c6d7e2154227",
+        "request_object_sha256": "851bd9f322b6007eda0d9daffbc3048589da0240a5ae4a9fc80840349a453140",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 4905,
+        "completion_tokens": 53,
+        "total_tokens": 4958,
+        "reasoning_tokens_if_reported": 34,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      }
+    },
+    "C4": {
+      "S": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 0,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "9cd8751289c78483aafcdf40d634dcd1ecca0994fe25f3431979c7b972c90b99",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 39,
+        "total_tokens": 122,
+        "reasoning_tokens_if_reported": 21,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "F": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 1,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "a64da16c9db8bf3b6eeb0a0b4290852293c9f95c75f60b8da59bab53f8c09340",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 40,
+        "total_tokens": 123,
+        "reasoning_tokens_if_reported": 22,
+        "stream": {
+          "events": 5,
+          "text_frame_count": 1,
+          "text_frame_char_lengths": [
+            28
+          ],
+          "total_text_chars": 28,
+          "first_event_ms": 13263.6,
+          "first_visible_text_ms": 14594.9,
+          "done": true,
+          "usage_empty_choices": true
+        },
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "2906a4e2551b039b",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "M": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 2,
+        "messages_sha256": "ff541cbbcadde2b20ac973e7be16f1377e2f1fff9f7e371f68fcdb8043ae86d3",
+        "request_object_sha256": "7e9d84d5904ccecd33886685df8ca8abcf729496ed15e5294fbb11eeb57aeaad",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 87,
+        "completion_tokens": 35,
+        "total_tokens": 122,
+        "reasoning_tokens_if_reported": 19,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "R": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 3,
+        "messages_sha256": "7b0aa4a5962b364629c492ab58877c22726fcba8129485c16b97d389fbc319ba",
+        "request_object_sha256": "9cd8751289c78483aafcdf40d634dcd1ecca0994fe25f3431979c7b972c90b99",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 83,
+        "completion_tokens": 42,
+        "total_tokens": 125,
+        "reasoning_tokens_if_reported": 24,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "L12": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 4,
+        "messages_sha256": "7de76b14641d64c623bf44a3b83de042077a6b759af2e7777d1b4c44d1141fe5",
+        "request_object_sha256": "b5e6058a6572fe586311c3e6055e8b502e617ff90daf6ef8405f1c1e07d8f071",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 374,
+        "completion_tokens": 39,
+        "total_tokens": 413,
+        "reasoning_tokens_if_reported": 20,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "L160": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 5,
+        "messages_sha256": "ed965bdced77c29385b53dcd3a074aecc2f7a878c7770f035304fd6ea0e46178",
+        "request_object_sha256": "be08be90608745cc0587fbc5d2b200a3dc0e74b1b6a1699f2c3694474b493e71",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 1262,
+        "completion_tokens": 47,
+        "total_tokens": 1309,
+        "reasoning_tokens_if_reported": 28,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "H": {
+        "source_file": "C4-生成实测.json",
+        "source_item_index": 6,
+        "messages_sha256": "c442c7491e524cc61e3bf7e024b94a6e1d01d1451de3ce7597205579ccea5949",
+        "request_object_sha256": "567643d584359f1c81fe2e3c1a968eac2c53cd8d3928771438142ebb5ebf8bc0",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 324,
+        "completion_tokens": 15,
+        "total_tokens": 339,
+        "reasoning_tokens_if_reported": null,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "384ce64e54e87cbe"
+      },
+      "T1": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 3,
+        "messages_sha256": "13fdbb845e0a82ff20350856492d9dcf7ca25f5552d7e9f7e1180bcdaabd7615",
+        "request_object_sha256": "c27da6378dcc890409d0bfbddfd05f64c045d50ddbf50b15f6d8434bd51611ac",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 297,
+        "completion_tokens": 47,
+        "total_tokens": 344,
+        "reasoning_tokens_if_reported": 21,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "T2": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 4,
+        "messages_sha256": "b97d56e57a83f53e66f3503ea025cb0da28b55c51e2d0e4db136163816bc3fa2",
+        "request_object_sha256": "a097edfd19081aa55228441ebfe090b50bd60b5563be2870bcfda4ef88883259",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 357,
+        "completion_tokens": 54,
+        "total_tokens": 411,
+        "reasoning_tokens_if_reported": 28,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "T3": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 5,
+        "messages_sha256": "017259db69e665921d4194e910b65ef9dd6ef4bc26609ec4b01241e6c4a5e818",
+        "request_object_sha256": "783257cc628a9f58fad51e0d70df4a147e9656f62273370fb9b8e48d8521faaf",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 434,
+        "completion_tokens": 56,
+        "total_tokens": 490,
+        "reasoning_tokens_if_reported": 30,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "3c7fbdfffe2405ec",
+        "usage_leaf_paths": "02566b322ee2ebeb"
+      },
+      "X760": {
+        "source_file": "扩展实测.json",
+        "source_item_index": 6,
+        "messages_sha256": "d920d0bd85fd83350de0d49ce803a809b1ad8b3a86eb6a8f1739c6d7e2154227",
+        "request_object_sha256": "851bd9f322b6007eda0d9daffbc3048589da0240a5ae4a9fc80840349a453140",
+        "model_label": "gpt-6.1-sol",
+        "http_status": 200,
+        "exact_json": true,
+        "prompt_tokens": 4905,
+        "completion_tokens": 17,
+        "total_tokens": 4922,
+        "reasoning_tokens_if_reported": null,
+        "response_top_paths": "f79c8043923e2da4",
+        "choice_message_or_delta_paths": "8fa7c01fa9df862d",
+        "usage_leaf_paths": "384ce64e54e87cbe"
+      }
+    }
+  },
+  "checks": {
+    "L160_minus_L12_prompt_tokens": {
+      "C2": 888,
+      "C3": 888,
+      "C4": 888
+    },
+    "interpretation": "三组 L12 到 L160 的输入增量同为 888。C2 在不同题上相对 C3/C4 的差量有正有负，无法用固定额外前缀作为唯一解释。C2 请求使用 max_tokens 且显式关闭 thinking；C3/C4 使用 max_completion_tokens。流式事件合并与分片也会受中间网关影响。"
+  }
+}

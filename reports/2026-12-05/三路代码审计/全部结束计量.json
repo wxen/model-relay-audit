@@ -1,0 +1,32 @@
+[
+  {
+    "group": "C3",
+    "time": "2026-12-05T10:20:47.816+08:00",
+    "unit": "USD",
+    "key_totals": {
+      "actual_cost": 0.09178465,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 21546,
+      "cost": 0.3671386,
+      "input_tokens": 86692,
+      "output_tokens": 19160,
+      "requests": 266,
+      "total_tokens": 127398
+    }
+  },
+  {
+    "group": "C4",
+    "time": "2026-12-05T10:20:49.947+08:00",
+    "unit": "USD",
+    "key_totals": {
+      "actual_cost": 0.0906744,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 27776,
+      "cost": 0.3626976,
+      "input_tokens": 86990,
+      "output_tokens": 18594,
+      "requests": 268,
+      "total_tokens": 133360
+    }
+  }
+]

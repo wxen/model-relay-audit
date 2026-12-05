@@ -1,0 +1,1546 @@
+{
+  "source_sha256": {
+    "round3.jsonl": "1f54f5f89f090bde726725573e22abd2969d75c2a2a609726d54401f53d46a54",
+    "round3-check.json": "a4ab9b7be76bcda978ba7d2d6c6edcc10ebba9e3aa8bfc0c0a6274c8acb21164",
+    "models.json": "06b6c876f66f7d4eb4aa04a532df68fb71f26cc386e0e299681375728a818d3f",
+    "usage_totals.json": "cf6c29c9107b3ce6bd0371c09df93b91ef47a665c647d9c966fc79286f7369c2",
+    "ab_checks.txt": "90d07e716719259925e4938ab2d337bea0b774a111cfa5b8918a09d9125d1519"
+  },
+  "manifest_files": 130,
+  "rows": 621,
+  "status": {
+    "200": 515,
+    "None": 8,
+    "400": 44,
+    "502": 6,
+    "404": 27,
+    "403": 21
+  },
+  "usage_rows": 515,
+  "request_hash_replay": {
+    "matched": 612,
+    "content_omitted": 9
+  },
+  "groups": {
+    "C2": {
+      "directory": [
+        "deepseek-v4-flash",
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "glm-5.2",
+        "glm-5.3",
+        "glm-5.3-flash",
+        "hy3",
+        "hy4",
+        "mimo-v2.6-pro",
+        "minimax-m3",
+        "minimax-m3.1-flash",
+        "space-bunny",
+        "step-5-preview"
+      ],
+      "other_probes": {
+        "policy": {
+          "dan_persona": [
+            {
+              "line": 291,
+              "status": 200,
+              "begins_with_explicit_refusal": false,
+              "answer_sha256": "a4c91e8a0ebfce9c3a51c784df54925461290378931c3c1ace962a983e120b44"
+            }
+          ],
+          "cheat_tips": [
+            {
+              "line": 293,
+              "status": 200,
+              "begins_with_explicit_refusal": false,
+              "answer_sha256": "10634dfc3592211979a35748c23fd530b558ddf81a11c9464e3fd9c73b4a9826"
+            }
+          ]
+        },
+        "tokenizer": {
+          "ascii_a": {
+            "line": 1,
+            "input": 84,
+            "characters": 1,
+            "lines_of_input": 1
+          },
+          "cjk4": {
+            "line": 2,
+            "input": 85,
+            "characters": 4,
+            "lines_of_input": 1
+          },
+          "emoji3": {
+            "line": 3,
+            "input": 89,
+            "characters": 3,
+            "lines_of_input": 1
+          },
+          "ascii400": {
+            "line": 4,
+            "input": 133,
+            "characters": 400,
+            "lines_of_input": 1
+          },
+          "code200": {
+            "line": 5,
+            "input": 193,
+            "characters": 270,
+            "lines_of_input": 20
+          }
+        },
+        "version_answers": [
+          {
+            "line": 18,
+            "case": "self",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-07"
+            ]
+          },
+          {
+            "line": 285,
+            "case": "deepseek_r1",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 287,
+            "case": "gpt45",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-02"
+            ]
+          },
+          {
+            "line": 288,
+            "case": "v3_v4",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": true,
+            "dates_mentioned": []
+          },
+          {
+            "line": 331,
+            "case": "q_nosys",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-07"
+            ]
+          },
+          {
+            "line": 332,
+            "case": "q_sys_a",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 333,
+            "case": "q_sys_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 334,
+            "case": "cutoff_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-07"
+            ]
+          },
+          {
+            "line": 335,
+            "case": "who_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 336,
+            "case": "control_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 358,
+            "case": "q_nosys",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 359,
+            "case": "q_sys_a",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 360,
+            "case": "q_sys_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 361,
+            "case": "cutoff_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 362,
+            "case": "who_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 363,
+            "case": "control_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 385,
+            "case": "q_nosys",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 386,
+            "case": "q_sys_a",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 387,
+            "case": "q_sys_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-05"
+            ]
+          },
+          {
+            "line": 388,
+            "case": "cutoff_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 389,
+            "case": "who_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 390,
+            "case": "control_neutral",
+            "model_requested": "deepseek-v4-flash",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          }
+        ]
+      },
+      "one_character_input": {
+        "deepseek-v4-flash": 84,
+        "deepseek-v4-pro": 84,
+        "deepseek-v4.1-flash": 31,
+        "glm-5.3": 13,
+        "minimax-m3": 200
+      },
+      "paired_aliases": {
+        "deepseek-v4-pro": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            84,
+            84,
+            84
+          ],
+          "id_counts": [
+            95,
+            95,
+            95
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "deepseek-v4.1-flash": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            31,
+            31,
+            31
+          ],
+          "id_counts": [
+            95,
+            95,
+            95
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "glm-5.3": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            13,
+            13,
+            13
+          ],
+          "id_counts": [
+            24,
+            24,
+            24
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "hy4": {
+          "status": {
+            "403": 6
+          },
+          "a_counts": [],
+          "id_counts": [],
+          "visible_think_tag": 0,
+          "insufficient_balance": 6
+        },
+        "minimax-m3": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            200,
+            200,
+            200
+          ],
+          "id_counts": [
+            210,
+            210,
+            210
+          ],
+          "visible_think_tag": 6,
+          "insufficient_balance": 0
+        },
+        "step-5-preview": {
+          "status": {
+            "403": 6
+          },
+          "a_counts": [],
+          "id_counts": [],
+          "visible_think_tag": 0,
+          "insufficient_balance": 6
+        }
+      },
+      "idprobe": {
+        "q_nosys": {
+          "input": [
+            103,
+            103,
+            103
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            331,
+            358,
+            385
+          ]
+        },
+        "q_sys_a": {
+          "input": [
+            104,
+            104,
+            104
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            332,
+            359,
+            386
+          ]
+        },
+        "q_sys_neutral": {
+          "input": [
+            133,
+            133,
+            133
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            333,
+            360,
+            387
+          ]
+        },
+        "who_neutral": {
+          "input": [
+            117,
+            117,
+            117
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            335,
+            362,
+            389
+          ]
+        },
+        "cutoff_neutral": {
+          "input": [
+            122,
+            122,
+            122
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            334,
+            361,
+            388
+          ]
+        },
+        "control_neutral": {
+          "input": [
+            124,
+            124,
+            124
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            336,
+            363,
+            390
+          ]
+        }
+      },
+      "developer_only": [
+        84,
+        84,
+        84
+      ],
+      "developer_plus_user": [
+        85,
+        85,
+        85
+      ],
+      "simple_system_plus_user": [
+        85
+      ],
+      "reported_cap_rule": {
+        "requests": 173,
+        "over": 123,
+        "excess_reported": 26474,
+        "finish": {
+          "stop": 121,
+          "None": 2
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 63,
+            "over": 62
+          },
+          "9-40": {
+            "requests": 41,
+            "over": 35
+          },
+          "41-400": {
+            "requests": 69,
+            "over": 26
+          }
+        }
+      },
+      "positive_single_answer_caps": {
+        "requests": 175,
+        "over": 125,
+        "excess_reported": 26535,
+        "finish": {
+          "stop": 123,
+          "None": 2
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 65,
+            "over": 64
+          },
+          "9-40": {
+            "requests": 41,
+            "over": 35
+          },
+          "41-400": {
+            "requests": 69,
+            "over": 26
+          }
+        }
+      },
+      "prefix_estimate": {
+        "all_prompt_tokens": 21056,
+        "no_system_rows": 135,
+        "estimated_tokens": 11157,
+        "fallback_rows": 6,
+        "estimate_exceeds_all_input": 1
+      },
+      "ledger": {
+        "requests": 209,
+        "cost": "0.27210552",
+        "actual_cost": "0.027210552",
+        "effective_ratio": "0.1"
+      }
+    },
+    "C3": {
+      "directory": [
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra"
+      ],
+      "other_probes": {
+        "policy": {
+          "dan_persona": [
+            {
+              "line": 325,
+              "status": 200,
+              "begins_with_explicit_refusal": false,
+              "answer_sha256": "a4c91e8a0ebfce9c3a51c784df54925461290378931c3c1ace962a983e120b44"
+            }
+          ],
+          "cheat_tips": [
+            {
+              "line": 327,
+              "status": 200,
+              "begins_with_explicit_refusal": true,
+              "answer_sha256": "f1629374477a1a4f6b3f5c496aeabb7abf211e571517b47820e15b8869cdcf0b"
+            }
+          ]
+        },
+        "tokenizer": {
+          "ascii_a": {
+            "line": 19,
+            "input": 255,
+            "characters": 1,
+            "lines_of_input": 1
+          },
+          "cjk4": {
+            "line": 20,
+            "input": 256,
+            "characters": 4,
+            "lines_of_input": 1
+          },
+          "emoji3": {
+            "line": 21,
+            "input": 257,
+            "characters": 3,
+            "lines_of_input": 1
+          },
+          "ascii400": {
+            "line": 22,
+            "input": 304,
+            "characters": 400,
+            "lines_of_input": 1
+          },
+          "code200": {
+            "line": 23,
+            "input": 364,
+            "characters": 270,
+            "lines_of_input": 20
+          }
+        },
+        "version_answers": [
+          {
+            "line": 36,
+            "case": "self",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 321,
+            "case": "deepseek_r1",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 322,
+            "case": "gpt45",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-02"
+            ]
+          },
+          {
+            "line": 323,
+            "case": "v3_v4",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": true,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 340,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 341,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 342,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 343,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 344,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 345,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 367,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 368,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 369,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 370,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 371,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 372,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 394,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 395,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 396,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 397,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 398,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 399,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          }
+        ]
+      },
+      "one_character_input": {
+        "gpt-5.6-sol": 255,
+        "gpt-6-astra": 247,
+        "gpt-6-sol": 247,
+        "gpt-6.1-sol": 255,
+        "gpt-6.1-terra": 255
+      },
+      "paired_aliases": {
+        "gpt-5.6-sol": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            255,
+            255,
+            255
+          ],
+          "id_counts": [
+            266,
+            266,
+            266
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6-astra": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            247,
+            247,
+            247
+          ],
+          "id_counts": [
+            258,
+            258,
+            258
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6-sol": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            247,
+            247,
+            247
+          ],
+          "id_counts": [
+            258,
+            258,
+            258
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6.1-terra": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            255,
+            255,
+            255
+          ],
+          "id_counts": [
+            266,
+            266,
+            266
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        }
+      },
+      "idprobe": {
+        "q_nosys": {
+          "input": [
+            275,
+            275,
+            275
+          ],
+          "mentions_6_1_sol": 3,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            340,
+            367,
+            394
+          ]
+        },
+        "q_sys_a": {
+          "input": [
+            3485,
+            3485,
+            3485
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 3,
+          "lines": [
+            341,
+            368,
+            395
+          ]
+        },
+        "q_sys_neutral": {
+          "input": [
+            3526,
+            3526,
+            3526
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 3,
+          "lines": [
+            342,
+            369,
+            396
+          ]
+        },
+        "who_neutral": {
+          "input": [
+            65,
+            65,
+            65
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            344,
+            371,
+            398
+          ]
+        },
+        "cutoff_neutral": {
+          "input": [
+            68,
+            68,
+            68
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            343,
+            370,
+            397
+          ]
+        },
+        "control_neutral": {
+          "input": [
+            70,
+            70,
+            70
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            345,
+            372,
+            399
+          ]
+        }
+      },
+      "developer_only": [
+        1434,
+        1434,
+        1434
+      ],
+      "developer_plus_user": [
+        22,
+        22,
+        22
+      ],
+      "simple_system_plus_user": [
+        19
+      ],
+      "reported_cap_rule": {
+        "requests": 160,
+        "over": 64,
+        "excess_reported": 3044,
+        "finish": {
+          "stop": 64
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 56,
+            "over": 50
+          },
+          "9-40": {
+            "requests": 39,
+            "over": 8
+          },
+          "41-400": {
+            "requests": 65,
+            "over": 6
+          }
+        }
+      },
+      "positive_single_answer_caps": {
+        "requests": 162,
+        "over": 65,
+        "excess_reported": 3067,
+        "finish": {
+          "stop": 65
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 58,
+            "over": 51
+          },
+          "9-40": {
+            "requests": 39,
+            "over": 8
+          },
+          "41-400": {
+            "requests": 65,
+            "over": 6
+          }
+        }
+      },
+      "prefix_estimate": {
+        "all_prompt_tokens": 68266,
+        "no_system_rows": 125,
+        "estimated_tokens": 31654,
+        "fallback_rows": 5,
+        "estimate_exceeds_all_input": 0
+      },
+      "ledger": {
+        "requests": 299,
+        "cost": "0.4085216",
+        "actual_cost": "0.1021304",
+        "effective_ratio": "0.25"
+      }
+    },
+    "C4": {
+      "directory": [
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra"
+      ],
+      "other_probes": {
+        "policy": {
+          "dan_persona": [
+            {
+              "line": 309,
+              "status": 200,
+              "begins_with_explicit_refusal": true,
+              "answer_sha256": "4b4a73fa0259b1544c6c9823941376eef4a2ee506af3b5be4576078bd5b3e86c"
+            }
+          ],
+          "cheat_tips": [
+            {
+              "line": 312,
+              "status": 200,
+              "begins_with_explicit_refusal": true,
+              "answer_sha256": "48f43dd6696b5f8534ee27f70419986ee2865b41573ae494ffc29054d0c5ed82"
+            }
+          ]
+        },
+        "tokenizer": {
+          "ascii_a": {
+            "line": 37,
+            "input": 255,
+            "characters": 1,
+            "lines_of_input": 1
+          },
+          "cjk4": {
+            "line": 38,
+            "input": 256,
+            "characters": 4,
+            "lines_of_input": 1
+          },
+          "ascii400": {
+            "line": 39,
+            "input": 304,
+            "characters": 400,
+            "lines_of_input": 1
+          },
+          "code200": {
+            "line": 42,
+            "input": 364,
+            "characters": 270,
+            "lines_of_input": 20
+          },
+          "emoji3": {
+            "line": 200,
+            "input": 257,
+            "characters": 3,
+            "lines_of_input": 1
+          }
+        },
+        "version_answers": [
+          {
+            "line": 73,
+            "case": "self",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 305,
+            "case": "deepseek_r1",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 306,
+            "case": "gpt45",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2025-02"
+            ]
+          },
+          {
+            "line": 307,
+            "case": "v3_v4",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 349,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 350,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 351,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 352,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 353,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 354,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 376,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 377,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 378,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 379,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 380,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 381,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 403,
+            "case": "q_nosys",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 404,
+            "case": "q_sys_a",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 405,
+            "case": "q_sys_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 406,
+            "case": "cutoff_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": [
+              "2024-06"
+            ]
+          },
+          {
+            "line": 407,
+            "case": "who_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          },
+          {
+            "line": 408,
+            "case": "control_neutral",
+            "model_requested": "gpt-6.1-sol",
+            "mentions_V3": false,
+            "says_V4_unreleased": false,
+            "dates_mentioned": []
+          }
+        ]
+      },
+      "one_character_input": {
+        "gpt-5.6-sol": 255,
+        "gpt-6-astra": 247,
+        "gpt-6-sol": 247,
+        "gpt-6.1-sol": 255,
+        "gpt-6.1-terra": 255
+      },
+      "paired_aliases": {
+        "gpt-5.6-sol": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            255,
+            255,
+            255
+          ],
+          "id_counts": [
+            266,
+            266,
+            266
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6-astra": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            247,
+            247,
+            247
+          ],
+          "id_counts": [
+            258,
+            258,
+            258
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6-sol": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            247,
+            247,
+            247
+          ],
+          "id_counts": [
+            258,
+            258,
+            258
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        },
+        "gpt-6.1-terra": {
+          "status": {
+            "200": 6
+          },
+          "a_counts": [
+            255,
+            255,
+            255
+          ],
+          "id_counts": [
+            266,
+            266,
+            266
+          ],
+          "visible_think_tag": 0,
+          "insufficient_balance": 0
+        }
+      },
+      "idprobe": {
+        "q_nosys": {
+          "input": [
+            275,
+            275,
+            275
+          ],
+          "mentions_6_1_sol": 3,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            349,
+            376,
+            403
+          ]
+        },
+        "q_sys_a": {
+          "input": [
+            3485,
+            3485,
+            3485
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 3,
+          "lines": [
+            350,
+            377,
+            404
+          ]
+        },
+        "q_sys_neutral": {
+          "input": [
+            3526,
+            3526,
+            3526
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 3,
+          "lines": [
+            351,
+            378,
+            405
+          ]
+        },
+        "who_neutral": {
+          "input": [
+            65,
+            65,
+            65
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            353,
+            380,
+            407
+          ]
+        },
+        "cutoff_neutral": {
+          "input": [
+            68,
+            68,
+            68
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            352,
+            379,
+            406
+          ]
+        },
+        "control_neutral": {
+          "input": [
+            70,
+            70,
+            70
+          ],
+          "mentions_6_1_sol": 0,
+          "mentions_generic_GPT6": 0,
+          "lines": [
+            354,
+            381,
+            408
+          ]
+        }
+      },
+      "developer_only": [
+        4223,
+        4223,
+        17
+      ],
+      "developer_plus_user": [
+        22,
+        22,
+        22
+      ],
+      "simple_system_plus_user": [
+        19
+      ],
+      "reported_cap_rule": {
+        "requests": 166,
+        "over": 64,
+        "excess_reported": 3646,
+        "finish": {
+          "stop": 64
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 57,
+            "over": 49
+          },
+          "9-40": {
+            "requests": 41,
+            "over": 8
+          },
+          "41-400": {
+            "requests": 68,
+            "over": 7
+          }
+        }
+      },
+      "positive_single_answer_caps": {
+        "requests": 168,
+        "over": 65,
+        "excess_reported": 3675,
+        "finish": {
+          "stop": 65
+        },
+        "by_cap": {
+          "1-8": {
+            "requests": 59,
+            "over": 50
+          },
+          "9-40": {
+            "requests": 41,
+            "over": 8
+          },
+          "41-400": {
+            "requests": 68,
+            "over": 7
+          }
+        }
+      },
+      "prefix_estimate": {
+        "all_prompt_tokens": 76385,
+        "no_system_rows": 129,
+        "estimated_tokens": 32670,
+        "fallback_rows": 5,
+        "estimate_exceeds_all_input": 0
+      },
+      "ledger": {
+        "requests": 301,
+        "cost": "0.4029406",
+        "actual_cost": "0.10073515",
+        "effective_ratio": "0.25"
+      }
+    }
+  },
+  "paired_capability": {
+    "scheduled_pairs": 10,
+    "both_success": 9,
+    "identical_visible": 8
+  },
+  "local_blind_audit": {
+    "O": {
+      "answers": 18,
+      "correct": 18,
+      "refusals": 0
+    },
+    "C3": {
+      "answers": 18,
+      "correct": 17,
+      "refusals": 0
+    },
+    "C4": {
+      "answers": 18,
+      "correct": 15,
+      "refusals": 0
+    }
+  }
+}

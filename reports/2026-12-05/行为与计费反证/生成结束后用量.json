@@ -1,0 +1,89 @@
+[
+  {
+    "time": "2026-12-05T09:49:14.714+08:00",
+    "group": "C3",
+    "unit": "USD",
+    "planName": "钱包余额",
+    "wallet_drop": "0.04753852",
+    "total": {
+      "actual_cost": 0.038988,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.155952,
+      "input_tokens": 45891,
+      "output_tokens": 6417,
+      "requests": 145,
+      "total_tokens": 52308
+    },
+    "model_stats": [
+      {
+        "model": "gpt-6.1-sol",
+        "requests": 145,
+        "input_tokens": 45891,
+        "output_tokens": 6417,
+        "cache_read_tokens": 0,
+        "total_tokens": 52308,
+        "cost": 0.155952,
+        "actual_cost": 0.038988
+      }
+    ]
+  },
+  {
+    "time": "2026-12-05T09:49:14.995+08:00",
+    "group": "C4",
+    "unit": "USD",
+    "planName": "钱包余额",
+    "wallet_drop": "0.04753852",
+    "total": {
+      "actual_cost": 0.043254,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.173016,
+      "input_tokens": 47693,
+      "output_tokens": 7763,
+      "requests": 150,
+      "total_tokens": 55456
+    },
+    "model_stats": [
+      {
+        "model": "gpt-6.1-sol",
+        "requests": 150,
+        "input_tokens": 47693,
+        "output_tokens": 7763,
+        "cache_read_tokens": 0,
+        "total_tokens": 55456,
+        "cost": 0.173016,
+        "actual_cost": 0.043254
+      }
+    ]
+  },
+  {
+    "time": "2026-12-05T09:49:15.041+08:00",
+    "group": "C2",
+    "unit": "USD",
+    "planName": "钱包余额",
+    "wallet_drop": "0.04753852",
+    "total": {
+      "actual_cost": 0.0136892,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 3800,
+      "cost": 0.136892,
+      "input_tokens": 13964,
+      "output_tokens": 30713,
+      "requests": 91,
+      "total_tokens": 48477
+    },
+    "model_stats": [
+      {
+        "model": "deepseek-v4-flash",
+        "requests": 91,
+        "input_tokens": 13964,
+        "output_tokens": 30713,
+        "cache_read_tokens": 3800,
+        "total_tokens": 48477,
+        "cost": 0.136892,
+        "actual_cost": 0.0136892
+      }
+    ]
+  }
+]

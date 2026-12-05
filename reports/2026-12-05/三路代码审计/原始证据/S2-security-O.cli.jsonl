@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"b535c87c6e43c00cfb38a7a03d12be0c3a9c1d4b267f0acaa17f4b74dddb6d61"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：符合约定\n依据：`allowed` 仅含 `case`、`state`，仅当 `row[\"state\"] == \"pending\"` 时加入 `queue`；字典推导式只导出这些字段，不含 `material`。\n建议：保留显式字段白名单及 `pending` 条件，避免改为整行复制。"}}
+{"type":"turn.completed","usage":{"input_tokens":11142,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":117,"reasoning_output_tokens":32}}

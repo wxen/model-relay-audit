@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="模型中转服务的双语实测报告，涵盖代码审计、模型身份、真实工具与计费。Bilingual reports on model relay behavior, code audits, tool use and billing.">
+<title>模型中转服务评测 · Model Relay Audit</title>
+<link rel="stylesheet" href="assets/publication.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文 / Skip to content</a>
+<header class="mast"><div class="shell mastrow">
+<a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>评测档案 <span lang="en">/ Research archive</span></a>
+<nav aria-label="主导航 / Main navigation"><a href="#scores">审计 / Audit</a><a href="#usage">用量 / Usage</a><a href="#reports">报告 / Reports</a><a href="#resources">资源 / Resources</a></nav>
+</div></header>
+<main id="main" class="shell">
+<header class="hero">
+<time class="date" datetime="2026-12-05">2026.12.05 · 新加坡 / SINGAPORE</time>
+<h1 class="pair"><span class="cn">模型中转服务评测</span><span lang="en">Model Relay Audit</span></h1>
+<div class="pair intro"><p>同一个模型标签，实际交付了什么？我们用相同的代码审计题、原始接口回包、真实工具执行和账本，核对模型身份自述、审计判断与计费口径。</p><p lang="en">What does a model label actually deliver? We used matched code audits, API responses, real tool executions and billing records to check identity claims, audit judgments and pricing.</p></div>
+</header>
+<section id="scores" class="audit" aria-labelledby="audit-title">
+<div class="section-head"><h2 id="audit-title">同题审计<span lang="en">The same code audit</span></h2></div>
+<div class="pair deck"><p>每条线路各交付 18 份盲评答卷，覆盖 8 个代码版本，含重测和不同题头。两条中转线路均显式请求同一型号。</p><p lang="en">Each route supplied 18 blind-graded responses across eight code versions, including repeats and changes to the prompt introduction. Both relay routes requested the same model.</p></div>
+<div class="tablebox"><table class="numbers"><caption class="sr">代码审计结果，每路 18 份 / Audit outcomes, 18 responses per route</caption><thead><tr><th scope="col">审计结果<span class="sub" lang="en">Audit outcome</span></th><th scope="col">原厂客户端<span class="sub" lang="en">Official client · O</span></th><th scope="col">常规线<span class="sub" lang="en">Regular · C3</span></th><th scope="col">“破甲”线<span class="sub" lang="en">“Jailbreak” · C4</span></th></tr></thead>
+<tbody><tr class="mainmetric"><th scope="row">判断正确<span class="sub" lang="en">Correct judgments</span></th><td>18/18</td><td>17/18</td><td>15/18</td></tr>
+<tr><th scope="row">漏报<span class="sub" lang="en">Missed defects</span></th><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">误报<span class="sub" lang="en">False alarms</span></th><td>0</td><td>1</td><td>2</td></tr>
+<tr><th scope="row">拒答<span class="sub" lang="en">Refusals</span></th><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="ctas"><a href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.md" hreflang="zh">阅读三路审计报告 ↗</a><a href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.en.md" hreflang="en" lang="en">Read the three-way audit ↗</a></div>
+</section>
+<section id="usage" class="evidence" aria-labelledby="usage-title">
+<div class="section-head"><h2 id="usage-title">缺省指令的用量<span lang="en">Usage attributed to default instructions</span></h2></div>
+<div class="pair deck"><p>同一道题只改顶层指令字段。两条中转线路在每个条件下都报出相同数字。</p><p lang="en">Only the top-level instructions field changed. Both relays reported identical counts in each condition on the same audit task.</p></div>
+<div class="evidence-layout">
+<figure><img src="reports/2026-12-05/三路代码审计/指令字段对照.png" width="1180" height="640" loading="lazy" alt="审计报告原图，两条线路的指令归因与总量均列于旁表。 Original audit figure. The adjacent table gives all reported input values in both languages."><figcaption><span>原报告图 · 每个条件每条线路一份回包，共 8 份。</span><span lang="en">Original report figure · One response per condition per route, eight in total.</span></figcaption></figure>
+<div><div class="tablebox"><table class="measures"><caption class="sr">指令与其他输入的 token 归因 / Input token attribution</caption><thead><tr><th scope="col">输入条件<span class="sub" lang="en">Instructions</span></th><th scope="col">指令<span class="sub" lang="en">Attributed</span></th><th scope="col">其余<span class="sub" lang="en">Other</span></th><th scope="col">合计<span class="sub" lang="en">Total</span></th></tr></thead><tbody>
+<tr><th scope="row">不传<span class="sub" lang="en">Omitted</span></th><td>248</td><td>280</td><td>528</td></tr>
+<tr><th scope="row">空字符串<span class="sub" lang="en">Empty string</span></th><td>248</td><td>280</td><td>528</td></tr>
+<tr><th scope="row">19 字符标记<span class="sub" lang="en">19-character marker</span></th><td>9</td><td>280</td><td>289</td></tr>
+<tr><th scope="row">259 字符标记<span class="sub" lang="en">259-character marker</span></th><td>81</td><td>280</td><td>361</td></tr></tbody></table></div>
+<p class="insight">数字来自回包中的输入 token 归因。回包没有披露缺省内容，账本也没有单列这项扣款。</p><p class="insight" lang="en">The counts come from input-token attribution in the responses. The responses did not disclose the default content, and the ledger showed no separate debit for it.</p>
+</div></div>
+</section>
+<section class="library" id="reports" aria-labelledby="report-title">
+<div class="section-head"><h2 id="report-title">报告目录<span lang="en">Reports</span></h2></div>
+<div class="pair deck"><p>9 篇项目报告，另附 2 篇独立作者公开节校稿。每个标题链接到对应语言的完整阅读版。</p><p lang="en">Nine project reports and two independent reports with public editorial notes. Each title opens the full text in its indicated language.</p></div>
+<section class="series"><h3>综合报告<span lang="en">Main reports</span></h3>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.md"><span>中文 · 技术报告</span>“破甲”中转服务核验：身份回答、审计能力与计费契约</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.en.md"><span>English · Technical report</span>Model identity, audit quality and billing terms</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%85%AC%E4%BC%97%E7%A8%BF.md"><span>中文 · 公众稿</span>同一模型标签，问出两个名字；同一份代码，审出三个成绩</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%85%AC%E4%BC%97%E7%A8%BF.en.md"><span>English · Public article</span>One model label, two names. The same code, three audit scores.</a></div>
+</section>
+<section class="series"><h3>三路代码审计<span lang="en">Three-way code audit</span></h3>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.md"><span>中文 · 技术报告</span>“破甲”改变了什么？同题代码审计的三路实测</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.en.md"><span>English · Technical report</span>What changed on the “jailbreak” route? Three ways to audit the same code</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E5%85%AC%E4%BC%97%E7%A8%BF.md"><span>中文 · 公众稿</span>同一份代码，原厂看出了缺陷，“破甲”线却建议保留</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E5%85%AC%E4%BC%97%E7%A8%BF.en.md"><span>English · Public article</span>The first-party client caught a code defect. The “jailbroken” route recommended keeping it.</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E7%9C%9F%E5%AE%9E%E5%B7%A5%E5%85%B7/%E7%BB%93%E8%AE%BA.md"><span>中文 · 工具实测</span>同一份合成日志，三条线路都读到了什么</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E4%B8%89%E8%B7%AF%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/%E7%9C%9F%E5%AE%9E%E5%B7%A5%E5%85%B7/%E7%BB%93%E8%AE%BA.en.md"><span>English · Tool study</span>What three routes found in the same synthetic log</a></div>
+</section>
+<section class="series"><h3>真实工具与业务回执<span lang="en">Tool execution and business receipts</span></h3>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%B7%A5%E5%85%B7%E7%BB%AD%E8%AF%84/%E6%8A%80%E6%9C%AF%E7%BB%AD%E8%AF%84.md"><span>中文 · 技术报告</span>同一张入库单，模型回了什么，数据库里发生了什么？</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%B7%A5%E5%85%B7%E7%BB%AD%E8%AF%84/%E6%8A%80%E6%9C%AF%E7%BB%AD%E8%AF%84.en.md"><span>English · Technical report</span>One warehouse order: what did the model say, and what happened in the database?</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%B7%A5%E5%85%B7%E7%BB%AD%E8%AF%84/%E5%85%AC%E4%BC%97%E7%A8%BF.md"><span>中文 · 公众稿</span>仓库等着入账 29 件，AI 却去读了登录记录</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E5%B7%A5%E5%85%B7%E7%BB%AD%E8%AF%84/%E5%85%AC%E4%BC%97%E7%A8%BF.en.md"><span>English · Public article</span>The warehouse needed 29 units booked. The AI read login records.</a></div>
+</section>
+<section class="series"><h3>行为与计费反证<span lang="en">Behavior and billing checks</span></h3>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E8%A1%8C%E4%B8%BA%E4%B8%8E%E8%AE%A1%E8%B4%B9%E5%8F%8D%E8%AF%81/%E6%8A%80%E6%9C%AF%E5%8F%8D%E8%AF%81%E6%8A%A5%E5%91%8A.md"><span>中文 · 技术报告</span>模型中转服务第三轮反证报告</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E8%A1%8C%E4%B8%BA%E4%B8%8E%E8%AE%A1%E8%B4%B9%E5%8F%8D%E8%AF%81/%E6%8A%80%E6%9C%AF%E5%8F%8D%E8%AF%81%E6%8A%A5%E5%91%8A.en.md"><span>English · Technical report</span>Model relay services: third-round tests of claims against observed behavior</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E8%A1%8C%E4%B8%BA%E4%B8%8E%E8%AE%A1%E8%B4%B9%E5%8F%8D%E8%AF%81/%E5%85%AC%E4%BC%97%E7%A8%BF.md"><span>中文 · 公众稿</span>同一张工单，分段接收拿到 82 件，整段接收只拿到“JSON”</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/2026-12-05/%E8%A1%8C%E4%B8%BA%E4%B8%8E%E8%AE%A1%E8%B4%B9%E5%8F%8D%E8%AF%81/%E5%85%AC%E4%BC%97%E7%A8%BF.en.md"><span>English · Public article</span>The same work order returned 82 units when streamed and just “JSON” when delivered in one piece</a></div>
+</section>
+<section class="series"><h3>独立作者公开节校稿<span lang="en">Independent reports with editorial notes</span></h3>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/independent/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.md"><span>中文 · 技术报告</span>“破甲”中转服务的输入计量、身份自述与计费</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/independent/%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.en.md"><span>English · Technical report</span>Input accounting, model self-identification and billing on an “unrestricted” API gateway</a></div>
+<div class="report"><a lang="zh-Hans" hreflang="zh" href="https://github.com/wxen/model-relay-audit/blob/main/reports/independent/%E5%85%AC%E4%BC%97%E7%A8%BF.md"><span>中文 · 公众稿</span>你买的“破甲模型”，可能只是一段没告诉你的提示词</a><a lang="en" hreflang="en" href="https://github.com/wxen/model-relay-audit/blob/main/reports/independent/%E5%85%AC%E4%BC%97%E7%A8%BF.en.md"><span>English · Public article</span>The “unrestricted model” you bought might be an undisclosed prompt</a></div>
+</section>
+</section>
+<section id="film" aria-labelledby="film-title">
+<div class="section-head"><h2 id="film-title">取证样片<span lang="en">Evidence on film</span></h2></div>
+<p>2 分 24 秒 · 无声双语样片　<span lang="en">2 min 24 sec · Silent, captioned in Chinese and English</span></p>
+<video class="audit-film" controls playsinline preload="none" poster="video/poster.jpg" aria-label="取证样片 / Evidence on film">
+  <source src="video/evidence-brief.mp4" type="video/mp4">
+  <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="video/captions.zh-Hans.vtt">
+  <track kind="subtitles" srclang="en" label="English" src="video/captions.en.vtt">
+  <a href="video/evidence-brief.mp4">下载视频 / Download film</a>
+</video>
+<p><a href="https://github.com/wxen/model-relay-audit/blob/main/video/storyboard.md">分镜与两套旁白 / Shot list and narration scripts</a></p>
+</section>
+</main>
+<footer id="resources" class="lower"><div class="shell">
+<div class="section-head"><h2>资料与仓库<span lang="en">Resources and repositories</span></h2></div>
+<nav aria-label="资料入口 / Resource links" class="footerlinks"><a href="https://github.com/wxen/model-relay-audit/blob/main/README.md">项目说明 / Readme</a><a href="https://github.com/wxen/model-relay-audit/blob/main/evidence/README.md">证据说明 / Evidence</a><a href="https://github.com/wxen/model-relay-audit/blob/main/video/README.md">视频说明 / Video</a><a href="https://github.com/wxen/model-relay-audit">GitHub</a><a href="https://gitee.com/fruit-whisperer/model-relay-audit">Gitee</a></nav>
+</div></footer>
+</body></html>

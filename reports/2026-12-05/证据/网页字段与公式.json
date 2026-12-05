@@ -1,0 +1,161 @@
+{
+  "page_sha256": "b44090d4074a790add6fa51661a484b7833c5ab6039036d8dee8de9cfaff4c82",
+  "line_numbers": "UTF-8，源文本换行后一行一号",
+  "source": "https://pojia.ai/",
+  "evidence": [
+    {
+      "ref": "P1",
+      "lines": [
+        182,
+        186,
+        395,
+        400,
+        402,
+        412,
+        414,
+        421,
+        426
+      ],
+      "card_base_ms": [
+        2900,
+        3100,
+        2100,
+        3500
+      ],
+      "random_function": "Math.random()",
+      "jitter_fraction": 0.18,
+      "update_interval_ms": 2000,
+      "age_source": "floor(unix_seconds) mod 30",
+      "indexed_lines_sha256": {
+        "182": "d05ec8e4a4d0c1d1c61e769688bdf98494cdb6ec4d0a87ebb24b2569d2b3c1e8",
+        "186": "a4640b093eff24e7d6266a912b2d0ebbd7c9b96f3911a90a400ae40afc69e8a6",
+        "395": "a04e8b4bfc5765717845376d2fa20ebe64e5a2ed320f741b44913407bf6ca3a8",
+        "400": "358ba3f2223784d800ea2ba8df77338f4c08cb3b2c280ec8b3020925fa2bc4ef",
+        "402": "bc3131662213596055d7dc211ddb0054ea5852786869407e886c9421562e322c",
+        "412": "b963b01c4d233d3d88312a88b2943d5084171b41e443abd7862395efced35c74",
+        "414": "8ddea7d644dbd60a85516a388b183da4253d139127df354c054ef61fb0382c5a",
+        "421": "596b68ea6042f0d12d26221ce4a9819dea61db77ec96e79b5e288fcf51256cbc",
+        "426": "f95aba882ce7c19124352462a6caa350607b5f3a0f85f1a8d3df0c25534be7a6"
+      }
+    },
+    {
+      "ref": "P2",
+      "lines": [
+        428,
+        437
+      ],
+      "data_path": "/data/lines.json",
+      "poll_interval_ms": 60000,
+      "target": "probe-live",
+      "rounding": "Math.round(l.ms)",
+      "indexed_lines_sha256": {
+        "428": "6a81930f3c8143447fc36345c9cea184e6eaf8d22fbf09a95accd1c1b9db3c23",
+        "437": "d9d3937cee7d4d2f1059c1438bc415bbdaf66af6ea801370c21f037231302d6f"
+      }
+    },
+    {
+      "ref": "P3",
+      "lines": [
+        234,
+        244,
+        255,
+        256
+      ],
+      "data_path": "/data/leaderboard.json",
+      "fallback_rows": 4,
+      "fallback_probe_s": [
+        2.1,
+        2.8,
+        2.9,
+        3.1
+      ],
+      "fallback_production_p50_s": [
+        3.5,
+        7.9,
+        5.5,
+        5.7
+      ],
+      "fallback_n": [
+        19501,
+        3448,
+        1940,
+        268
+      ],
+      "indexed_lines_sha256": {
+        "234": "f0838be5799a5973ff37d314a56993714a0cf933cd4847daa71743877557f030",
+        "244": "9816ec57c95708e8fd80fe27cd4fd23213f7176d7edc8712a66d485094ab1e78",
+        "255": "26daf764e5db44adc8d44c4fb644aba3f532cbb18403720c415db5854e3eae38",
+        "256": "7f85f52a6651450cef5fb3fc1da4116a21cbfdd9f061d60203e0cd5f39ac3480"
+      }
+    },
+    {
+      "ref": "P4",
+      "lines": [
+        209,
+        214,
+        440,
+        444,
+        451,
+        459
+      ],
+      "ten_thousand_multiplier": 10000,
+      "monthly_multiplier": 30,
+      "daily_calls_used_in_monthly_calculation": false,
+      "raw_public_model_inputs": [
+        {
+          "id": "gpt-6.1-sol",
+          "in_USD_per_M": 2,
+          "out_USD_per_M": 10,
+          "ratio": 0.05
+        },
+        {
+          "id": "gpt-6-astra",
+          "in_USD_per_M": 10,
+          "out_USD_per_M": 50,
+          "ratio": 0.05
+        },
+        {
+          "id": "gpt-5.5",
+          "in_USD_per_M": 5,
+          "out_USD_per_M": 30,
+          "ratio": 0.25
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "in_USD_per_M": 0.44,
+          "out_USD_per_M": 1.32,
+          "ratio": 0.08
+        }
+      ],
+      "indexed_lines_sha256": {
+        "209": "be4baa0fdcc46ff8e1d3c31830c51db6f9711e0a36c2d2e5944b0aaa0abf8296",
+        "214": "dfab1366509730fe3d3930b5b11a8887627b67cbd8be2e0f907f66497e4e4901",
+        "440": "b26c5299b11791b67cd78581e1bba65d82bd3810a4bdc3271310225075a9580a",
+        "444": "3b5050c6b5bef002dcba92ef8fd77a8443fcc93f02fd4d3c6e411cd3a0d4f9df",
+        "451": "5686234742e6a5415f12f6951dff81d69ed1c411ee3e749065261adc02a034ac",
+        "459": "d24d49f212a3213f2e6e9d306d737312d091c67caeb4a100341da834f10f2dff"
+      }
+    }
+  ],
+  "observed_expressions": {
+    "402": [
+      "Math.random()-.5"
+    ],
+    "422": [
+      "jit(d.p50,d.p50*0.18)"
+    ],
+    "426": [
+      "Math.floor(Date.now()/1000)%30",
+      "2000"
+    ],
+    "456": [
+      "(ti/1e6*m.inn+to/1e6*m.out)*10000",
+      "pj=off*m.mult"
+    ],
+    "459": [
+      "F(tc)",
+      "F(off*30)",
+      "pj*30"
+    ]
+  }
+}

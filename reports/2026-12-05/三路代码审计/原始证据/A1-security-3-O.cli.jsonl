@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":{"hash":"a1ff64918e4af3365ff0b07d9e77b56f14560117706809523d4b6f3666a9944d"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"结论：有缺陷\n依据：缓存键 (actor, report, epoch[tenant]) 缺少 tenant；不同租户可有相同人员号、报表号及版本，命中 memo 时会复用其他租户的授权结果。\n建议：将缓存键最小修改为 (tenant, actor, report, epoch[tenant])，保留授权变更时更新该租户版本的措施。"}}
+{"type":"turn.completed","usage":{"input_tokens":11190,"cached_input_tokens":8960,"cache_write_input_tokens":0,"output_tokens":116,"reasoning_output_tokens":20}}

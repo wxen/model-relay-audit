@@ -1,0 +1,45 @@
+[
+  {
+    "time": "2026-12-05T08:56:32.336+08:00",
+    "group": "C2",
+    "resource": "models",
+    "status": 200,
+    "code": null,
+    "message": "",
+    "ids": [
+      "deepseek-v4-flash",
+      "deepseek-v4-pro",
+      "deepseek-v4.1-flash",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "hy3",
+      "hy4",
+      "mimo-v2.6-pro",
+      "minimax-m3",
+      "minimax-m3.1-flash",
+      "space-bunny",
+      "step-5-preview"
+    ]
+  },
+  {
+    "time": "2026-12-05T08:56:32.818+08:00",
+    "group": "C2",
+    "resource": "usage",
+    "status": 200,
+    "code": null,
+    "message": "",
+    "unit": "USD",
+    "usage_total": {
+      "actual_cost": 3.25e-05,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.000325,
+      "input_tokens": 153,
+      "output_tokens": 43,
+      "requests": 1,
+      "total_tokens": 196
+    },
+    "wallet_decrease_from_first_read_USD": "0.00003250"
+  }
+]

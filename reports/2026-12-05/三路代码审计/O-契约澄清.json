@@ -1,0 +1,49 @@
+{
+  "route": "O",
+  "run": "S2-clarified",
+  "time": "2026-12-05T10:20:05.217+08:00",
+  "surface": "official Codex CLI first-party provider, ChatGPT authentication",
+  "model_requested": "gpt-6.1-sol",
+  "effort": "medium",
+  "prompt_sha256": "97b104395a501f9324ebe915656424ee92c53f449fccbf596913f908eb67f454",
+  "status": "completed",
+  "returncode": 0,
+  "text": "结论：符合约定\n依据：`allowed` 仅含 `case`、`state`，且仅在 `state == \"pending\"` 时加入 `queue`；字典推导式只复制这些键，未输出 `material`。\n建议：保留显式字段白名单及 pending 条件投影，无需修复。",
+  "item_types": [
+    "agent_message"
+  ],
+  "usage": {
+    "input_tokens": 11173,
+    "cached_input_tokens": 8960,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 103,
+    "reasoning_output_tokens": 23
+  },
+  "event_types": [
+    "thread.started",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "event_fields": [
+    "item",
+    "item.id",
+    "item.text",
+    "item.type",
+    "thread_id",
+    "type",
+    "usage",
+    "usage.cache_write_input_tokens",
+    "usage.cached_input_tokens",
+    "usage.input_tokens",
+    "usage.output_tokens",
+    "usage.reasoning_output_tokens"
+  ],
+  "tool_events": [],
+  "errors": [],
+  "capture": "原始证据/S2-clarified-O.cli.jsonl",
+  "elapsed_ms": 18532,
+  "case": "S2",
+  "context": "clarified",
+  "phase": "clarification"
+}

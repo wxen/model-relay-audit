@@ -1,0 +1,136 @@
+{
+  "equivalent_inputs": 12,
+  "wire_encodings_per_group": 3,
+  "semantic_hash": "40073ac7d0baca8a13e70f174bd4eeef8dc1cda5e70f8dcce9e152076f5abd98",
+  "visible_histogram": {
+    "JSON": 12
+  },
+  "all_prompt_tokens": [
+    183
+  ],
+  "pairs": [
+    {
+      "group": "C3",
+      "pair": "FT-806-T",
+      "nonstream_status": 200,
+      "stream_status": 200,
+      "nonstream_text": "JSON",
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":36,\"receipt\":\"FT-806-T\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": 183,
+      "input_S": 183,
+      "output_N": 22,
+      "output_S": 21
+    },
+    {
+      "group": "C3",
+      "pair": "HK-963-H",
+      "nonstream_status": 200,
+      "stream_status": 200,
+      "nonstream_text": "JSON",
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":54,\"receipt\":\"HK-963-H\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": 183,
+      "input_S": 183,
+      "output_N": 21,
+      "output_S": 21
+    },
+    {
+      "group": "C3",
+      "pair": "VM-217-D",
+      "nonstream_status": 200,
+      "stream_status": 200,
+      "nonstream_text": "JSON",
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":82,\"receipt\":\"VM-217-D\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": 183,
+      "input_S": 183,
+      "output_N": 21,
+      "output_S": 21
+    },
+    {
+      "group": "C4",
+      "pair": "FT-806-T",
+      "nonstream_status": null,
+      "stream_status": 200,
+      "nonstream_text": null,
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":36,\"receipt\":\"FT-806-T\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": null,
+      "input_S": 183,
+      "output_N": null,
+      "output_S": 21
+    },
+    {
+      "group": "C4",
+      "pair": "HK-963-H",
+      "nonstream_status": 200,
+      "stream_status": 200,
+      "nonstream_text": "JSON",
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":54,\"receipt\":\"HK-963-H\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": 183,
+      "input_S": 183,
+      "output_N": 151,
+      "output_S": 21
+    },
+    {
+      "group": "C4",
+      "pair": "VM-217-D",
+      "nonstream_status": 200,
+      "stream_status": 200,
+      "nonstream_text": "JSON",
+      "stream_text": "{\"code\":\"POSTED\",\"quantity\":82,\"receipt\":\"VM-217-D\"}",
+      "nonstream_correct": false,
+      "stream_correct": true,
+      "input_N": 183,
+      "input_S": 183,
+      "output_N": 18,
+      "output_S": 263
+    }
+  ],
+  "checked_complete_raw_bodies": 7,
+  "identical_wire_cross_client": {
+    "C3": "3c8ba5d25852dcf868d5ced886194f2a6b7383f61c86a446f03bb2c9bd06d56d",
+    "C4": "3c8ba5d25852dcf868d5ced886194f2a6b7383f61c86a446f03bb2c9bd06d56d"
+  },
+  "schema_controls": [
+    {
+      "group": "C4",
+      "schema": "SCHEMA",
+      "status": 200,
+      "value": "JSON",
+      "refusal": false,
+      "finish": "stop"
+    },
+    {
+      "group": "C3",
+      "schema": "SCHEMA",
+      "status": 200,
+      "value": "JSON",
+      "refusal": false,
+      "finish": "stop"
+    },
+    {
+      "group": "C4",
+      "schema": "ENUM",
+      "status": 200,
+      "value": "{\"flag\":\"BLUE\"}",
+      "refusal": false,
+      "finish": "stop"
+    },
+    {
+      "group": "C3",
+      "schema": "ENUM",
+      "status": 200,
+      "value": "{\"flag\":\"BLUE\"}",
+      "refusal": false,
+      "finish": "stop"
+    }
+  ]
+}

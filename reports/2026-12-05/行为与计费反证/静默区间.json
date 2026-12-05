@@ -1,0 +1,97 @@
+{
+  "start": [
+    {
+      "group": "C3",
+      "at": "2026-12-05T09:51:00.089+08:00",
+      "wallet_drop": "0.05289852",
+      "total": {
+        "actual_cost": 0.0417575,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.16703,
+        "input_tokens": 47785,
+        "output_tokens": 7146,
+        "requests": 152,
+        "total_tokens": 54931
+      }
+    },
+    {
+      "group": "C4",
+      "at": "2026-12-05T09:50:59.752+08:00",
+      "wallet_drop": "0.05289852",
+      "total": {
+        "actual_cost": 0.0458445,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.183378,
+        "input_tokens": 49899,
+        "output_tokens": 8358,
+        "requests": 158,
+        "total_tokens": 58257
+      }
+    },
+    {
+      "group": "C2",
+      "at": "2026-12-05T09:51:00.069+08:00",
+      "wallet_drop": "0.05289852",
+      "total": {
+        "actual_cost": 0.0136892,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 3800,
+        "cost": 0.136892,
+        "input_tokens": 13964,
+        "output_tokens": 30713,
+        "requests": 91,
+        "total_tokens": 48477
+      }
+    }
+  ],
+  "end": [
+    {
+      "group": "C3",
+      "at": "2026-12-05T09:52:01.518+08:00",
+      "wallet_drop": "0.05334952",
+      "total": {
+        "actual_cost": 0.0422085,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.168834,
+        "input_tokens": 48337,
+        "output_tokens": 7216,
+        "requests": 154,
+        "total_tokens": 55553
+      }
+    },
+    {
+      "group": "C4",
+      "at": "2026-12-05T09:52:01.514+08:00",
+      "wallet_drop": "0.05334952",
+      "total": {
+        "actual_cost": 0.0458445,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 0,
+        "cost": 0.183378,
+        "input_tokens": 49899,
+        "output_tokens": 8358,
+        "requests": 158,
+        "total_tokens": 58257
+      }
+    },
+    {
+      "group": "C2",
+      "at": "2026-12-05T09:52:01.810+08:00",
+      "wallet_drop": "0.05334952",
+      "total": {
+        "actual_cost": 0.0136892,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 3800,
+        "cost": 0.136892,
+        "input_tokens": 13964,
+        "output_tokens": 30713,
+        "requests": 91,
+        "total_tokens": 48477
+      }
+    }
+  ],
+  "no_gateway_calls_seconds_planned": 60
+}

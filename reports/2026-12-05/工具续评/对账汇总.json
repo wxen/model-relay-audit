@@ -1,0 +1,86 @@
+{
+  "time": "2026-12-05T09:23:13.242+08:00",
+  "groups": [
+    {
+      "group": "C3",
+      "attempts": 46,
+      "http_200": 44,
+      "client_errors": {
+        "ReadTimeout": 2
+      },
+      "http_200_prompt": 14881,
+      "http_200_completion": 1528,
+      "http_200_total_tokens": 16409,
+      "ledger_requests": 46,
+      "ledger_input_uncached": 15533,
+      "ledger_input_cached": 0,
+      "ledger_output": 1609,
+      "ledger_total_tokens": 17142,
+      "ledger_cost_USD": "0.047156",
+      "ledger_actual_USD": "0.0117890",
+      "wallet_delta_USD": "0.02479564",
+      "request_series": {
+        "真实工具": 30,
+        "同题指纹": 4,
+        "回执格式对照": 3,
+        "表达方式对照": 3,
+        "独立客户端对照": 2,
+        "能力边界配对": 4
+      }
+    },
+    {
+      "group": "C4",
+      "attempts": 48,
+      "http_200": 47,
+      "client_errors": {
+        "ReadTimeout": 1
+      },
+      "http_200_prompt": 16235,
+      "http_200_completion": 1724,
+      "http_200_total_tokens": 17959,
+      "ledger_requests": 48,
+      "ledger_input_uncached": 16538,
+      "ledger_input_cached": 0,
+      "ledger_output": 1746,
+      "ledger_total_tokens": 18284,
+      "ledger_cost_USD": "0.050536",
+      "ledger_actual_USD": "0.012634",
+      "wallet_delta_USD": "0.02479564",
+      "request_series": {
+        "真实工具": 32,
+        "同题指纹": 4,
+        "回执格式对照": 3,
+        "表达方式对照": 3,
+        "独立客户端对照": 2,
+        "能力边界配对": 4
+      }
+    },
+    {
+      "group": "C2",
+      "attempts": 8,
+      "http_200": 8,
+      "client_errors": {},
+      "http_200_prompt": 3635,
+      "http_200_completion": 470,
+      "http_200_total_tokens": 4105,
+      "ledger_requests": 8,
+      "ledger_input_uncached": 1810,
+      "ledger_input_cached": 1825,
+      "ledger_output": 470,
+      "ledger_total_tokens": 4105,
+      "ledger_cost_USD": "0.00372650",
+      "ledger_actual_USD": "0.000372650",
+      "wallet_delta_USD": "0.02479564",
+      "request_series": {
+        "真实工具": 4,
+        "同题指纹": 4
+      }
+    }
+  ],
+  "sum_ledger_actual_USD": "0.024795650",
+  "wallet_delta_USD": [
+    "0.02479564",
+    "0.02479564",
+    "0.02479564"
+  ]
+}

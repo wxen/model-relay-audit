@@ -1,0 +1,341 @@
+[
+  {
+    "id": "A-catalog",
+    "observed_at": "2026-12-05T08:53:18.420+08:00",
+    "method": "GET",
+    "resource": "https://api.kiov.xin/v1/models",
+    "auth_group": null,
+    "http_status": null,
+    "client_error": "DNS_NO_ADDRESS",
+    "diagnostic": "本地解析未返回可连接的地址",
+    "elapsed_ms": 6
+  },
+  {
+    "id": "B-catalog",
+    "observed_at": "2026-12-05T08:53:18.420+08:00",
+    "method": "GET",
+    "resource": "https://lbwapishop.online/v1/models",
+    "auth_group": null,
+    "http_status": null,
+    "client_error": "TLS_EOF",
+    "diagnostic": "TLS 握手时对端关闭，未收到 HTTP 响应",
+    "elapsed_ms": 970
+  },
+  {
+    "id": "B-price",
+    "observed_at": "2026-12-05T08:53:18.420+08:00",
+    "method": "GET",
+    "resource": "https://lbwapishop.online/pricing",
+    "auth_group": null,
+    "http_status": null,
+    "client_error": "TLS_EOF",
+    "diagnostic": "TLS 握手时对端关闭，未收到 HTTP 响应",
+    "elapsed_ms": 977
+  },
+  {
+    "id": "C-public-catalog",
+    "observed_at": "2026-12-05T08:53:18.420+08:00",
+    "method": "GET",
+    "resource": "https://api.pojia.ai/v1/models",
+    "auth_group": null,
+    "http_status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:19 GMT",
+    "last_modified": null,
+    "sha256": "fd50028efa97b003624b86b8d10c15d5f337a4b7892e41bba34aa5f999a0578b",
+    "content_bytes": 143,
+    "json_fields": [
+      "code",
+      "message"
+    ],
+    "service_code": "API_KEY_REQUIRED",
+    "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header",
+    "elapsed_ms": 2030
+  },
+  {
+    "id": "C-home",
+    "observed_at": "2026-12-05T08:53:18.426+08:00",
+    "method": "GET",
+    "resource": "https://pojia.ai/",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:19 GMT",
+    "last_modified": "Wed, 04 Nov 2026 23:40:50 GMT",
+    "sha256": "b44090d4074a790add6fa51661a484b7833c5ab6039036d8dee8de9cfaff4c82",
+    "content_bytes": 30965,
+    "elapsed_ms": 1787
+  },
+  {
+    "id": "C-probe",
+    "observed_at": "2026-12-05T08:53:19.390+08:00",
+    "method": "GET",
+    "resource": "https://pojia.ai/data/lines.json",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/json",
+    "server_date": "Sat, 05 Dec 2026 00:53:20 GMT",
+    "last_modified": "Wed, 04 Nov 2026 23:40:50 GMT",
+    "sha256": "83db2a97c565da43c08646b4540063901782c36a0596006eae93456244f463bd",
+    "content_bytes": 194,
+    "self_updated_at": "2026-10-25T16:30:01+08:00",
+    "reported_rows": [
+      {
+        "row": 1,
+        "ok": true,
+        "ms": 0.109758
+      },
+      {
+        "row": 2,
+        "ok": true,
+        "ms": 0.144578
+      },
+      {
+        "row": 3,
+        "ok": true,
+        "ms": 0.081559
+      }
+    ],
+    "elapsed_ms": 1427
+  },
+  {
+    "id": "C-board",
+    "observed_at": "2026-12-05T08:53:19.398+08:00",
+    "method": "GET",
+    "resource": "https://pojia.ai/data/leaderboard.json",
+    "auth_group": null,
+    "http_status": 404,
+    "content_type": null,
+    "server_date": "Sat, 05 Dec 2026 00:53:20 GMT",
+    "last_modified": null,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "content_bytes": 0,
+    "elapsed_ms": 1693
+  },
+  {
+    "id": "DNS-A-Google-A",
+    "observed_at": "2026-12-05T08:53:20.215+08:00",
+    "method": "GET",
+    "resource": "https://dns.google/resolve?name=api.kiov.xin&type=A",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/json; charset=UTF-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:21 GMT",
+    "last_modified": null,
+    "sha256": "bef337da8ef29e66d9a46d7a1eb2e86f41907686a978774e463a3a17114836f4",
+    "content_bytes": 373,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 5,
+        "value": "6za293tr.svipcdn.cn."
+      }
+    ],
+    "elapsed_ms": 1691
+  },
+  {
+    "id": "DNS-A-Google-AAAA",
+    "observed_at": "2026-12-05T08:53:20.452+08:00",
+    "method": "GET",
+    "resource": "https://dns.google/resolve?name=api.kiov.xin&type=AAAA",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/json; charset=UTF-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:21 GMT",
+    "last_modified": null,
+    "sha256": "57579da9f3391381239f499b1eedae36fa1caf852c129ceda5e2db6a6fb39c68",
+    "content_bytes": 373,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 5,
+        "value": "6za293tr.svipcdn.cn."
+      }
+    ],
+    "elapsed_ms": 1722
+  },
+  {
+    "id": "DNS-A-Cloudflare-A",
+    "observed_at": "2026-12-05T08:55:00.287+08:00",
+    "method": "GET",
+    "resource": "https://cloudflare-dns.com/dns-query?name=api.kiov.xin&type=A",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/dns-json",
+    "server_date": "Sat, 05 Dec 2026 00:54:59 GMT",
+    "last_modified": null,
+    "sha256": "5cc88abe127dc7cd02940fce8ede32fa6bc74e51a8e9768394aad2492a11804a",
+    "content_bytes": 331,
+    "elapsed_ms": 1282,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 5,
+        "value": "6za293tr.svipcdn.cn."
+      }
+    ]
+  },
+  {
+    "id": "DNS-A-Cloudflare-AAAA",
+    "observed_at": "2026-12-05T08:55:01.509+08:00",
+    "method": "GET",
+    "resource": "https://cloudflare-dns.com/dns-query?name=api.kiov.xin&type=AAAA",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/dns-json",
+    "server_date": "Sat, 05 Dec 2026 00:55:00 GMT",
+    "last_modified": null,
+    "sha256": "f47a3b8803dd6319e5f2ca554beb7ed86faa2f9ab96fefc9dfc3d4928119cc20",
+    "content_bytes": 332,
+    "elapsed_ms": 1222,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 5,
+        "value": "6za293tr.svipcdn.cn."
+      }
+    ]
+  },
+  {
+    "id": "DNS-B-Google-A",
+    "observed_at": "2026-12-05T08:53:21.907+08:00",
+    "method": "GET",
+    "resource": "https://dns.google/resolve?name=lbwapishop.online&type=A",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/json; charset=UTF-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:22 GMT",
+    "last_modified": null,
+    "sha256": "5e5aa9a6c4cef92a9c043ef4b7f44bd830a774e3268a94ddc4515c10fc64eea8",
+    "content_bytes": 239,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 1,
+        "value": "[IP redacted]"
+      }
+    ],
+    "elapsed_ms": 1230
+  },
+  {
+    "id": "DNS-B-Cloudflare-A",
+    "observed_at": "2026-12-05T08:55:03.002+08:00",
+    "method": "GET",
+    "resource": "https://cloudflare-dns.com/dns-query?name=lbwapishop.online&type=A",
+    "auth_group": null,
+    "http_status": 200,
+    "content_type": "application/dns-json",
+    "server_date": "Sat, 05 Dec 2026 00:55:02 GMT",
+    "last_modified": null,
+    "sha256": "ae710f01767faf82529bbcb1efdb3cb4f68eaa036b3cc7ed4c964a884acdba52",
+    "content_bytes": 197,
+    "elapsed_ms": 1492,
+    "dns_rcode": 0,
+    "answers": [
+      {
+        "type": 1,
+        "value": "[IP redacted]"
+      }
+    ]
+  },
+  {
+    "id": "C-cn1-catalog",
+    "observed_at": "2026-12-05T08:53:23.593+08:00",
+    "method": "GET",
+    "resource": "https://api.pojia.ai/v1/models",
+    "auth_group": "本地文件第41行分组",
+    "http_status": 403,
+    "content_type": "application/json; charset=utf-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:24 GMT",
+    "last_modified": null,
+    "sha256": "d4ad541426f7e0b6152fb6035345f6c0733eb927f0b6c875691b3427cd2386d9",
+    "content_bytes": 76,
+    "json_fields": [
+      "code",
+      "message"
+    ],
+    "service_code": "ACCESS_DENIED",
+    "message": "Access denied. Your IP is [IP已脱敏]",
+    "elapsed_ms": 1668
+  },
+  {
+    "id": "C-cn2-catalog",
+    "observed_at": "2026-12-05T08:53:25.263+08:00",
+    "method": "GET",
+    "resource": "https://api.pojia.ai/v1/models",
+    "auth_group": "本地文件第44行分组",
+    "http_status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:26 GMT",
+    "last_modified": null,
+    "sha256": "9921b2beef995d71477cbad18dd35b75612a75025f836abd86e6e40777433607",
+    "content_bytes": 1639,
+    "json_fields": [
+      "data",
+      "object"
+    ],
+    "service_code": null,
+    "message": "",
+    "catalog_ids": [
+      "deepseek-v4-flash",
+      "deepseek-v4-pro",
+      "deepseek-v4.1-flash",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "hy3",
+      "hy4",
+      "mimo-v2.6-pro",
+      "minimax-m3",
+      "minimax-m3.1-flash",
+      "space-bunny",
+      "step-5-preview"
+    ],
+    "elapsed_ms": 2139
+  },
+  {
+    "id": "C-cn1-usage",
+    "observed_at": "2026-12-05T08:53:27.404+08:00",
+    "method": "GET",
+    "resource": "https://api.pojia.ai/v1/usage",
+    "auth_group": "本地文件第41行分组",
+    "http_status": 403,
+    "content_type": "application/json; charset=utf-8",
+    "server_date": "Sat, 05 Dec 2026 00:53:28 GMT",
+    "last_modified": null,
+    "sha256": "d4ad541426f7e0b6152fb6035345f6c0733eb927f0b6c875691b3427cd2386d9",
+    "content_bytes": 76,
+    "json_fields": [
+      "code",
+      "message"
+    ],
+    "service_code": "ACCESS_DENIED",
+    "message": "Access denied. Your IP is [IP已脱敏]",
+    "elapsed_ms": 1771
+  },
+  {
+    "id": "A-system-dns",
+    "observed_at": "2026-12-05T08:53:29.178+08:00",
+    "client": "socket.getaddrinfo",
+    "addresses": [],
+    "gai_errno": 8
+  },
+  {
+    "id": "B-system-dns",
+    "observed_at": "2026-12-05T08:53:29.180+08:00",
+    "client": "socket.getaddrinfo",
+    "addresses": [
+      "[IP redacted]"
+    ]
+  },
+  {
+    "id": "B-independent-client",
+    "observed_at": "2026-12-05T08:53:30.106+08:00",
+    "client": "system curl",
+    "method": "GET",
+    "resource": "https://lbwapishop.online/v1/models",
+    "curl_exit": 35,
+    "status_text": "000",
+    "error": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to lbwapishop.online:443"
+  }
+]
